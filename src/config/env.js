@@ -215,6 +215,16 @@ const env = {
     expRate: optional('SERVER_EXP_RATE', ''),
     dropRate: optional('SERVER_DROP_RATE', ''),
     maxResets: optional('SERVER_MAX_RESETS', ''),
+    // Acréscimo ao playersOnline exibido em /server/status: sobe
+    // perMinute a cada minuto desde `start` até `max`, e é somado à
+    // contagem real. max=0 desliga. `start` vazio = subida do processo
+    // (um pm2 restart recomeça a rampa do zero — fixe uma data ISO para
+    // evitar isso, ex.: 2026-11-29T20:00:00-03:00).
+    onlineBoost: {
+      max: int('SERVER_ONLINE_BOOST_MAX', 0),
+      perMinute: int('SERVER_ONLINE_BOOST_PER_MINUTE', 5),
+      start: optional('SERVER_ONLINE_BOOST_START', ''),
+    },
   },
 
   // Papel (role) via lista fixa no .env — decisão tomada com o usuário
