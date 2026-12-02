@@ -1,8 +1,8 @@
 const Joi = require('joi');
 
-// Ranking = top 10 por período (desde 2026-11-26). `page` e `limit` até 100
+// Ranking = top 30 por período (top 10 de 2026-11-26 a 2026-12-02). `page` e `limit` até 100
 // continuam aceitos para o front antigo não receber 400 durante o deploy:
-// `page` é ignorado e `limit` passa por min(limit, 10) no repositório.
+// `page` é ignorado e `limit` passa por min(limit, 30) no repositório.
 const rankingQuery = Joi.object({
   period: Joi.string().valid('total', 'month', 'week', 'day').default('total'),
   // Período anterior (semana passada, ontem...). Não existe para o total.

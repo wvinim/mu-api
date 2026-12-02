@@ -53,7 +53,7 @@ async function findByAccountId(accountId) {
 // 2026-10-05). Nunca inclui Money, posição no mapa nem AccountID.
 //
 // Desde 2026-11-26 (limite de 200 resets + Time Collector) o ranking é por
-// período e sempre só o top 10 (RANKING_TOP):
+// período e sempre só o top 30 (RANKING_TOP; era 10 até 2026-12-02):
 //   - total: Character.ResetsMonth = total histórico desde o wipe (nunca
 //     zerada; a troca no Time Collector soma 1). Empate: último reset mais
 //     antigo vence, depois nível.
@@ -67,7 +67,7 @@ async function findByAccountId(accountId) {
 //
 // WITH (NOLOCK): ranking tolera leitura suja e nunca espera nem segura lock
 // das escritas do gameserver/DataServer em Character.
-const RANKING_TOP = 10;
+const RANKING_TOP = 30;
 const RANKING_PERIODS = ['total', 'month', 'week', 'day'];
 
 // Início/fim (inclusivos) de cada período; @prev = 0 atual, 1 anterior.
