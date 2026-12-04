@@ -11,6 +11,7 @@ const CAMPAIGNS = Object.freeze({
   inauguracao: require('./launchWeekEmail'),
   'tudo-que-faltava': require('./everythingMissingEmail'),
   estreia: require('./launchDayEmail'),
+  'exp-em-dobro': require('./doubleExpWeekendEmail'),
 });
 
 function getCampaign(key) {

@@ -166,6 +166,27 @@ describe('assunto com o nome do jogador', () => {
     expect(message.text).toContain('Para não receber mais novidades:');
   });
 
+  it('exp-em-dobro usa o público da estreia e o HTML tem o nome escapado, a arte e o descadastro', async () => {
+    emailCampaignsRepository.findRecipientAccounts.mockResolvedValue([
+      { username: 'ok1', displayName: 'Fu<la>no', email: 'ok@x.com', emailConfirmedFlag: '1', banFlag: '0' },
+      { username: 'ban', displayName: 'B', email: 'ban@x.com', emailConfirmedFlag: '0', banFlag: '1' },
+      { username: 'teste001', displayName: 'T', email: 't1@x.com', emailConfirmedFlag: '1', banFlag: '0' },
+    ]);
+
+    const recipients = await emailCampaignService.findPendingRecipients('exp-em-dobro');
+    expect(recipients.map((r) => r.accountId)).toEqual(['ok1', 'ban']);
+
+    await request(app).post('/api/v1/admin/email-campaigns/exp-em-dobro/send').set('Authorization', authHeader('adminuser'));
+    await waitForJob('exp-em-dobro');
+
+    const [, message] = emailService.sendCampaignEmail.mock.calls[0];
+    expect(message.subject).toBe('Olá, Fu<la>no! ⚡ Exp em dobro neste fim de semana no MU PRO');
+    expect(message.html).toContain('Olá, Fu&lt;la&gt;no!');
+    expect(message.html).toContain('https://mupro.vip/img/email-exp-em-dobro.jpg');
+    expect(message.html).toContain('Não quero mais receber novidades');
+    expect(message.text).toContain('Para não receber mais novidades:');
+  });
+
   it('o status mostra o assunto com {nome}', async () => {
     const res = await request(app).get('/api/v1/admin/email-campaigns/tudo-que-faltava').set('Authorization', authHeader('adminuser'));
     expect(res.body.data?.subject ?? res.body.subject).toMatch(/^Olá, \{nome\}! /);
