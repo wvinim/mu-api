@@ -10,9 +10,11 @@ painel de admin, com descadastro.
   Quem se descadastrou e quem já recebeu a campanha ficam de fora.
 - **Público por campanha (opcional):** o módulo da campanha pode exportar
   `audience = { includeBanned, confirmedEmailOnly, excludeAccounts }`. Ex.:
-  a `tudo-que-faltava` (2026-11-21), a `estreia` (2026-11-27) e a `exp-em-dobro` (2026-12-04) vão para todas as contas com e-mail
+  a `tudo-que-faltava` (2026-11-21) e a `estreia` (2026-11-27) vão para todas as contas com e-mail
   (confirmado ou não, banidas inclusive) menos as contas de teste
-  `testebeta` e `teste001`. Sem `audience`, vale a regra acima.
+  `testebeta` e `teste001`. A `exp-em-dobro` (2026-12-04) vai só para e-mail
+  confirmado (`mail_chek = '1'`), banidas inclusive, sem as contas de teste.
+  Sem `audience`, vale a regra acima.
 - **Teste primeiro:** `POST /admin/email-campaigns/:key/test` manda só para
   o seu e-mail (ou para `to`), com `[TESTE]` no assunto. Não grava nada.
 - **Envio em lote em segundo plano:** `POST .../send` responde 202 na hora

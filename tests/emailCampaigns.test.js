@@ -166,10 +166,11 @@ describe('assunto com o nome do jogador', () => {
     expect(message.text).toContain('Para não receber mais novidades:');
   });
 
-  it('exp-em-dobro usa o público da estreia e o HTML tem o nome escapado, a arte e o descadastro', async () => {
+  it('exp-em-dobro vai só para e-mail confirmado (banidas inclusive, sem teste) com nome escapado, arte e descadastro', async () => {
     emailCampaignsRepository.findRecipientAccounts.mockResolvedValue([
       { username: 'ok1', displayName: 'Fu<la>no', email: 'ok@x.com', emailConfirmedFlag: '1', banFlag: '0' },
-      { username: 'ban', displayName: 'B', email: 'ban@x.com', emailConfirmedFlag: '0', banFlag: '1' },
+      { username: 'pend', displayName: 'P', email: 'pend@x.com', emailConfirmedFlag: '0', banFlag: '0' },
+      { username: 'ban', displayName: 'B', email: 'ban@x.com', emailConfirmedFlag: '1', banFlag: '1' },
       { username: 'teste001', displayName: 'T', email: 't1@x.com', emailConfirmedFlag: '1', banFlag: '0' },
     ]);
 

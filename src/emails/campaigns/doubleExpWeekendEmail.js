@@ -7,13 +7,14 @@ const { escapeHtml } = require('../layout');
  * Arte do topo publicada no site (public/img/email-exp-em-dobro.jpg do mu-front).
  * Fonte de referência do layout: mu-front/docs/emails/exp-em-dobro.html.
  *
- * Público (o mesmo da estreia): todas as contas com e-mail, confirmado ou não
- * e banidas ou não, menos as contas de teste.
+ * Público: só contas com e-mail confirmado (mail_chek = '1'), banidas ou não,
+ * menos as contas de teste.
  */
 
 const subject = ({ name }) => `Olá, ${name}! ⚡ Exp em dobro neste fim de semana no MU PRO`;
 
 const audience = Object.freeze({
+  confirmedEmailOnly: true,
   includeBanned: true,
   excludeAccounts: Object.freeze(['testebeta', 'teste001']),
 });
