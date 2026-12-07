@@ -87,7 +87,9 @@ function renderFor(campaign, { email, name }) {
  * - includeBanned: inclui também as contas banidas;
  * - confirmedEmailOnly: só contas com e-mail confirmado (mail_chek = '1');
  * - excludeAccounts: usernames que nunca recebem (contas de teste etc.),
- *   sem diferenciar maiúsculas, como o banco.
+ *   sem diferenciar maiúsculas, como o banco;
+ * - excludeEmails: endereços que nunca recebem, sem diferenciar maiúsculas
+ *   nem espaços nas pontas.
  */
 function matchesAudience(account, audience = {}) {
   if (!audience.includeBanned && String(account.banFlag ?? '').trim() === '1') return false;
@@ -95,6 +97,10 @@ function matchesAudience(account, audience = {}) {
   if (audience.excludeAccounts?.length) {
     const username = String(account.username).trim().toLowerCase();
     if (audience.excludeAccounts.some((excluded) => excluded.toLowerCase() === username)) return false;
+  }
+  if (audience.excludeEmails?.length) {
+    const email = normalizeEmail(account.email ?? '');
+    if (audience.excludeEmails.some((excluded) => normalizeEmail(excluded) === email)) return false;
   }
   return true;
 }

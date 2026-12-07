@@ -5,13 +5,14 @@
  *
  * Cada campanha: { subject (texto ou ({ name }) => texto), renderHtml({ name, unsubscribeUrl, appUrl }),
  * renderText(mesmos campos), audience? }. `audience` (opcional) restringe
- * os destinatários: { includeBanned, confirmedEmailOnly, excludeAccounts }.
+ * os destinatários: { includeBanned, confirmedEmailOnly, excludeAccounts, excludeEmails }.
  */
 const CAMPAIGNS = Object.freeze({
   inauguracao: require('./launchWeekEmail'),
   'tudo-que-faltava': require('./everythingMissingEmail'),
   estreia: require('./launchDayEmail'),
   'exp-em-dobro': require('./doubleExpWeekendEmail'),
+  'exp-20-resets': require('./firstResetsDoubleExpEmail'),
 });
 
 function getCampaign(key) {

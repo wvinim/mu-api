@@ -188,6 +188,31 @@ describe('assunto com o nome do jogador', () => {
     expect(message.text).toContain('Para não receber mais novidades:');
   });
 
+  it('exp-20-resets vai só para e-mail confirmado, sem contas de teste nem o e-mail excluído, com nome escapado, arte e descadastro', async () => {
+    emailCampaignsRepository.findRecipientAccounts.mockResolvedValue([
+      { username: 'ok1', displayName: 'Fu<la>no', email: 'ok@x.com', emailConfirmedFlag: '1', banFlag: '0' },
+      { username: 'pend', displayName: 'P', email: 'pend@x.com', emailConfirmedFlag: '0', banFlag: '0' },
+      { username: 'ban', displayName: 'B', email: 'ban@x.com', emailConfirmedFlag: '1', banFlag: '1' },
+      { username: 'teste001', displayName: 'T', email: 't1@x.com', emailConfirmedFlag: '1', banFlag: '0' },
+      { username: 'mesq', displayName: 'M', email: ' Mesquita.Bitcoins@Gmail.com ', emailConfirmedFlag: '1', banFlag: '0' },
+    ]);
+
+    const recipients = await emailCampaignService.findPendingRecipients('exp-20-resets');
+    expect(recipients.map((r) => r.accountId)).toEqual(['ok1', 'ban']);
+
+    await request(app).post('/api/v1/admin/email-campaigns/exp-20-resets/send').set('Authorization', authHeader('adminuser'));
+    await waitForJob('exp-20-resets');
+
+    const sentTo = emailService.sendCampaignEmail.mock.calls.map(([to]) => to);
+    expect(sentTo).not.toContain('mesquita.bitcoins@gmail.com');
+    const [, message] = emailService.sendCampaignEmail.mock.calls[0];
+    expect(message.subject).toBe('Olá, Fu<la>no! ⚡ Exp em dobro nos primeiros 20 resets no MU PRO');
+    expect(message.html).toContain('Olá, Fu&lt;la&gt;no!');
+    expect(message.html).toContain('https://mupro.vip/img/email-exp-20-resets.jpg');
+    expect(message.html).toContain('Não quero mais receber novidades');
+    expect(message.text).toContain('Para não receber mais novidades:');
+  });
+
   it('o status mostra o assunto com {nome}', async () => {
     const res = await request(app).get('/api/v1/admin/email-campaigns/tudo-que-faltava').set('Authorization', authHeader('adminuser'));
     expect(res.body.data?.subject ?? res.body.subject).toMatch(/^Olá, \{nome\}! /);
