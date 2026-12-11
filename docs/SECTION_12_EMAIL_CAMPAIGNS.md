@@ -16,6 +16,8 @@ painel de admin, com descadastro.
   confirmado (`mail_chek = '1'`), banidas inclusive, sem as contas de teste.
   A `exp-20-resets` (2026-12-07) tem o mesmo público da `exp-em-dobro` e
   ainda exclui um endereço por `excludeEmails` (pedido em 07/12).
+  A `sem-instalar-nada` (2026-12-11, versão web no navegador do celular)
+  tem o mesmo público da `exp-20-resets`.
   Sem `audience`, vale a regra acima.
 - **Teste primeiro:** `POST /admin/email-campaigns/:key/test` manda só para
   o seu e-mail (ou para `to`), com `[TESTE]` no assunto. Não grava nada.

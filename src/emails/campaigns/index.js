@@ -13,6 +13,7 @@ const CAMPAIGNS = Object.freeze({
   estreia: require('./launchDayEmail'),
   'exp-em-dobro': require('./doubleExpWeekendEmail'),
   'exp-20-resets': require('./firstResetsDoubleExpEmail'),
+  'sem-instalar-nada': require('./playInBrowserEmail'),
 });
 
 function getCampaign(key) {
