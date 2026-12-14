@@ -67,12 +67,14 @@ documentação da Efí) antes de eu poder codar qualquer coisa.
 Com o limite de 200 resets e a troca de 100 resets no Time Collector, o
 ranking por `Resets` deixou de medir progresso. Agora:
 
-- `?period=total|month|week|day` (+ `previous=true` para o período
-  anterior). Sempre top 10.
+- `?period=total|char|month|week|day` (+ `previous=true` para o período
+  anterior, não vale para total e char). Sempre top 30.
 - **Total** = `Character.ResetsMonth` (nunca zerada desde o wipe; a troca no
   Time Collector soma 1 = total histórico). Empate: vence quem fez o último
   reset primeiro (`MAX(UltimoReset)` da `ResetDiario`; sem linha = mais
   antigo), depois `cLevel DESC`, depois nome.
+- **Char** (2026-12-13) = `Character.Resets`, os resets que o personagem tem
+  agora (máx. 200, cai na troca do Time Collector). Mesmo desempate do total.
 - **Dia/semana/mês** = `SUM(Qtd)` da `dbo.ResetDiario` (1 linha por
   personagem por dia), gravada pelo trigger `TR_Character_ResetDiario` em
   `Character` (script `sql/2026-11-26_reset_diario.sql` do repositório do

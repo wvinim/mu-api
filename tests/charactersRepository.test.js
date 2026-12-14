@@ -99,8 +99,24 @@ describe('charactersRepository.findRanking — períodos', () => {
   });
 });
 
+describe('charactersRepository.findRanking — char', () => {
+  it('top N pelos resets atuais (Resets), mesmo desempate do total, sem datas', async () => {
+    const { inputs, queries } = mockPool();
+
+    const result = await charactersRepository.findRanking({ period: 'char', limit: 5 });
+
+    expect(inputs.top).toBe(5);
+    expect(inputs.prev).toBeUndefined();
+    expect(queries[0]).toMatch(/c\.Resets\s+AS resets/);
+    expect(queries[0]).toMatch(/ORDER BY c\.Resets DESC, u\.Ultimo ASC, c\.cLevel DESC, c\.Name;/);
+    expect(queries[0]).not.toMatch(/ResetsMonth/);
+    expect(queries[0]).toMatch(/WHERE c\.HideFromRanking = 0\s/);
+    expect(result).toEqual({ items: [], periodStart: null, periodEnd: null });
+  });
+});
+
 describe('charactersRepository.findRanking — colunas', () => {
-  it.each(['total', 'week'])('%s expõe só nome, nível, classe e resets', async (period) => {
+  it.each(['total', 'char', 'week'])('%s expõe só nome, nível, classe e resets', async (period) => {
     const { queries } = mockPool();
 
     await charactersRepository.findRanking({ period });

@@ -4,10 +4,10 @@ const Joi = require('joi');
 // continuam aceitos para o front antigo não receber 400 durante o deploy:
 // `page` é ignorado e `limit` passa por min(limit, 30) no repositório.
 const rankingQuery = Joi.object({
-  period: Joi.string().valid('total', 'month', 'week', 'day').default('total'),
-  // Período anterior (semana passada, ontem...). Não existe para o total.
+  period: Joi.string().valid('total', 'char', 'month', 'week', 'day').default('total'),
+  // Período anterior (semana passada, ontem...). Não existe para total e char.
   previous: Joi.boolean().default(false).when('period', {
-    is: 'total',
+    is: Joi.valid('total', 'char'),
     then: Joi.valid(false),
   }),
   page: Joi.number().integer().min(1).default(1),

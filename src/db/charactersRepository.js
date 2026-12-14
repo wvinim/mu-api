@@ -57,6 +57,8 @@ async function findByAccountId(accountId) {
 //   - total: Character.ResetsMonth = total histórico desde o wipe (nunca
 //     zerada; a troca no Time Collector soma 1). Empate: último reset mais
 //     antigo vence, depois nível.
+//   - char: Character.Resets = resets que o personagem tem agora (máx. 200;
+//     cai 49 na troca do Time Collector). Mesmo desempate do total.
 //   - day / week / month: SUM(Qtd) da dbo.ResetDiario (1 linha por personagem
 //     por dia, gravada pelo trigger TR_Character_ResetDiario — ver
 //     migrations/0019_ranking_periodo.sql). Semana = segunda a domingo.
@@ -68,7 +70,10 @@ async function findByAccountId(accountId) {
 // WITH (NOLOCK): ranking tolera leitura suja e nunca espera nem segura lock
 // das escritas do gameserver/DataServer em Character.
 const RANKING_TOP = 30;
-const RANKING_PERIODS = ['total', 'month', 'week', 'day'];
+const RANKING_PERIODS = ['total', 'char', 'month', 'week', 'day'];
+
+// Rankings lidos direto da Character (sem datas): coluna de resets de cada um.
+const CHARACTER_RESET_COLUMNS = { total: 'ResetsMonth', char: 'Resets' };
 
 // Início/fim (inclusivos) de cada período; @prev = 0 atual, 1 anterior.
 // (Sem variável @Prev: se a collation do servidor ignora maiúsculas, @Prev e
@@ -106,7 +111,7 @@ function rankingFilters(request, raceCode, alias) {
  *
  * Retorna { items: [{ rank, name, level, classCode, resets }], periodStart,
  * periodEnd } — `resets` = resets no período; datas 'YYYY-MM-DD' (dia em
- * Brasília) ou null no total.
+ * Brasília) ou null no total e no char.
  */
 async function findRanking({ period = 'total', previous = false, raceCode, limit = RANKING_TOP } = {}) {
   if (!RANKING_PERIODS.includes(period)) throw new Error(`period inválido: ${period}`);
@@ -115,7 +120,8 @@ async function findRanking({ period = 'total', previous = false, raceCode, limit
   const pool = getPool();
   const request = pool.request().input('top', sql.Int, top);
 
-  if (period === 'total') {
+  const resetColumn = CHARACTER_RESET_COLUMNS[period];
+  if (resetColumn) {
     const whereClause = rankingFilters(request, raceCode, 'c');
     // Desempate (decisão do usuário, 2026-11-27): com os mesmos resets, vence
     // quem fez o último reset primeiro (MAX(UltimoReset) da ResetDiario).
@@ -132,12 +138,12 @@ async function findRanking({ period = 'total', previous = false, raceCode, limit
         c.Name        AS name,
         c.cLevel      AS level,
         c.Class       AS classCode,
-        c.ResetsMonth AS resets,
-        ROW_NUMBER() OVER (ORDER BY c.ResetsMonth DESC, u.Ultimo ASC, c.cLevel DESC, c.Name) AS rank
+        c.${resetColumn} AS resets,
+        ROW_NUMBER() OVER (ORDER BY c.${resetColumn} DESC, u.Ultimo ASC, c.cLevel DESC, c.Name) AS rank
       FROM Character c WITH (NOLOCK)
       LEFT JOIN Ultimo u ON u.Name = c.Name
       ${whereClause}
-      ORDER BY c.ResetsMonth DESC, u.Ultimo ASC, c.cLevel DESC, c.Name;
+      ORDER BY c.${resetColumn} DESC, u.Ultimo ASC, c.cLevel DESC, c.Name;
     `);
     return { items: result.recordset, periodStart: null, periodEnd: null };
   }

@@ -68,6 +68,7 @@ describe('GET /api/v1/characters/ranking', () => {
   it('rejeita período desconhecido e previous no total', async () => {
     expect((await request(app).get('/api/v1/characters/ranking?period=year')).status).toBe(400);
     expect((await request(app).get('/api/v1/characters/ranking?period=total&previous=true')).status).toBe(400);
+    expect((await request(app).get('/api/v1/characters/ranking?period=char&previous=true')).status).toBe(400);
     expect(charactersRepository.findRanking).not.toHaveBeenCalled();
   });
 
