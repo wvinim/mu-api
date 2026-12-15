@@ -170,6 +170,28 @@ describe('warehouseService.findFreeArea', () => {
     expect(warehouseService.findFreeArea(vault, 4, 1)).toBe(3 * 8); // não cabe 4 de largura ao lado: vai pra linha 3
   });
 
+  it('reconhece os packs do /pack (Chaos, Life, Creation) no baú', () => {
+    // Sem 14:89..14:91 na tabela de dimensões, o baú dava WAREHOUSE_UNKNOWN_ITEM.
+    const vault = makeVault({
+      0: makeItemBytes({ group: 14, index: 89 }),
+      1: makeItemBytes({ group: 14, index: 90, level: 2 }),
+      2: makeItemBytes({ group: 14, index: 91, level: 1 }),
+    });
+    expect(warehouseService.findFreeArea(vault, 1, 1)).toBe(3);
+  });
+
+  it('todo item do catálogo do mercado está na tabela de dimensões, com o mesmo tamanho', () => {
+    const dimensions = require('../src/data/itemDimensions.json');
+    for (const e of Object.values(catalog)) {
+      const d = dimensions[`${e.group}:${e.index}`];
+      expect({ key: `${e.group}:${e.index}`, width: d && d.width, height: d && d.height }).toEqual({
+        key: `${e.group}:${e.index}`,
+        width: e.width,
+        height: e.height,
+      });
+    }
+  });
+
   it('devolve -1 quando não cabe', () => {
     const full = Buffer.alloc(1920, 0x00); // 120 itens 0:0 (Kris)
     expect(warehouseService.findFreeArea(full, 1, 1)).toBe(-1);

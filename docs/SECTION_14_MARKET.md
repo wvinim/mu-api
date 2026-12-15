@@ -179,6 +179,13 @@ Pedido dos jogadores. Catálogo: 233 → 242 itens.
   que o client usa para a +1) e `Jewels/Pack of Jewel of *.jpg` (três joias
   empilhadas). As asas de 2º nível e a capa já tinham imagem.
 - Sem migration: `Category` é `VARCHAR(20)` sem CHECK.
+- **Correção no mesmo dia:** a tabela de dimensões do baú
+  (`src/data/itemDimensions.json`, `scripts/generateItemDimensions.js`) vinha
+  de `docs/inv/Item.txt`, sem os packs do `/pack` (14:89 Chaos, 14:90 Life,
+  14:91 Creation). Baú com um deles dava `WAREHOUSE_UNKNOWN_ITEM` ao devolver
+  ou comprar item do mercado e ao resgatar item da loja. Agora o gerador lê o
+  Item.txt da VPS (514 itens). Teste novo: todo item do catálogo do mercado
+  tem de estar na tabela de dimensões, com o mesmo tamanho.
 
 ### Passos manuais
 

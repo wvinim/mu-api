@@ -1,6 +1,8 @@
 /**
- * Gera src/data/itemDimensions.json a partir de docs/inv/Item.txt (tabela
- * de itens do client, fonte que o usuário forneceu). Precisamos disso pra
+ * Gera src/data/itemDimensions.json a partir do Item.txt da VPS
+ * (../MuPRO/VPS/MuServer/MuServer/Data/Item/Item.txt, ou o caminho passado
+ * como 1º argumento). docs/inv/Item.txt está defasado: sem os packs do /pack
+ * (14:89..14:91), contas com eles no baú recebiam WAREHOUSE_UNKNOWN_ITEM. Precisamos disso pra
  * saber a largura/altura real (colunas X/Y do arquivo) de cada item —
  * sem isso, o scanner de slot vazio da mochila não sabe que um item 2x2
  * cobre 4 células visuais, mesmo ocupando só 1 slot no array binário do
@@ -15,12 +17,13 @@
  *   end
  *
  * Rode de novo sempre que o Item.txt for atualizado:
- *   node scripts/generateItemDimensions.js
+ *   node scripts/generateItemDimensions.js [caminho/do/Item.txt]
  */
 const fs = require('fs');
 const path = require('path');
 
-const SOURCE_PATH = path.join(__dirname, '..', 'docs', 'inv', 'Item.txt');
+const SOURCE_PATH =
+  process.argv[2] || path.join(__dirname, '..', '..', 'MuPRO', 'VPS', 'MuServer', 'MuServer', 'Data', 'Item', 'Item.txt');
 const OUTPUT_PATH = path.join(__dirname, '..', 'src', 'data', 'itemDimensions.json');
 
 function parseItemTxt(content) {
