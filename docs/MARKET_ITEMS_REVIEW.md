@@ -7,8 +7,9 @@ contra o `Item.txt` do servidor e o `Item.bmd` do client. Todos saem da box como
 **Regra (decisão 2026-11-24):** dos itens das boxes, só a cópia **excelente** pode ser anunciada
 (pelo menos um bit de excelente). Asas entram à parte: **só as de 1º nível** por enquanto.
 
-Os itens são **233**: 228 das boxes (nenhum aparece em mais de uma box), 3 asas de 1º nível e
-2 joias (desde 2026-11-27).
+Os itens são **242**: 228 das boxes (nenhum aparece em mais de uma box), 3 asas de 1º nível,
+2 joias (desde 2026-11-27) e, desde 2026-12-15, 4 asas de 2º nível, a Cape of Lord, 3 packs de
+joias e a pena.
 
 "✓ (gerada)": imagem renderizada a partir do modelo 3D do client (`Data/Item/*.bmd`),
 no mesmo ângulo e fundo das demais (2026-11-24). Todos os itens têm imagem.
@@ -174,19 +175,46 @@ Não saem das boxes (vêm do Chaos Machine). Não precisam ser excelentes.
 | `12:1` | Wings of Heaven | 5x3 | Chaos Machine | ✓ (`Capas e Asas/Wing of Heaven.jpg`) |
 | `12:2` | Wings of Satan | 5x2 | Chaos Machine | ✓ (`Capas e Asas/Wing of Satan.jpg`) |
 
-## Joias (2)
+## Asas › 2º nível e capa do DL (5)
 
-Liberadas em 2026-11-27. Qualquer cópia, sem classe. Imagens geradas por
-`scripts/itemRender/jewels.py` (modelos `Jewel85.bmd` e `Jewel93.bmd` do client).
+Liberadas em 2026-12-15. Qualquer cópia; opções extras (vida, mana, ignorar defesa, comando na capa)
+são mostradas como excelentes.
+
+| Item | Nome | Classe | Tam. | Imagem |
+|---|---|---|---|---|
+| `12:3` | Wings of Spirits | Elf | 5x3 | ✓ (`Capas e Asas/Wing of Spirits.jpg`) |
+| `12:4` | Wings of Soul | DW | 5x3 | ✓ (`Capas e Asas/Wing of Soul.jpg`) |
+| `12:5` | Wings of Dragon | DK | 3x3 | ✓ (`Capas e Asas/Wing of Dragon.jpg`) |
+| `12:6` | Wings of Darkness | MG | 4x2 | ✓ (`Capas e Asas/Wing of Darkness.jpg`) |
+| `13:30` | Cape of Lord | DL | 2x3 | ✓ (`Capas e Asas/Cape of Lord.jpg`) |
+
+## Asas › Penas (1)
+
+Liberada em 2026-12-15. Sem classe. Só +0 e +1.
 
 | Item | Nome | Tam. | Imagem |
 |---|---|---|---|
+| `13:14` +0 | Loch's Feather | 1x2 | ✓ (gerada, `Outros/Loch's Feather.jpg`) |
+| `13:14` +1 | Crest of Monarch | 1x2 | ✓ (gerada, `Outros/Crest of Monarch.jpg`) |
+
+## Joias (5)
+
+Jewel of Excellent e Jewel of Reset liberadas em 2026-11-27; packs em 2026-12-15. Qualquer cópia,
+sem classe. Imagens geradas por `scripts/itemRender/jewels.py` e `market2.py`. Packs: +0/+1/+2 =
+10/20/30 joias; acima de +2 não pode ser vendido.
+
+| Item | Nome | Tam. | Imagem |
+|---|---|---|---|
+| `12:30` | Pack of Jewel of Bless | 1x1 | ✓ (gerada, `Jewels/Pack of Jewel of Bless.jpg`) |
+| `12:31` | Pack of Jewel of Soul | 1x1 | ✓ (gerada, `Jewels/Pack of Jewel of Soul.jpg`) |
 | `14:84` | Jewel of Excellent | 1x1 | ✓ (gerada, `Jewels/Jewel of Excellent.jpg`) |
+| `14:90` | Pack of Jewel of Life | 1x1 | ✓ (gerada, `Jewels/Pack of Jewel of Life.jpg`) |
 | `14:92` | Jewel of Reset | 1x1 | ✓ (gerada, `Jewels/Jewel of Reset.jpg`) |
 
 ## Fora desta fase
 
-- **Asas de 2º nível (12:3 a 12:6), Cape of Lord e as asas acima de 12:36**: ainda não liberadas no mercado.
+- **Asas acima de 12:36 (3º nível)**: não liberadas no mercado.
+- **Joias avulsas de Bless, Soul e Life**: só os packs.
 - **Cópias não excelentes** de qualquer item, mesmo dos que estão nas listas acima
   (drops comuns de `Dropping.txt` e itens dos shops dos NPCs).
 

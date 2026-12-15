@@ -63,7 +63,7 @@ describe('acesso', () => {
   it('o catálogo é público', async () => {
     const res = await request(app).get('/api/v1/market/catalog');
     expect(res.status).toBe(200);
-    expect(res.body.items).toHaveLength(233);
+    expect(res.body.items).toHaveLength(242);
     expect(res.body.rules).toEqual({ minPrice: 3, maxPrice: 10000, feePercent: 10, minFee: 1, listingLimit: 10, listingDays: 7 });
   });
 

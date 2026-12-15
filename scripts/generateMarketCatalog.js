@@ -5,12 +5,14 @@
  * Fontes:
  *   - docs/bags/EventItembag8..12.txt  -> drops das Box of Kundun +1..+5
  *     (só a cópia excelente pode ser anunciada)
- *   - WINGS abaixo                      -> asas de 1º nível (qualquer cópia)
- *   - JEWELS abaixo                     -> joias custom (qualquer cópia, sem classe)
- *   - Item.txt do SERVIDOR              -> nome, tamanho (X/Y) e classes
+ *   - WINGS abaixo                      -> asas de 1º e 2º nível e Cape of Lord (qualquer cópia)
+ *   - JEWELS abaixo                     -> joias e packs de joias (qualquer cópia, sem classe)
+ *   - FEATHERS abaixo                   -> Loch's Feather / Crest of Monarch (sem classe)
+ *   - Item.txt da VPS                   -> nome, tamanho (X/Y) e classes
  *     (5 últimas colunas: DW, DK, Elf, MG, DL; valor > 0 = pode usar).
- *     docs/inv/Item.txt está defasado; por padrão lê a cópia do servidor
- *     em ../MuPRO/server/Data/Item/Item.txt (ou o caminho passado como 1º argumento).
+ *     docs/inv/Item.txt está defasado; por padrão lê a cópia da VPS em
+ *     ../MuPRO/VPS/MuServer/MuServer/Data/Item/Item.txt, a única com o pack
+ *     de Life (14:90), ou o caminho passado como 1º argumento.
  *   - docs/imgs_shop/<pasta>/<Nome>.jpg -> imagem (casamento por nome
  *     normalizado; ALIASES cobre os nomes que diferem do servidor).
  *
@@ -21,7 +23,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const ITEM_TXT = process.argv[2] || path.join(ROOT, '..', 'MuPRO', 'server', 'Data', 'Item', 'Item.txt');
+const ITEM_TXT = process.argv[2] || path.join(ROOT, '..', 'MuPRO', 'VPS', 'MuServer', 'MuServer', 'Data', 'Item', 'Item.txt');
 const BAGS_DIR = path.join(ROOT, 'docs', 'bags');
 const IMG_DIR = path.join(ROOT, 'docs', 'imgs_shop');
 const OUTPUT = path.join(ROOT, 'src', 'data', 'marketCatalog.json');
@@ -29,16 +31,31 @@ const OUTPUT = path.join(ROOT, 'src', 'data', 'marketCatalog.json');
 // Box of Kundun +1..+5 = EventItembag8..12 (Event.cpp, boxtype 8..12).
 const BAGS = { 1: 8, 2: 9, 3: 10, 4: 11, 5: 12 };
 
-// Asas liberadas no mercado (decisão 2026-11-24: só 1º nível).
-const WINGS = ['12:0', '12:1', '12:2'];
+// Asas liberadas no mercado: 1º nível (2026-11-24); 2º nível e Cape of Lord
+// (13:30, a capa do DL) desde 2026-12-15.
+const WINGS = ['12:0', '12:1', '12:2', '12:3', '12:4', '12:5', '12:6', '13:30'];
 
 // Joias liberadas no mercado (2026-11-27). Não são equipamento: sem classe.
-// Imagens: scripts/itemRender/jewels.py.
-const JEWELS = ['14:84', '14:92'];
+// Packs de Bless/Soul (12:30/12:31, Lahap) e de Life (14:90, /pack) desde
+// 2026-12-15: o nível do pack (+0/+1/+2) é a quantidade (10/20/30).
+// Imagens: scripts/itemRender/jewels.py e market2.py.
+const JEWELS = ['12:30', '12:31', '14:84', '14:90', '14:92'];
+const PACK_QUANTITIES = [10, 20, 30];
+const PACKS = ['12:30', '12:31', '14:90'];
+
+// Pena (2026-12-15): 13:14 +0 = Loch's Feather, +1 = Crest of Monarch.
+// Imagens: scripts/itemRender/market2.py.
+const FEATHERS = ['13:14'];
+const LEVEL_NAMES = {
+  '13:14': { 1: 'Crest of Monarch' },
+};
 
 // Nome no servidor -> nome exibido, quando o do Item.txt está errado.
 const NAMES = {
   'Jewel of Excelente': 'Jewel of Excellent',
+  'bundle of Jewel of Bless': 'Pack of Jewel of Bless',
+  'budle of Jewel of Soul': 'Pack of Jewel of Soul',
+  'Bundle of Jewel of Life': 'Pack of Jewel of Life',
 };
 
 // Nome no servidor -> nome do arquivo de imagem, quando diferem.
@@ -48,6 +65,10 @@ const ALIASES = {
   'Wings of Elf': 'Wing of Elf',
   'Wings of Heaven': 'Wing of Heaven',
   'Wings of Satan': 'Wing of Satan',
+  'Wings of Spirits': 'Wing of Spirits',
+  'Wings of Soul': 'Wing of Soul',
+  'Wings of Dragon': 'Wing of Dragon',
+  'Wings of Darkness': 'Wing of Darkness',
 };
 
 const CLASS_CODES = ['dw', 'dk', 'elf', 'mg', 'dl'];
@@ -99,8 +120,11 @@ function categoryOf(group, index, name) {
     case 4: return /crossbow/i.test(name) ? 'crossbow' : 'bow';
     case 5: return 'staff';
     case 6: return 'shield';
-    case 12: return 'wing';
-    case 13: return PENDANTS.has(index) ? 'pendant' : 'ring';
+    case 12: return JEWELS.includes(`${group}:${index}`) ? 'jewel' : 'wing';
+    case 13:
+      if (WINGS.includes(`${group}:${index}`)) return 'wing';
+      if (FEATHERS.includes(`${group}:${index}`)) return 'feather';
+      return PENDANTS.has(index) ? 'pendant' : 'ring';
     case 14: return JEWELS.includes(`${group}:${index}`) ? 'jewel' : null;
     default: return SET_PIECES[group] || null;
   }
@@ -135,6 +159,17 @@ function main() {
     const name = NAMES[info.name] || info.name;
     const image = findImage(name);
     if (!image) problems.push(`${key} ${name}: sem imagem`);
+    // Nome e imagem por nível (a Crest of Monarch é a pena +1).
+    let levels = null;
+    if (LEVEL_NAMES[key]) {
+      levels = {};
+      for (const [level, levelName] of Object.entries(LEVEL_NAMES[key])) {
+        const levelImage = findImage(levelName);
+        if (!levelImage) problems.push(`${key} ${levelName}: sem imagem`);
+        levels[level] = { name: levelName, image: levelImage };
+      }
+    }
+    const isPack = PACKS.includes(key);
     entries[key] = {
       group,
       index,
@@ -146,6 +181,10 @@ function main() {
       box,
       excellentRequired,
       image,
+      // Níveis aceitos no mercado (null = qualquer um).
+      maxLevel: isPack ? PACK_QUANTITIES.length - 1 : levels ? Math.max(...Object.keys(levels).map(Number)) : null,
+      levels,
+      packQuantities: isPack ? PACK_QUANTITIES : null,
     };
   };
 
@@ -154,6 +193,8 @@ function main() {
   }
   for (const key of WINGS) add(key, null, false);
   for (const key of JEWELS) add(key, null, false, true);
+  for (const key of FEATHERS) add(key, null, false, true);
+  for (const key of PACKS) if (!JEWELS.includes(key)) problems.push(`${key}: pack fora de JEWELS`);
 
   if (problems.length) {
     console.error(problems.join('\n'));

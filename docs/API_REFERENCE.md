@@ -264,16 +264,18 @@ front pode esconder o menu do mercado ao receber esse erro.
 | GET | `/admin/market/repeated-serials` | 🔒 admin | — | `{ serials }` (ver abaixo) |
 
 **`/market/catalog`** (para montar os filtros):
-- `categories: [{ id, label, group }]`. `id` é um de `sword, axe, mace, scepter, spear, bow, crossbow, staff, shield, helm, armor, pants, gloves, boots, ring, pendant, wing, jewel`. `group` agrupa no menu: `weapon`, `shield`, `set`, `accessory`, `wing`, `jewel`.
+- `categories: [{ id, label, group }]`. `id` é um de `sword, axe, mace, scepter, spear, bow, crossbow, staff, shield, helm, armor, pants, gloves, boots, ring, pendant, wing, feather, jewel` (`feather` = "Penas", grupo `wing`, desde 2026-12-15). `group` agrupa no menu: `weapon`, `shield`, `set`, `accessory`, `wing`, `jewel`.
 - `classes: [{ id, label }]`, com `id` em `dw, dk, elf, mg, dl`.
-- `items: [{ group, index, name, category, width, height, classes, image, excellentRequired }]`: os 233 itens que podem ser vendidos. Sets = mesmo `index` nos grupos 7 a 11 (ex.: Dragon = `index` 1). Joias (`category: "jewel"`, desde 2026-11-27): Jewel of Excellent (`14:84`) e Jewel of Reset (`14:92`), com `classes: []` (não são equipamento: não aparecem no filtro de classe) e `item.excellent: []`, `additionalOptionText: null`.
+- `items: [{ group, index, name, category, width, height, classes, image, excellentRequired, levels, packQuantities }]`: os 242 itens que podem ser vendidos. Sets = mesmo `index` nos grupos 7 a 11 (ex.: Dragon = `index` 1). Joias (`category: "jewel"`, desde 2026-11-27): Jewel of Excellent (`14:84`) e Jewel of Reset (`14:92`), com `classes: []` (não são equipamento: não aparecem no filtro de classe) e `item.excellent: []`, `additionalOptionText: null`.
+- Desde 2026-12-15: asas de 2º nível (`12:3` a `12:6`) e Cape of Lord (`13:30`, categoria `wing`, classe `dl`); packs de joias (`category: "jewel"`) Pack of Jewel of Bless (`12:30`), Soul (`12:31`) e Life (`14:90`), com `packQuantities: [10, 20, 30]` (quantidade pelo level +0/+1/+2; level acima de +2 não pode ser vendido); pena (`13:14`, `category: "feather"`), com `levels: { "1": { name: "Crest of Monarch", image } }` (a +1 é a Crest; acima de +1 não pode ser vendida). `levels` e `packQuantities` são `null` nos demais itens.
 - `rules: { minPrice: 3, maxPrice: 10000, feePercent: 10, minFee: 1, listingLimit: 10, listingDays: 7 }`. A taxa é `feePercent`% do preço **arredondado para cima**, nunca menos que `minFee`: o vendedor recebe `floor(price * 0.9)` (ex.: 3 → recebe 2, taxa 1; 10 → 9 e 1; 11 → 9 e 2). Use as `rules` em vez de números fixos no front.
 
 **`image`** é o caminho relativo dentro do pacote de imagens do mercado (ex.: `"Helm/Dragon Helm.jpg"`, `"Capas e Asas/Wing of Satan.jpg"`). As imagens (92x119 JPG) vêm de `docs/imgs_shop/` do backend; o front serve como arquivos estáticos e monta a URL. O caminho tem espaços, então use `encodeURI`.
 
 **Objeto `item`** (em baús, anúncios e históricos):
-`{ name, group, index, category, width, height, classes, image, level, skill, luck, additionalOption, additionalOptionText, excellentCount, excellent: [texto...], durability }`.
-`additionalOptionText` e os textos de `excellent` já vêm em português (ex.: `"Defesa adicional +20"`, `"Vida máxima +4%"`). Exiba como `Nome +level`.
+`{ name, group, index, category, width, height, classes, image, level, quantity, skill, luck, additionalOption, additionalOptionText, excellentCount, excellent: [texto...], durability }`.
+`additionalOptionText` e os textos de `excellent` já vêm em português (ex.: `"Defesa adicional +20"`, `"Vida máxima +4%"`). Exiba como `Nome +level`, **exceto** quando `quantity` não for `null` (pack de joias: exiba a quantidade, não o level).
+`name` e `image` já vêm pelo level (pena +1 = `"Crest of Monarch"`). Asas de 2º nível e Cape of Lord trazem as opções extras em `excellent` (ex.: `"Vida máxima +50 +5 por nível"`, `"Comando +10 +5 por nível"` só na capa) e o tipo certo da opção adicional (dano, dano de magia ou recuperação de vida).
 
 **`/market/vaults`**:
 - `vaults: [{ vaultId, active, items: [{ slot, x, y, sellable, notSellableReason, item }] }]`, um por baú (ativo e guardados, em ordem de número). `active: true` = o baú em uso no jogo. Um baú guardado nunca usado vem com `items: []`.

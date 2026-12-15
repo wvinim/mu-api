@@ -6,9 +6,9 @@ const codec = require('./itemSlotCodec');
  * 16 bytes e a regra de quem pode ser anunciado.
  *
  * Catálogo: src/data/marketCatalog.json, gerado por
- * scripts/generateMarketCatalog.js (drops das Box of Kundun +1..+5 e asas de
- * 1º nível). Itens das boxes só entram se forem excelentes; asas entram
- * sempre.
+ * scripts/generateMarketCatalog.js (drops das Box of Kundun +1..+5, asas de
+ * 1º e 2º nível, Cape of Lord, pena e joias/packs de joias). Itens das boxes
+ * só entram se forem excelentes; o resto entra sempre.
  *
  * Bytes do item (DSProtocol.cpp + macros DBI_* de zzzitem.h; a mesma leitura
  * da antiga vitrine, commit c726981^):
@@ -41,6 +41,7 @@ const CATEGORIES = [
   { id: 'ring', label: 'Anéis', group: 'accessory' },
   { id: 'pendant', label: 'Pendants', group: 'accessory' },
   { id: 'wing', label: 'Asas', group: 'wing' },
+  { id: 'feather', label: 'Penas', group: 'wing' },
   { id: 'jewel', label: 'Joias', group: 'jewel' },
 ];
 const CATEGORY_IDS = CATEGORIES.map((c) => c.id);
@@ -72,18 +73,50 @@ const DEFENSE_EXCELLENT = [
   [0x01, 'Zen após matar monstro +40%'],
 ];
 
+// Asas de 2º nível e Cape of Lord: bits do byte 7 (zzzitem.cpp do GameServer,
+// specials 0x64/0x65/0x66/0x69). O 0x08 (comando) só existe na capa do DL; o
+// 0x20 não é opção, escolhe o tipo da opção adicional (WING2_ADDITIONAL).
+const WING2_EXCELLENT = [
+  [0x01, 'Vida máxima +50 +5 por nível'],
+  [0x02, 'Mana máxima +50 +5 por nível'],
+  [0x04, 'Ignora 3% da defesa do oponente'],
+];
+const CAPE_EXCELLENT = [...WING2_EXCELLENT, [0x08, 'Comando +10 +5 por nível']];
+const CAPE_KEY = '13:30';
+
+// Tipo da opção adicional das asas de 2º nível: [sem 0x20, com 0x20].
+const DAMAGE = 'damage';
+const MAGIC = 'magic';
+const RECOVERY = 'recovery';
+const WING2_ADDITIONAL = {
+  '12:3': [DAMAGE, RECOVERY], // Wings of Spirits
+  '12:4': [RECOVERY, MAGIC], // Wings of Soul
+  '12:5': [RECOVERY, DAMAGE], // Wings of Dragon
+  '12:6': [MAGIC, DAMAGE], // Wings of Darkness
+  '13:30': [DAMAGE, DAMAGE], // Cape of Lord
+};
+
 const ATTACK_CATEGORIES = new Set(['sword', 'axe', 'mace', 'scepter', 'spear', 'bow', 'crossbow', 'staff', 'pendant']);
 const SET_CATEGORIES = new Set(['helm', 'armor', 'pants', 'gloves', 'boots']);
 
-function excellentTable(category) {
+function excellentTable(category, key) {
   if (ATTACK_CATEGORIES.has(category)) return ATTACK_EXCELLENT;
+  if (key === CAPE_KEY) return CAPE_EXCELLENT;
+  if (WING2_ADDITIONAL[key]) return WING2_EXCELLENT;
   if (category === 'wing') return null; // asas de 1º nível não têm excelentes
-  if (category === 'jewel') return null;
+  if (category === 'jewel' || category === 'feather') return null;
   return DEFENSE_EXCELLENT;
 }
 
-function additionalOptionText(category, value) {
-  if (value === 0 || category === 'jewel') return null;
+function additionalOptionText(category, value, key, excMask) {
+  if (value === 0 || category === 'jewel' || category === 'feather') return null;
+  const wing2 = WING2_ADDITIONAL[key];
+  if (wing2) {
+    const type = wing2[excMask & 0x20 ? 1 : 0];
+    if (type === RECOVERY) return `Recuperação de vida +${value}%`;
+    if (type === MAGIC) return `Dano de magia adicional +${value * 4}`;
+    return `Dano adicional +${value * 4}`;
+  }
   if (category === 'staff') return `Dano de magia adicional +${value * 4}`;
   if (category === 'shield') return `Taxa de defesa adicional +${value * 5}`;
   if (SET_CATEGORIES.has(category)) return `Defesa adicional +${value * 4}`;
@@ -114,29 +147,37 @@ function decodeItem(slotBytes) {
   const index = type % 512;
   const entry = catalogEntry(group, index);
 
+  const key = `${group}:${index}`;
   const b1 = slotBytes[1];
   const b7 = slotBytes[7];
   const b8 = slotBytes[8];
-  const excMask = b7 & 0x3f;
+  const level = (b1 >> 3) & 0x0f;
+  const rawExcMask = b7 & 0x3f;
   const category = entry ? entry.category : null;
-  const table = category ? excellentTable(category) : null;
+  const table = category ? excellentTable(category, key) : null;
+  // Asas de 2º nível: só os bits de opção contam como excelente (o 0x20 é o
+  // tipo da opção adicional), para o filtro de excelentes e o nome verde.
+  const excMask = WING2_ADDITIONAL[key] ? rawExcMask & table.reduce((m, [bit]) => m | bit, 0) : rawExcMask;
   const additionalOption = (b1 & 0x03) | ((b7 & 0x40) >> 4);
+  const byLevel = entry && entry.levels ? entry.levels[level] : null;
 
   return {
     group,
     index,
     inCatalog: Boolean(entry),
-    name: entry ? entry.name : `Item ${group}:${index}`,
+    name: byLevel ? byLevel.name : entry ? entry.name : `Item ${group}:${index}`,
     category,
     width: entry ? entry.width : null,
     height: entry ? entry.height : null,
     classes: entry ? entry.classes : [],
-    image: entry ? entry.image : null,
-    level: (b1 >> 3) & 0x0f,
+    image: byLevel ? byLevel.image : entry ? entry.image : null,
+    level,
+    // Packs de joias: quantidade pelo nível (+0/+1/+2 = 10/20/30).
+    quantity: entry && entry.packQuantities ? entry.packQuantities[level] || null : null,
     skill: Boolean(b1 & 0x80),
     luck: Boolean(b1 & 0x04),
     additionalOption,
-    additionalOptionText: category ? additionalOptionText(category, additionalOption) : null,
+    additionalOptionText: category ? additionalOptionText(category, additionalOption, key, rawExcMask) : null,
     excMask,
     excCount: bitCount(excMask),
     excellent: table ? table.filter(([bit]) => excMask & bit).map(([, text]) => text) : [],
@@ -155,6 +196,7 @@ function ineligibilityReason(decoded) {
   if (!decoded) return 'EMPTY_SLOT';
   if (!decoded.inCatalog) return 'NOT_IN_CATALOG';
   const entry = catalogEntry(decoded.group, decoded.index);
+  if (entry.maxLevel !== null && entry.maxLevel !== undefined && decoded.level > entry.maxLevel) return 'INVALID_LEVEL';
   if (entry.excellentRequired && decoded.excCount === 0) return 'NOT_EXCELLENT';
   if (decoded.ancient) return 'ANCIENT';
   return null;
@@ -165,6 +207,7 @@ const INELIGIBILITY_MESSAGES = {
   NOT_IN_CATALOG: 'Este item não pode ser vendido no mercado.',
   NOT_EXCELLENT: 'Só a versão excelente deste item pode ser vendida no mercado.',
   ANCIENT: 'Itens ancient não podem ser vendidos no mercado.',
+  INVALID_LEVEL: 'Este item não pode ser vendido no mercado neste nível.',
 };
 
 /** Tipos (grupo*512+índice) usáveis por uma classe — para o filtro de classe. */
@@ -189,6 +232,8 @@ function publicCatalog() {
       classes: e.classes,
       image: e.image,
       excellentRequired: e.excellentRequired,
+      levels: e.levels,
+      packQuantities: e.packQuantities,
     })),
   };
 }

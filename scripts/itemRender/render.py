@@ -21,7 +21,9 @@ def background():
     return np.stack([bg] * 3, -1) / 255.0
 
 
-def render(model, steps, out, margin=6, box=None, yoff=0, light=(-0.4, 0.6, 0.7), bright=1.0, flipv_tga=False, hide=()):
+def render(model, steps, out, margin=6, box=None, yoff=0, light=(-0.4, 0.6, 0.7), bright=1.0, flipv_tga=False, hide=(), xoff=0, base=None):
+    # xoff/base: desloca o modelo e desenha por cima de uma imagem já gerada
+    # (pilha de joias dos packs, market2.py).
     meshes = load_bmd(model)
     R = np.eye(3)
     for axis, deg in steps:
@@ -50,7 +52,7 @@ def render(model, steps, out, margin=6, box=None, yoff=0, light=(-0.4, 0.6, 0.7)
             tex = tex[::-1]
         th, tw = tex.shape[:2]
         P = (R @ m['V'].T).T
-        sx = (P[:, 0] - cx) * scale + BW / 2
+        sx = (P[:, 0] - cx) * scale + BW / 2 + xoff * SS
         sy = BH / 2 + yoff * SS - (P[:, 1] - cy) * scale
         sz = P[:, 2]
         N = (R @ m['N'].T).T
@@ -94,8 +96,8 @@ def render(model, steps, out, margin=6, box=None, yoff=0, light=(-0.4, 0.6, 0.7)
     # downsample
     col = color.reshape(H, SS, W, SS, 3).mean((1, 3))
     al = alpha.reshape(H, SS, W, SS).mean((1, 3))[..., None]
-    img = background() * (1 - al) + np.clip(col, 0, 1) * al  # col is premultiplied by coverage
-    img = background() * (1 - al) + np.clip(col / np.maximum(al, 1e-6), 0, 1) * al
+    bg = background() if base is None else np.asarray(Image.open(base).convert('RGB')).astype(np.float32) / 255.0
+    img = bg * (1 - al) + np.clip(col / np.maximum(al, 1e-6), 0, 1) * al
     Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8)).save(out, quality=92)
 
 

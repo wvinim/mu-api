@@ -15,7 +15,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Swords/kris.jpg"
+    "image": "Swords/kris.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "0:1": {
     "group": 0,
@@ -33,7 +36,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Swords/Short Sword.jpg"
+    "image": "Swords/Short Sword.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "0:2": {
     "group": 0,
@@ -50,7 +56,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Swords/Rapier.jpg"
+    "image": "Swords/Rapier.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "0:3": {
     "group": 0,
@@ -66,7 +75,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Swords/Katana.jpg"
+    "image": "Swords/Katana.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "0:5": {
     "group": 0,
@@ -84,7 +96,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Swords/Blade.jpg"
+    "image": "Swords/Blade.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "0:8": {
     "group": 0,
@@ -100,7 +115,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Swords/Serpent Sword.jpg"
+    "image": "Swords/Serpent Sword.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "0:10": {
     "group": 0,
@@ -116,7 +134,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Swords/Light Saber.jpg"
+    "image": "Swords/Light Saber.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "0:14": {
     "group": 0,
@@ -132,7 +153,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Swords/Lighting Sword.jpg"
+    "image": "Swords/Lighting Sword.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "0:16": {
     "group": 0,
@@ -147,7 +171,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Swords/Sword of Destruction.jpg"
+    "image": "Swords/Sword of Destruction.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "0:20": {
     "group": 0,
@@ -161,7 +188,10 @@
     ],
     "box": 5,
     "excellentRequired": true,
-    "image": "Swords/Knight Blade.jpg"
+    "image": "Swords/Knight Blade.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "0:21": {
     "group": 0,
@@ -175,7 +205,10 @@
     ],
     "box": 5,
     "excellentRequired": true,
-    "image": "Swords/Dark Reign Blade.jpg"
+    "image": "Swords/Dark Reign Blade.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "0:31": {
     "group": 0,
@@ -189,7 +222,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Swords/Rune Blade.jpg"
+    "image": "Swords/Rune Blade.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "1:0": {
     "group": 1,
@@ -207,7 +243,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Axes/Small Axe.jpg"
+    "image": "Axes/Small Axe.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "1:1": {
     "group": 1,
@@ -225,7 +264,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Axes/Hand Axe.jpg"
+    "image": "Axes/Hand Axe.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "2:9": {
     "group": 2,
@@ -239,7 +281,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Scepter/Master Scepter.jpg"
+    "image": "Scepter/Master Scepter.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "2:10": {
     "group": 2,
@@ -253,7 +298,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Scepter/Great Scepter.jpg"
+    "image": "Scepter/Great Scepter.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "2:11": {
     "group": 2,
@@ -267,7 +315,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Scepter/Lord Scepter.jpg"
+    "image": "Scepter/Lord Scepter.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "2:12": {
     "group": 2,
@@ -281,7 +332,10 @@
     ],
     "box": 5,
     "excellentRequired": true,
-    "image": "Scepter/Great Lord Scepter.jpg"
+    "image": "Scepter/Great Lord Scepter.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "3:9": {
     "group": 3,
@@ -297,7 +351,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Spears/Bill of Balrog.jpg"
+    "image": "Spears/Bill of Balrog.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "3:10": {
     "group": 3,
@@ -311,7 +368,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Spears/Dragon Spear.jpg"
+    "image": "Spears/Dragon Spear.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "4:4": {
     "group": 4,
@@ -325,7 +385,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Bow/Tiger Bow.jpg"
+    "image": "Bow/Tiger Bow.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "4:13": {
     "group": 4,
@@ -339,7 +402,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Crossbow/Bluewing Crossbow.jpg"
+    "image": "Crossbow/Bluewing Crossbow.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "4:14": {
     "group": 4,
@@ -353,7 +419,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Crossbow/Aquagold Crossbow.jpg"
+    "image": "Crossbow/Aquagold Crossbow.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "4:19": {
     "group": 4,
@@ -367,7 +436,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Crossbow/Great Reign Crossbow.jpg"
+    "image": "Crossbow/Great Reign Crossbow.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "4:20": {
     "group": 4,
@@ -381,7 +453,10 @@
     ],
     "box": 5,
     "excellentRequired": true,
-    "image": "Bow/Arrow Viper Bow.jpg"
+    "image": "Bow/Arrow Viper Bow.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "5:0": {
     "group": 5,
@@ -396,7 +471,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Staffs/Skull Staff.jpg"
+    "image": "Staffs/Skull Staff.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "5:1": {
     "group": 5,
@@ -411,7 +489,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Staffs/Angelic Staff.jpg"
+    "image": "Staffs/Angelic Staff.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "5:3": {
     "group": 5,
@@ -426,7 +507,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Staffs/Thunder Staff.jpg"
+    "image": "Staffs/Thunder Staff.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "5:4": {
     "group": 5,
@@ -441,7 +525,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Staffs/Gorgon Staff.jpg"
+    "image": "Staffs/Gorgon Staff.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "5:5": {
     "group": 5,
@@ -456,7 +543,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Staffs/Legendary Staff.jpg"
+    "image": "Staffs/Legendary Staff.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "5:6": {
     "group": 5,
@@ -471,7 +561,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Staffs/Staff of Resurrection.jpg"
+    "image": "Staffs/Staff of Resurrection.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "5:8": {
     "group": 5,
@@ -486,7 +579,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Staffs/Staff of Destruction.jpg"
+    "image": "Staffs/Staff of Destruction.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "5:9": {
     "group": 5,
@@ -500,7 +596,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Staffs/Dragon Soul Staff.jpg"
+    "image": "Staffs/Dragon Soul Staff.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "5:10": {
     "group": 5,
@@ -515,7 +614,10 @@
     ],
     "box": 5,
     "excellentRequired": true,
-    "image": "Staffs/Divine Staff of Archangel.jpg"
+    "image": "Staffs/Divine Staff of Archangel.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "5:11": {
     "group": 5,
@@ -530,7 +632,10 @@
     ],
     "box": 5,
     "excellentRequired": true,
-    "image": "Staffs/Staff of Kundun.jpg"
+    "image": "Staffs/Staff of Kundun.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "5:13": {
     "group": 5,
@@ -544,7 +649,10 @@
     ],
     "box": 5,
     "excellentRequired": true,
-    "image": "Staffs/Platina Staff.jpg"
+    "image": "Staffs/Platina Staff.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "6:0": {
     "group": 6,
@@ -562,7 +670,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Shields/Small Shield.jpg"
+    "image": "Shields/Small Shield.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "6:1": {
     "group": 6,
@@ -578,7 +689,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Shields/Horn Shield.jpg"
+    "image": "Shields/Horn Shield.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "6:2": {
     "group": 6,
@@ -594,7 +708,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Shields/Kite Shield.jpg"
+    "image": "Shields/Kite Shield.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "6:3": {
     "group": 6,
@@ -608,7 +725,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Shields/Elven Shield.jpg"
+    "image": "Shields/Elven Shield.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "6:4": {
     "group": 6,
@@ -626,7 +746,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Shields/Buckler.jpg"
+    "image": "Shields/Buckler.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "6:5": {
     "group": 6,
@@ -642,7 +765,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Shields/Dragon Slayer Shield.jpg"
+    "image": "Shields/Dragon Slayer Shield.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "6:6": {
     "group": 6,
@@ -660,7 +786,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Shields/Skull Shield.jpg"
+    "image": "Shields/Skull Shield.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "6:8": {
     "group": 6,
@@ -677,7 +806,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Shields/Tower Shield.jpg"
+    "image": "Shields/Tower Shield.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "6:9": {
     "group": 6,
@@ -693,7 +825,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Shields/Plate Shield.jpg"
+    "image": "Shields/Plate Shield.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "6:12": {
     "group": 6,
@@ -708,7 +843,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Shields/Bronze Shield.jpg"
+    "image": "Shields/Bronze Shield.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "6:13": {
     "group": 6,
@@ -723,7 +861,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Shields/Dragon Shield.jpg"
+    "image": "Shields/Dragon Shield.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "6:14": {
     "group": 6,
@@ -739,7 +880,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Shields/Legendary Shield.jpg"
+    "image": "Shields/Legendary Shield.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "6:15": {
     "group": 6,
@@ -753,7 +897,10 @@
     ],
     "box": 5,
     "excellentRequired": true,
-    "image": "Shields/Grand Soul Shield.jpg"
+    "image": "Shields/Grand Soul Shield.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "6:16": {
     "group": 6,
@@ -767,7 +914,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Shields/Elemental Shield.jpg"
+    "image": "Shields/Elemental Shield.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "7:0": {
     "group": 7,
@@ -782,7 +932,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Helm/Bronze Helm.jpg"
+    "image": "Helm/Bronze Helm.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "7:1": {
     "group": 7,
@@ -796,7 +949,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Helm/Dragon Helm.jpg"
+    "image": "Helm/Dragon Helm.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "7:2": {
     "group": 7,
@@ -810,7 +966,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Helm/Pad Helm.jpg"
+    "image": "Helm/Pad Helm.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "7:3": {
     "group": 7,
@@ -824,7 +983,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Helm/Legendary Helm.jpg"
+    "image": "Helm/Legendary Helm.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "7:4": {
     "group": 7,
@@ -838,7 +1000,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Helm/Bone Helm.jpg"
+    "image": "Helm/Bone Helm.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "7:5": {
     "group": 7,
@@ -853,7 +1018,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Helm/Leather Helm.jpg"
+    "image": "Helm/Leather Helm.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "7:6": {
     "group": 7,
@@ -868,7 +1036,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Helm/Scale Helm.jpg"
+    "image": "Helm/Scale Helm.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "7:7": {
     "group": 7,
@@ -882,7 +1053,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Helm/Sphinx Mask.jpg"
+    "image": "Helm/Sphinx Mask.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "7:8": {
     "group": 7,
@@ -896,7 +1070,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Helm/Brass Helm.jpg"
+    "image": "Helm/Brass Helm.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "7:9": {
     "group": 7,
@@ -910,7 +1087,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Helm/Plate Helm.jpg"
+    "image": "Helm/Plate Helm.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "7:10": {
     "group": 7,
@@ -924,7 +1104,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Helm/Vine Helm.jpg"
+    "image": "Helm/Vine Helm.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "7:11": {
     "group": 7,
@@ -938,7 +1121,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Helm/Silk Helm.jpg"
+    "image": "Helm/Silk Helm.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "7:12": {
     "group": 7,
@@ -952,7 +1138,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Helm/Wind Helm.jpg"
+    "image": "Helm/Wind Helm.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "7:13": {
     "group": 7,
@@ -966,7 +1155,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Helm/Spirit Helm.jpg"
+    "image": "Helm/Spirit Helm.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "7:14": {
     "group": 7,
@@ -980,7 +1172,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Helm/Guardian Helm.jpg"
+    "image": "Helm/Guardian Helm.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "7:16": {
     "group": 7,
@@ -994,7 +1189,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Helm/Black Dragon Helm.jpg"
+    "image": "Helm/Black Dragon Helm.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "7:17": {
     "group": 7,
@@ -1008,7 +1206,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Helm/Dark Phoenix Helm.jpg"
+    "image": "Helm/Dark Phoenix Helm.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "7:18": {
     "group": 7,
@@ -1022,7 +1223,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Helm/Grand Soul Helm.jpg"
+    "image": "Helm/Grand Soul Helm.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "7:19": {
     "group": 7,
@@ -1036,7 +1240,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Helm/Divine Helm.jpg"
+    "image": "Helm/Divine Helm.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "7:21": {
     "group": 7,
@@ -1050,7 +1257,10 @@
     ],
     "box": 5,
     "excellentRequired": true,
-    "image": "Helm/Great Dragon Helm.jpg"
+    "image": "Helm/Great Dragon Helm.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "7:22": {
     "group": 7,
@@ -1064,7 +1274,10 @@
     ],
     "box": 5,
     "excellentRequired": true,
-    "image": "Helm/Dark Soul Helm.jpg"
+    "image": "Helm/Dark Soul Helm.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "7:24": {
     "group": 7,
@@ -1078,7 +1291,10 @@
     ],
     "box": 5,
     "excellentRequired": true,
-    "image": "Helm/Red Spirit Helm.jpg"
+    "image": "Helm/Red Spirit Helm.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "7:25": {
     "group": 7,
@@ -1092,7 +1308,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Helm/Light Plate Mask.jpg"
+    "image": "Helm/Light Plate Mask.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "7:26": {
     "group": 7,
@@ -1106,7 +1325,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Helm/Adamantine Mask.jpg"
+    "image": "Helm/Adamantine Mask.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "7:27": {
     "group": 7,
@@ -1120,7 +1342,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Helm/Dark Steel Mask.jpg"
+    "image": "Helm/Dark Steel Mask.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "7:28": {
     "group": 7,
@@ -1134,7 +1359,10 @@
     ],
     "box": 5,
     "excellentRequired": true,
-    "image": "Helm/Dark Master Mask.jpg"
+    "image": "Helm/Dark Master Mask.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "7:34": {
     "group": 7,
@@ -1148,7 +1376,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Helm/Ashcrow Helm.jpg"
+    "image": "Helm/Ashcrow Helm.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "7:35": {
     "group": 7,
@@ -1162,7 +1393,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Helm/Eclipse Helm.jpg"
+    "image": "Helm/Eclipse Helm.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "7:36": {
     "group": 7,
@@ -1176,7 +1410,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Helm/Iris Helm.jpg"
+    "image": "Helm/Iris Helm.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "7:38": {
     "group": 7,
@@ -1190,7 +1427,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Helm/Glorious Mask.jpg"
+    "image": "Helm/Glorious Mask.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "8:0": {
     "group": 8,
@@ -1206,7 +1446,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Armor/Bronze Armor.jpg"
+    "image": "Armor/Bronze Armor.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "8:1": {
     "group": 8,
@@ -1221,7 +1464,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Armor/Dragon Armor.jpg"
+    "image": "Armor/Dragon Armor.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "8:2": {
     "group": 8,
@@ -1236,7 +1482,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Armor/Pad Armor.jpg"
+    "image": "Armor/Pad Armor.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "8:3": {
     "group": 8,
@@ -1251,7 +1500,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Armor/Legendary Armor.jpg"
+    "image": "Armor/Legendary Armor.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "8:4": {
     "group": 8,
@@ -1266,7 +1518,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Armor/Bone Armor.jpg"
+    "image": "Armor/Bone Armor.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "8:5": {
     "group": 8,
@@ -1282,7 +1537,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Armor/Leather Armor.jpg"
+    "image": "Armor/Leather Armor.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "8:6": {
     "group": 8,
@@ -1298,7 +1556,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Armor/Scale Armor.jpg"
+    "image": "Armor/Scale Armor.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "8:7": {
     "group": 8,
@@ -1313,7 +1574,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Armor/Sphinx Armor.jpg"
+    "image": "Armor/Sphinx Armor.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "8:8": {
     "group": 8,
@@ -1328,7 +1592,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Armor/Brass Armor.jpg"
+    "image": "Armor/Brass Armor.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "8:9": {
     "group": 8,
@@ -1343,7 +1610,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Armor/Plate Armor.jpg"
+    "image": "Armor/Plate Armor.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "8:10": {
     "group": 8,
@@ -1357,7 +1627,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Armor/Vine Armor.jpg"
+    "image": "Armor/Vine Armor.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "8:11": {
     "group": 8,
@@ -1371,7 +1644,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Armor/Silk Armor.jpg"
+    "image": "Armor/Silk Armor.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "8:12": {
     "group": 8,
@@ -1385,7 +1661,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Armor/Wind Armor.jpg"
+    "image": "Armor/Wind Armor.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "8:13": {
     "group": 8,
@@ -1399,7 +1678,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Armor/Spirit Armor.jpg"
+    "image": "Armor/Spirit Armor.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "8:14": {
     "group": 8,
@@ -1413,7 +1695,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Armor/Guardian Armor.jpg"
+    "image": "Armor/Guardian Armor.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "8:15": {
     "group": 8,
@@ -1427,7 +1712,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Armor/Storm Crow Armor.jpg"
+    "image": "Armor/Storm Crow Armor.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "8:16": {
     "group": 8,
@@ -1441,7 +1729,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Armor/Black Dragon Armor.jpg"
+    "image": "Armor/Black Dragon Armor.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "8:17": {
     "group": 8,
@@ -1455,7 +1746,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Armor/Dark Phoenix Armor.jpg"
+    "image": "Armor/Dark Phoenix Armor.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "8:18": {
     "group": 8,
@@ -1469,7 +1763,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Armor/Grand Soul Armor.jpg"
+    "image": "Armor/Grand Soul Armor.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "8:19": {
     "group": 8,
@@ -1483,7 +1780,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Armor/Divine Armor.jpg"
+    "image": "Armor/Divine Armor.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "8:20": {
     "group": 8,
@@ -1497,7 +1797,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Armor/Thunder Hawk Armor.jpg"
+    "image": "Armor/Thunder Hawk Armor.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "8:21": {
     "group": 8,
@@ -1511,7 +1814,10 @@
     ],
     "box": 5,
     "excellentRequired": true,
-    "image": "Armor/Great Dragon Armor.jpg"
+    "image": "Armor/Great Dragon Armor.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "8:22": {
     "group": 8,
@@ -1525,7 +1831,10 @@
     ],
     "box": 5,
     "excellentRequired": true,
-    "image": "Armor/Dark Soul Armor.jpg"
+    "image": "Armor/Dark Soul Armor.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "8:23": {
     "group": 8,
@@ -1539,7 +1848,10 @@
     ],
     "box": 5,
     "excellentRequired": true,
-    "image": "Armor/Hurricane Armor.jpg"
+    "image": "Armor/Hurricane Armor.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "8:24": {
     "group": 8,
@@ -1553,7 +1865,10 @@
     ],
     "box": 5,
     "excellentRequired": true,
-    "image": "Armor/Red Sprit Armor.jpg"
+    "image": "Armor/Red Sprit Armor.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "8:25": {
     "group": 8,
@@ -1567,7 +1882,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Armor/Light Plate Armor.jpg"
+    "image": "Armor/Light Plate Armor.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "8:26": {
     "group": 8,
@@ -1581,7 +1899,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Armor/Adamantine Armor.jpg"
+    "image": "Armor/Adamantine Armor.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "8:27": {
     "group": 8,
@@ -1595,7 +1916,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Armor/Dark Steel Armor.jpg"
+    "image": "Armor/Dark Steel Armor.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "8:28": {
     "group": 8,
@@ -1609,7 +1933,10 @@
     ],
     "box": 5,
     "excellentRequired": true,
-    "image": "Armor/Dark Master Armor.jpg"
+    "image": "Armor/Dark Master Armor.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "8:34": {
     "group": 8,
@@ -1623,7 +1950,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Armor/Ashcrow Armor.jpg"
+    "image": "Armor/Ashcrow Armor.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "8:35": {
     "group": 8,
@@ -1637,7 +1967,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Armor/Eclipse Armor.jpg"
+    "image": "Armor/Eclipse Armor.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "8:36": {
     "group": 8,
@@ -1651,7 +1984,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Armor/Iris Armor.jpg"
+    "image": "Armor/Iris Armor.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "8:37": {
     "group": 8,
@@ -1665,7 +2001,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Armor/Valiant Armor.jpg"
+    "image": "Armor/Valiant Armor.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "8:38": {
     "group": 8,
@@ -1679,7 +2018,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Armor/Glorious Armor.jpg"
+    "image": "Armor/Glorious Armor.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "9:0": {
     "group": 9,
@@ -1695,7 +2037,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Pants/Bronze Pants.jpg"
+    "image": "Pants/Bronze Pants.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "9:1": {
     "group": 9,
@@ -1710,7 +2055,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Pants/Dragon Pants.jpg"
+    "image": "Pants/Dragon Pants.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "9:2": {
     "group": 9,
@@ -1725,7 +2073,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Pants/Pad Pants.jpg"
+    "image": "Pants/Pad Pants.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "9:3": {
     "group": 9,
@@ -1740,7 +2091,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Pants/Legendary Pants.jpg"
+    "image": "Pants/Legendary Pants.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "9:4": {
     "group": 9,
@@ -1755,7 +2109,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Pants/Bone Pants.jpg"
+    "image": "Pants/Bone Pants.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "9:5": {
     "group": 9,
@@ -1771,7 +2128,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Pants/Leather Pants.jpg"
+    "image": "Pants/Leather Pants.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "9:6": {
     "group": 9,
@@ -1787,7 +2147,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Pants/Scale Pants.jpg"
+    "image": "Pants/Scale Pants.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "9:7": {
     "group": 9,
@@ -1802,7 +2165,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Pants/Sphinx Pants.jpg"
+    "image": "Pants/Sphinx Pants.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "9:8": {
     "group": 9,
@@ -1817,7 +2183,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Pants/Brass Pants.jpg"
+    "image": "Pants/Brass Pants.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "9:9": {
     "group": 9,
@@ -1832,7 +2201,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Pants/Plate Pants.jpg"
+    "image": "Pants/Plate Pants.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "9:10": {
     "group": 9,
@@ -1846,7 +2218,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Pants/Vine Pants.jpg"
+    "image": "Pants/Vine Pants.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "9:11": {
     "group": 9,
@@ -1860,7 +2235,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Pants/Silk Pants.jpg"
+    "image": "Pants/Silk Pants.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "9:12": {
     "group": 9,
@@ -1874,7 +2252,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Pants/Wind Pants.jpg"
+    "image": "Pants/Wind Pants.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "9:13": {
     "group": 9,
@@ -1888,7 +2269,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Pants/Spirit Pants.jpg"
+    "image": "Pants/Spirit Pants.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "9:14": {
     "group": 9,
@@ -1902,7 +2286,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Pants/Guardian Pants.jpg"
+    "image": "Pants/Guardian Pants.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "9:15": {
     "group": 9,
@@ -1916,7 +2303,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Pants/Storm Crow Pants.jpg"
+    "image": "Pants/Storm Crow Pants.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "9:16": {
     "group": 9,
@@ -1930,7 +2320,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Pants/Black Dragon Pants.jpg"
+    "image": "Pants/Black Dragon Pants.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "9:17": {
     "group": 9,
@@ -1944,7 +2337,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Pants/Dark Phoenix Pants.jpg"
+    "image": "Pants/Dark Phoenix Pants.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "9:18": {
     "group": 9,
@@ -1958,7 +2354,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Pants/Grand Soul Pants.jpg"
+    "image": "Pants/Grand Soul Pants.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "9:19": {
     "group": 9,
@@ -1972,7 +2371,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Pants/Divine Pants.jpg"
+    "image": "Pants/Divine Pants.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "9:20": {
     "group": 9,
@@ -1986,7 +2388,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Pants/Thunder Hawk Pants.jpg"
+    "image": "Pants/Thunder Hawk Pants.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "9:21": {
     "group": 9,
@@ -2000,7 +2405,10 @@
     ],
     "box": 5,
     "excellentRequired": true,
-    "image": "Pants/Great Dragon Pants.jpg"
+    "image": "Pants/Great Dragon Pants.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "9:22": {
     "group": 9,
@@ -2014,7 +2422,10 @@
     ],
     "box": 5,
     "excellentRequired": true,
-    "image": "Pants/Dark Soul Pants.jpg"
+    "image": "Pants/Dark Soul Pants.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "9:23": {
     "group": 9,
@@ -2028,7 +2439,10 @@
     ],
     "box": 5,
     "excellentRequired": true,
-    "image": "Pants/Hurricane Pants.jpg"
+    "image": "Pants/Hurricane Pants.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "9:24": {
     "group": 9,
@@ -2042,7 +2456,10 @@
     ],
     "box": 5,
     "excellentRequired": true,
-    "image": "Pants/Red Spirit Pants.jpg"
+    "image": "Pants/Red Spirit Pants.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "9:25": {
     "group": 9,
@@ -2056,7 +2473,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Pants/Light Plate Pants.jpg"
+    "image": "Pants/Light Plate Pants.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "9:26": {
     "group": 9,
@@ -2070,7 +2490,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Pants/Adamantine Pants.jpg"
+    "image": "Pants/Adamantine Pants.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "9:27": {
     "group": 9,
@@ -2084,7 +2507,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Pants/Dark Steel Pants.jpg"
+    "image": "Pants/Dark Steel Pants.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "9:28": {
     "group": 9,
@@ -2098,7 +2524,10 @@
     ],
     "box": 5,
     "excellentRequired": true,
-    "image": "Pants/Dark Master Pants.jpg"
+    "image": "Pants/Dark Master Pants.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "9:34": {
     "group": 9,
@@ -2112,7 +2541,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Pants/Ashcrow Pants.jpg"
+    "image": "Pants/Ashcrow Pants.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "9:35": {
     "group": 9,
@@ -2126,7 +2558,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Pants/Eclipse Pants.jpg"
+    "image": "Pants/Eclipse Pants.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "9:36": {
     "group": 9,
@@ -2140,7 +2575,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Pants/Iris Pants.jpg"
+    "image": "Pants/Iris Pants.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "9:37": {
     "group": 9,
@@ -2154,7 +2592,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Pants/Valiant Pants.jpg"
+    "image": "Pants/Valiant Pants.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "9:38": {
     "group": 9,
@@ -2168,7 +2609,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Pants/Glorious Pants.jpg"
+    "image": "Pants/Glorious Pants.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "10:0": {
     "group": 10,
@@ -2184,7 +2628,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Gloves/Bronze Gloves.jpg"
+    "image": "Gloves/Bronze Gloves.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "10:1": {
     "group": 10,
@@ -2199,7 +2646,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Gloves/Dragon Gloves.jpg"
+    "image": "Gloves/Dragon Gloves.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "10:2": {
     "group": 10,
@@ -2214,7 +2664,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Gloves/Pad Gloves.jpg"
+    "image": "Gloves/Pad Gloves.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "10:3": {
     "group": 10,
@@ -2229,7 +2682,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Gloves/Legendary Gloves.jpg"
+    "image": "Gloves/Legendary Gloves.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "10:4": {
     "group": 10,
@@ -2244,7 +2700,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Gloves/Bone Gloves.jpg"
+    "image": "Gloves/Bone Gloves.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "10:5": {
     "group": 10,
@@ -2260,7 +2719,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Gloves/Leather Gloves.jpg"
+    "image": "Gloves/Leather Gloves.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "10:6": {
     "group": 10,
@@ -2276,7 +2738,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Gloves/Scale Gloves.jpg"
+    "image": "Gloves/Scale Gloves.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "10:7": {
     "group": 10,
@@ -2291,7 +2756,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Gloves/Sphinx Gloves.jpg"
+    "image": "Gloves/Sphinx Gloves.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "10:8": {
     "group": 10,
@@ -2306,7 +2774,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Gloves/Brass Gloves.jpg"
+    "image": "Gloves/Brass Gloves.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "10:9": {
     "group": 10,
@@ -2321,7 +2792,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Gloves/Plate Gloves.jpg"
+    "image": "Gloves/Plate Gloves.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "10:10": {
     "group": 10,
@@ -2335,7 +2809,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Gloves/Vine Gloves.jpg"
+    "image": "Gloves/Vine Gloves.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "10:11": {
     "group": 10,
@@ -2349,7 +2826,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Gloves/Silk Gloves.jpg"
+    "image": "Gloves/Silk Gloves.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "10:12": {
     "group": 10,
@@ -2363,7 +2843,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Gloves/Wind Gloves.jpg"
+    "image": "Gloves/Wind Gloves.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "10:13": {
     "group": 10,
@@ -2377,7 +2860,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Gloves/Spirit Gloves.jpg"
+    "image": "Gloves/Spirit Gloves.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "10:14": {
     "group": 10,
@@ -2391,7 +2877,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Gloves/Guardian Gloves.jpg"
+    "image": "Gloves/Guardian Gloves.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "10:15": {
     "group": 10,
@@ -2405,7 +2894,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Gloves/Storm Crow Gloves.jpg"
+    "image": "Gloves/Storm Crow Gloves.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "10:16": {
     "group": 10,
@@ -2419,7 +2911,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Gloves/Black Dragon Gloves.jpg"
+    "image": "Gloves/Black Dragon Gloves.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "10:17": {
     "group": 10,
@@ -2433,7 +2928,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Gloves/Dark Phoenix Gloves.jpg"
+    "image": "Gloves/Dark Phoenix Gloves.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "10:18": {
     "group": 10,
@@ -2447,7 +2945,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Gloves/Grand Soul Gloves.jpg"
+    "image": "Gloves/Grand Soul Gloves.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "10:19": {
     "group": 10,
@@ -2461,7 +2962,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Gloves/Divine Gloves.jpg"
+    "image": "Gloves/Divine Gloves.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "10:20": {
     "group": 10,
@@ -2475,7 +2979,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Gloves/Thunder Hawk Gloves.jpg"
+    "image": "Gloves/Thunder Hawk Gloves.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "10:21": {
     "group": 10,
@@ -2489,7 +2996,10 @@
     ],
     "box": 5,
     "excellentRequired": true,
-    "image": "Gloves/Great Dragon Gloves.jpg"
+    "image": "Gloves/Great Dragon Gloves.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "10:22": {
     "group": 10,
@@ -2503,7 +3013,10 @@
     ],
     "box": 5,
     "excellentRequired": true,
-    "image": "Gloves/Dark Soul Gloves.jpg"
+    "image": "Gloves/Dark Soul Gloves.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "10:23": {
     "group": 10,
@@ -2517,7 +3030,10 @@
     ],
     "box": 5,
     "excellentRequired": true,
-    "image": "Gloves/Hurricane Gloves.jpg"
+    "image": "Gloves/Hurricane Gloves.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "10:24": {
     "group": 10,
@@ -2531,7 +3047,10 @@
     ],
     "box": 5,
     "excellentRequired": true,
-    "image": "Gloves/Red Spirit Gloves.jpg"
+    "image": "Gloves/Red Spirit Gloves.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "10:25": {
     "group": 10,
@@ -2545,7 +3064,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Gloves/Light Plate Gloves.jpg"
+    "image": "Gloves/Light Plate Gloves.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "10:26": {
     "group": 10,
@@ -2559,7 +3081,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Gloves/Adamantine Gloves.jpg"
+    "image": "Gloves/Adamantine Gloves.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "10:27": {
     "group": 10,
@@ -2573,7 +3098,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Gloves/Dark Steel Gloves.jpg"
+    "image": "Gloves/Dark Steel Gloves.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "10:28": {
     "group": 10,
@@ -2587,7 +3115,10 @@
     ],
     "box": 5,
     "excellentRequired": true,
-    "image": "Gloves/Dark Master Gloves.jpg"
+    "image": "Gloves/Dark Master Gloves.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "10:34": {
     "group": 10,
@@ -2601,7 +3132,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Gloves/Ashcrow Gloves.jpg"
+    "image": "Gloves/Ashcrow Gloves.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "10:35": {
     "group": 10,
@@ -2615,7 +3149,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Gloves/Eclipse Gloves.jpg"
+    "image": "Gloves/Eclipse Gloves.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "10:36": {
     "group": 10,
@@ -2629,7 +3166,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Gloves/Iris Gloves.jpg"
+    "image": "Gloves/Iris Gloves.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "10:37": {
     "group": 10,
@@ -2643,7 +3183,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Gloves/Valiant Gloves.jpg"
+    "image": "Gloves/Valiant Gloves.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "10:38": {
     "group": 10,
@@ -2657,7 +3200,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Gloves/Glorious Gloves.jpg"
+    "image": "Gloves/Glorious Gloves.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "11:0": {
     "group": 11,
@@ -2673,7 +3219,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Boots/Bronze Boots.jpg"
+    "image": "Boots/Bronze Boots.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "11:1": {
     "group": 11,
@@ -2688,7 +3237,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Boots/Dragon Boots.jpg"
+    "image": "Boots/Dragon Boots.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "11:2": {
     "group": 11,
@@ -2703,7 +3255,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Boots/Pad Boots.jpg"
+    "image": "Boots/Pad Boots.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "11:3": {
     "group": 11,
@@ -2718,7 +3273,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Boots/Legendary Boots.jpg"
+    "image": "Boots/Legendary Boots.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "11:4": {
     "group": 11,
@@ -2733,7 +3291,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Boots/Bone Boots.jpg"
+    "image": "Boots/Bone Boots.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "11:5": {
     "group": 11,
@@ -2749,7 +3310,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Boots/Leather Boots.jpg"
+    "image": "Boots/Leather Boots.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "11:6": {
     "group": 11,
@@ -2765,7 +3329,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Boots/Scale Boots.jpg"
+    "image": "Boots/Scale Boots.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "11:7": {
     "group": 11,
@@ -2780,7 +3347,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Boots/Sphinx Boots.jpg"
+    "image": "Boots/Sphinx Boots.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "11:8": {
     "group": 11,
@@ -2795,7 +3365,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Boots/Brass Boots.jpg"
+    "image": "Boots/Brass Boots.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "11:9": {
     "group": 11,
@@ -2810,7 +3383,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Boots/Plate Boots.jpg"
+    "image": "Boots/Plate Boots.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "11:10": {
     "group": 11,
@@ -2824,7 +3400,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Boots/Vine Boots.jpg"
+    "image": "Boots/Vine Boots.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "11:11": {
     "group": 11,
@@ -2838,7 +3417,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Boots/Silk Boots.jpg"
+    "image": "Boots/Silk Boots.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "11:12": {
     "group": 11,
@@ -2852,7 +3434,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Boots/Wind Boots.jpg"
+    "image": "Boots/Wind Boots.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "11:13": {
     "group": 11,
@@ -2866,7 +3451,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Boots/Spirit Boots.jpg"
+    "image": "Boots/Spirit Boots.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "11:14": {
     "group": 11,
@@ -2880,7 +3468,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Boots/Guardian Boots.jpg"
+    "image": "Boots/Guardian Boots.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "11:15": {
     "group": 11,
@@ -2894,7 +3485,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Boots/Storm Crow Boots.jpg"
+    "image": "Boots/Storm Crow Boots.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "11:16": {
     "group": 11,
@@ -2908,7 +3502,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Boots/Black Dragon Boots.jpg"
+    "image": "Boots/Black Dragon Boots.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "11:17": {
     "group": 11,
@@ -2922,7 +3519,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Boots/Dark Phoenix Boots.jpg"
+    "image": "Boots/Dark Phoenix Boots.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "11:18": {
     "group": 11,
@@ -2936,7 +3536,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Boots/Grand Soul Boots.jpg"
+    "image": "Boots/Grand Soul Boots.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "11:19": {
     "group": 11,
@@ -2950,7 +3553,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Boots/Divine Boots.jpg"
+    "image": "Boots/Divine Boots.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "11:20": {
     "group": 11,
@@ -2964,7 +3570,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Boots/Thunder Hawk Boots.jpg"
+    "image": "Boots/Thunder Hawk Boots.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "11:21": {
     "group": 11,
@@ -2978,7 +3587,10 @@
     ],
     "box": 5,
     "excellentRequired": true,
-    "image": "Boots/Great Dragon Boots.jpg"
+    "image": "Boots/Great Dragon Boots.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "11:22": {
     "group": 11,
@@ -2992,7 +3604,10 @@
     ],
     "box": 5,
     "excellentRequired": true,
-    "image": "Boots/Dark Soul Boots.jpg"
+    "image": "Boots/Dark Soul Boots.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "11:23": {
     "group": 11,
@@ -3006,7 +3621,10 @@
     ],
     "box": 5,
     "excellentRequired": true,
-    "image": "Boots/Hurricane Boots.jpg"
+    "image": "Boots/Hurricane Boots.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "11:24": {
     "group": 11,
@@ -3020,7 +3638,10 @@
     ],
     "box": 5,
     "excellentRequired": true,
-    "image": "Boots/Red Spirit Boots.jpg"
+    "image": "Boots/Red Spirit Boots.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "11:25": {
     "group": 11,
@@ -3034,7 +3655,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Boots/Light Plate Boots.jpg"
+    "image": "Boots/Light Plate Boots.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "11:26": {
     "group": 11,
@@ -3048,7 +3672,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Boots/Adamantine Boots.jpg"
+    "image": "Boots/Adamantine Boots.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "11:27": {
     "group": 11,
@@ -3062,7 +3689,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Boots/Dark Steel Boots.jpg"
+    "image": "Boots/Dark Steel Boots.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "11:28": {
     "group": 11,
@@ -3076,7 +3706,10 @@
     ],
     "box": 5,
     "excellentRequired": true,
-    "image": "Boots/Dark Master Boots.jpg"
+    "image": "Boots/Dark Master Boots.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "11:34": {
     "group": 11,
@@ -3090,7 +3723,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Boots/Ashcrow Boots.jpg"
+    "image": "Boots/Ashcrow Boots.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "11:35": {
     "group": 11,
@@ -3104,7 +3740,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Boots/Eclipse Boots.jpg"
+    "image": "Boots/Eclipse Boots.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "11:36": {
     "group": 11,
@@ -3118,7 +3757,10 @@
     ],
     "box": 3,
     "excellentRequired": true,
-    "image": "Boots/Iris Boots.jpg"
+    "image": "Boots/Iris Boots.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "11:37": {
     "group": 11,
@@ -3132,7 +3774,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Boots/Valiant Boots.jpg"
+    "image": "Boots/Valiant Boots.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "11:38": {
     "group": 11,
@@ -3146,7 +3791,10 @@
     ],
     "box": 4,
     "excellentRequired": true,
-    "image": "Boots/Glorious Boots.jpg"
+    "image": "Boots/Glorious Boots.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "12:0": {
     "group": 12,
@@ -3160,7 +3808,10 @@
     ],
     "box": null,
     "excellentRequired": false,
-    "image": "Capas e Asas/Wing of Elf.jpg"
+    "image": "Capas e Asas/Wing of Elf.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "12:1": {
     "group": 12,
@@ -3175,7 +3826,10 @@
     ],
     "box": null,
     "excellentRequired": false,
-    "image": "Capas e Asas/Wing of Heaven.jpg"
+    "image": "Capas e Asas/Wing of Heaven.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "12:2": {
     "group": 12,
@@ -3191,7 +3845,116 @@
     ],
     "box": null,
     "excellentRequired": false,
-    "image": "Capas e Asas/Wing of Satan.jpg"
+    "image": "Capas e Asas/Wing of Satan.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
+  },
+  "12:3": {
+    "group": 12,
+    "index": 3,
+    "name": "Wings of Spirits",
+    "category": "wing",
+    "width": 5,
+    "height": 3,
+    "classes": [
+      "elf"
+    ],
+    "box": null,
+    "excellentRequired": false,
+    "image": "Capas e Asas/Wing of Spirits.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
+  },
+  "12:4": {
+    "group": 12,
+    "index": 4,
+    "name": "Wings of Soul",
+    "category": "wing",
+    "width": 5,
+    "height": 3,
+    "classes": [
+      "dw"
+    ],
+    "box": null,
+    "excellentRequired": false,
+    "image": "Capas e Asas/Wing of Soul.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
+  },
+  "12:5": {
+    "group": 12,
+    "index": 5,
+    "name": "Wings of Dragon",
+    "category": "wing",
+    "width": 3,
+    "height": 3,
+    "classes": [
+      "dk"
+    ],
+    "box": null,
+    "excellentRequired": false,
+    "image": "Capas e Asas/Wing of Dragon.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
+  },
+  "12:6": {
+    "group": 12,
+    "index": 6,
+    "name": "Wings of Darkness",
+    "category": "wing",
+    "width": 4,
+    "height": 2,
+    "classes": [
+      "mg"
+    ],
+    "box": null,
+    "excellentRequired": false,
+    "image": "Capas e Asas/Wing of Darkness.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
+  },
+  "12:30": {
+    "group": 12,
+    "index": 30,
+    "name": "Pack of Jewel of Bless",
+    "category": "jewel",
+    "width": 1,
+    "height": 1,
+    "classes": [],
+    "box": null,
+    "excellentRequired": false,
+    "image": "Jewels/Pack of Jewel of Bless.jpg",
+    "maxLevel": 2,
+    "levels": null,
+    "packQuantities": [
+      10,
+      20,
+      30
+    ]
+  },
+  "12:31": {
+    "group": 12,
+    "index": 31,
+    "name": "Pack of Jewel of Soul",
+    "category": "jewel",
+    "width": 1,
+    "height": 1,
+    "classes": [],
+    "box": null,
+    "excellentRequired": false,
+    "image": "Jewels/Pack of Jewel of Soul.jpg",
+    "maxLevel": 2,
+    "levels": null,
+    "packQuantities": [
+      10,
+      20,
+      30
+    ]
   },
   "13:8": {
     "group": 13,
@@ -3209,7 +3972,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Rings/Ring of Ice.jpg"
+    "image": "Rings/Ring of Ice.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "13:9": {
     "group": 13,
@@ -3227,7 +3993,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Rings/Ring of Poison.jpg"
+    "image": "Rings/Ring of Poison.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "13:12": {
     "group": 13,
@@ -3245,7 +4014,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Pendants/Pendant of Lightning.jpg"
+    "image": "Pendants/Pendant of Lightning.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "13:13": {
     "group": 13,
@@ -3263,7 +4035,30 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Pendants/Pendant of Fire.jpg"
+    "image": "Pendants/Pendant of Fire.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
+  },
+  "13:14": {
+    "group": 13,
+    "index": 14,
+    "name": "Loch's Feather",
+    "category": "feather",
+    "width": 1,
+    "height": 2,
+    "classes": [],
+    "box": null,
+    "excellentRequired": false,
+    "image": "Outros/Loch's Feather.jpg",
+    "maxLevel": 1,
+    "levels": {
+      "1": {
+        "name": "Crest of Monarch",
+        "image": "Outros/Crest of Monarch.jpg"
+      }
+    },
+    "packQuantities": null
   },
   "13:21": {
     "group": 13,
@@ -3281,7 +4076,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Rings/Ring of Fire.jpg"
+    "image": "Rings/Ring of Fire.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "13:22": {
     "group": 13,
@@ -3299,7 +4097,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Rings/Ring of Earth.jpg"
+    "image": "Rings/Ring of Earth.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "13:23": {
     "group": 13,
@@ -3317,7 +4118,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Rings/Ring of Wind.jpg"
+    "image": "Rings/Ring of Wind.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "13:24": {
     "group": 13,
@@ -3335,7 +4139,10 @@
     ],
     "box": 1,
     "excellentRequired": true,
-    "image": "Rings/Ring of Magic.jpg"
+    "image": "Rings/Ring of Magic.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "13:25": {
     "group": 13,
@@ -3353,7 +4160,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Pendants/Pendant of Ice.jpg"
+    "image": "Pendants/Pendant of Ice.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "13:26": {
     "group": 13,
@@ -3371,7 +4181,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Pendants/Pendant of Wind.jpg"
+    "image": "Pendants/Pendant of Wind.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "13:27": {
     "group": 13,
@@ -3389,7 +4202,10 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Pendants/Pendant of Water.jpg"
+    "image": "Pendants/Pendant of Water.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "13:28": {
     "group": 13,
@@ -3407,7 +4223,27 @@
     ],
     "box": 2,
     "excellentRequired": true,
-    "image": "Pendants/Pendant of Ability.jpg"
+    "image": "Pendants/Pendant of Ability.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
+  },
+  "13:30": {
+    "group": 13,
+    "index": 30,
+    "name": "Cape of Lord",
+    "category": "wing",
+    "width": 2,
+    "height": 3,
+    "classes": [
+      "dl"
+    ],
+    "box": null,
+    "excellentRequired": false,
+    "image": "Capas e Asas/Cape of Lord.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   },
   "14:84": {
     "group": 14,
@@ -3419,7 +4255,29 @@
     "classes": [],
     "box": null,
     "excellentRequired": false,
-    "image": "Jewels/Jewel of Excellent.jpg"
+    "image": "Jewels/Jewel of Excellent.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
+  },
+  "14:90": {
+    "group": 14,
+    "index": 90,
+    "name": "Pack of Jewel of Life",
+    "category": "jewel",
+    "width": 1,
+    "height": 1,
+    "classes": [],
+    "box": null,
+    "excellentRequired": false,
+    "image": "Jewels/Pack of Jewel of Life.jpg",
+    "maxLevel": 2,
+    "levels": null,
+    "packQuantities": [
+      10,
+      20,
+      30
+    ]
   },
   "14:92": {
     "group": 14,
@@ -3431,6 +4289,9 @@
     "classes": [],
     "box": null,
     "excellentRequired": false,
-    "image": "Jewels/Jewel of Reset.jpg"
+    "image": "Jewels/Jewel of Reset.jpg",
+    "maxLevel": null,
+    "levels": null,
+    "packQuantities": null
   }
 }

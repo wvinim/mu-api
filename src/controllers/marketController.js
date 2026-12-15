@@ -107,6 +107,7 @@ function itemDetails(itemBytes) {
     classes: decoded.classes,
     image: decoded.image,
     level: decoded.level,
+    quantity: decoded.quantity,
     skill: decoded.skill,
     luck: decoded.luck,
     additionalOption: decoded.additionalOption,

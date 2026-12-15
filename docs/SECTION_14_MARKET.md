@@ -19,10 +19,13 @@ troca de mão.
 6. **Itens permitidos**: só asas, sets, armas, escudos, pendants e rings.
    Lista item a item em revisão: `docs/MARKET_ITEMS_REVIEW.md`.
    - Fase 1: drops das Box of Kundun +1..+5, **só a cópia excelente**.
-   - Asas: **só as de 1º nível** (Elf, Heaven, Satan; 12:0..12:2). As de 2º nível
-     e a Cape of Lord ainda não estão liberadas.
+   - Asas: 1º nível (Elf, Heaven, Satan; 12:0..12:2) e, desde 2026-12-15,
+     2º nível (12:3..12:6) e Cape of Lord (13:30). As de 3º nível (12:36+) não.
    - Joias (2026-11-27): **Jewel of Excellent (14:84) e Jewel of Reset (14:92)**,
-     categoria `jewel`, sem classe.
+     categoria `jewel`, sem classe. Desde 2026-12-15 também os packs de
+     Bless (12:30), Soul (12:31) e Life (14:90), +0/+1/+2 = 10/20/30 joias.
+   - Pena (2026-12-15): Loch's Feather (13:14 +0) e Crest of Monarch (13:14 +1),
+     categoria `feather`, sem classe.
 7. A loja do site não vende nada dessas categorias, então não há conflito de revenda.
 8. **Serial repetido**: não recusar o anúncio, mas avisar o admin quando o mesmo
    item (serial ≠ 0) for anunciado repetidas vezes.
@@ -91,10 +94,10 @@ Rotas e contrato: `docs/API_REFERENCE.md`, seção "Mercado entre jogadores".
 - `src/routes/market.js`, `src/controllers/marketController.js`,
   `src/db/marketRepository.js`, `src/services/marketItemService.js`,
   `src/validators/marketValidators.js`.
-- Catálogo: `src/data/marketCatalog.json` (233 itens), gerado por
+- Catálogo: `src/data/marketCatalog.json` (242 itens desde 2026-12-15), gerado por
   `node scripts/generateMarketCatalog.js`. Rode de novo quando mudar as bags,
-  as asas liberadas ou as imagens. Lê o `Item.txt` do servidor em
-  `../MuPRO/server/Data/Item/Item.txt` ou no caminho passado como argumento.
+  as asas liberadas ou as imagens. Lê o `Item.txt` da VPS em
+  `../MuPRO/VPS/MuServer/MuServer/Data/Item/Item.txt` ou no caminho passado como argumento.
 - `warehouseService.findFreeArea(buffer, w, h)`: primeiro espaço livre do tamanho do item.
 - Leitura de baú com `NOLOCK`: a API nunca espera o jogo. Uma leitura suja não
   causa estrago, porque a procedure só grava se o baú ainda for o confirmado
@@ -148,3 +151,36 @@ Rotas e contrato: `docs/API_REFERENCE.md`, seção "Mercado entre jogadores".
    anúncios de 3 a 9 gold falham com 500 `MARKET_INVALID_OPERATION`, sem
    alterar nada).
 2. Front: copiar `docs/imgs_shop/Jewels/` para `mu-front/public/img/market/Jewels/`.
+
+## Asas de 2º nível, capa do DL, pena e packs de joias (2026-12-15)
+
+Pedido dos jogadores. Catálogo: 233 → 242 itens.
+
+- `WINGS` ganha `12:3..12:6` e `13:30` (Cape of Lord, categoria `wing`).
+  Opções extras (byte 7, `zzzitem.cpp` do GameServer): `0x01` vida +50 +5/nível,
+  `0x02` mana +50 +5/nível, `0x04` ignora 3% da defesa, `0x08` comando
+  +10 +5/nível (só a capa). O `0x20` não é opção: escolhe o tipo da opção
+  adicional (`WING2_ADDITIONAL` em `marketItemService.js`) e não conta em
+  `excCount`.
+- `JEWELS` ganha os packs `12:30`, `12:31` (Lahap) e `14:90` (`/pack`,
+  `JewelPack.cpp`): level +0/+1/+2 = 10/20/30 joias. O `item.quantity` traz a
+  quantidade; level acima de +2 = `INVALID_LEVEL` ("não pode ser vendido neste
+  nível"). Nomes exibidos: "Pack of Jewel of Bless/Soul/Life" (`NAMES`; o
+  Item.txt tem "bundle"/"budle").
+- `FEATHERS` = `13:14`, categoria nova `feather` ("Penas", grupo `wing` no
+  menu). `levels: { 1: Crest of Monarch }` troca nome e imagem pelo level; o
+  nome gravado no anúncio já é o do level (a busca por "crest" acha). Level
+  acima de +1 = `INVALID_LEVEL`.
+- O gerador passou a ler o Item.txt da VPS
+  (`../MuPRO/VPS/MuServer/MuServer/Data/Item/Item.txt`), a única cópia com o
+  14:90; para os itens que já estavam no catálogo ela é idêntica.
+- Imagens novas (`scripts/itemRender/market2.py`): `Outros/Loch's Feather.jpg`
+  (`Quest04.bmd`), `Outros/Crest of Monarch.jpg` (`DarkLordSleeve.bmd`, o modelo
+  que o client usa para a +1) e `Jewels/Pack of Jewel of *.jpg` (três joias
+  empilhadas). As asas de 2º nível e a capa já tinham imagem.
+- Sem migration: `Category` é `VARCHAR(20)` sem CHECK.
+
+### Passos manuais
+
+1. Deploy normal da API.
+2. Front: as imagens novas já estão em `mu-front/public/img/market/`.
