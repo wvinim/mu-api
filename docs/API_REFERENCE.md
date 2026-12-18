@@ -146,6 +146,12 @@ front-end precisa da tabela de mapeamento (não existe no backend ainda).
 Não existe `GET /characters/:name/inventory` (decisão: site não mostra
 inventário).
 
+### Ranking PvP (`/pvp`)
+
+| Método | Rota | Query | Resposta |
+|---|---|---|---|
+| GET | `/pvp/ranking` | `?previous(bool)` | `{ previous, periodStart, periodEnd, items: [{ rank, name, classCode, wins }] }` — público, top 30 do evento PvP por faixa de reset no mês corrente (ou no anterior com `previous=true`). 1 vitória = 1 partida vencida (finalizada, inclusive W.O.), contada pelo mês do fim; empate = última vitória mais antiga, depois o nome. Lê as views `vw_PvPRankingMes`/`vw_PvPRankingMesAnterior` (script `sql/2026-12-17_pvp_evento.sql` do GameServer + migration 0021). `rank` vem como string. Nunca expõe a conta. Cache ~180s (mês corrente) / 1h (anterior). `HideFromRanking` fica de fora. |
+
 ---
 
 ## Loja / Créditos (`/shop`)
