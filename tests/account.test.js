@@ -138,75 +138,14 @@ describe('GET /api/v1/account/autopick', () => {
 });
 
 describe('PUT /api/v1/account/autopick', () => {
-  it('rejeita se a conta não é Mega Vip (tier 3) no momento', async () => {
-    accountsRepository.findByUsername.mockResolvedValue(makeAccount({ vip: 2 }));
-
+  it('responde 410: a seleção agora é feita dentro do jogo, sem gravar nada', async () => {
     const res = await request(app)
       .put('/api/v1/account/autopick')
       .set('Authorization', authHeader())
       .send({ items: [{ itemGroup: 14, itemIndex: 13, itemLevel: 0 }] });
 
-    expect(res.status).toBe(403);
-    expect(res.body.error.code).toBe('MEGA_VIP_REQUIRED');
+    expect(res.status).toBe(410);
+    expect(res.body.error.code).toBe('AUTOPICK_IN_GAME');
     expect(autopickRepository.replaceAll).not.toHaveBeenCalled();
-  });
-
-  it('rejeita item fora da lista fechada permitida', async () => {
-    accountsRepository.findByUsername.mockResolvedValue(makeAccount({ vip: 3 }));
-
-    const res = await request(app)
-      .put('/api/v1/account/autopick')
-      .set('Authorization', authHeader())
-      .send({ items: [{ itemGroup: 99, itemIndex: 99, itemLevel: 0 }] });
-
-    expect(res.status).toBe(400);
-    expect(autopickRepository.replaceAll).not.toHaveBeenCalled();
-  });
-
-  it('rejeita mais itens que o tamanho da lista fechada (15)', async () => {
-    accountsRepository.findByUsername.mockResolvedValue(makeAccount({ vip: 3 }));
-
-    const res = await request(app)
-      .put('/api/v1/account/autopick')
-      .set('Authorization', authHeader())
-      .send({ items: Array.from({ length: 16 }, () => ({ itemGroup: 14, itemIndex: 13, itemLevel: 0 })) });
-
-    expect(res.status).toBe(400);
-  });
-
-  it('rejeita se a conta estiver online no jogo, sem gravar nada', async () => {
-    accountsRepository.findByUsername.mockResolvedValue(makeAccount({ vip: 3 }));
-    accountsRepository.isAccountOnline.mockResolvedValue(true);
-
-    const res = await request(app)
-      .put('/api/v1/account/autopick')
-      .set('Authorization', authHeader())
-      .send({ items: [{ itemGroup: 14, itemIndex: 13, itemLevel: 0 }] });
-
-    expect(res.status).toBe(409);
-    expect(res.body.error.code).toBe('CHARACTER_ONLINE');
-    expect(autopickRepository.replaceAll).not.toHaveBeenCalled();
-  });
-
-  it('substitui a seleção inteira quando a conta é Mega Vip e está offline', async () => {
-    accountsRepository.findByUsername.mockResolvedValue(makeAccount({ vip: 3 }));
-    accountsRepository.isAccountOnline.mockResolvedValue(false);
-    autopickRepository.replaceAll.mockResolvedValue();
-
-    const items = [
-      { itemGroup: 14, itemIndex: 13, itemLevel: 0 }, // Jewel of Bless
-      { itemGroup: 14, itemIndex: 11, itemLevel: 8 }, // Box of Kundun +1
-    ];
-
-    const res = await request(app)
-      .put('/api/v1/account/autopick')
-      .set('Authorization', authHeader())
-      .send({ items });
-
-    expect(res.status).toBe(200);
-    expect(autopickRepository.replaceAll).toHaveBeenCalledWith('player1', items);
-    expect(auditLogRepository.record).toHaveBeenCalledWith(
-      expect.objectContaining({ accountId: 'player1', eventType: 'account.autopick_updated' }),
-    );
   });
 });

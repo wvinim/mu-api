@@ -14,10 +14,10 @@ router.patch('/account/me', validate(schemas.updateProfile), controller.updateMe
 router.get('/account/characters', controller.getCharacters);
 router.get('/account/security-log', validate(schemas.securityLogQuery, 'query'), controller.getSecurityLog);
 
-// Seleção de itens do autopick VIP (só Mega Vip pode gravar, ver
-// docs/SECTION_9_VIP.md) — GET funciona pra qualquer conta autenticada,
-// mesmo sem ser Mega Vip no momento (só mostra o que já foi salvo antes).
+// Seleção de itens do autopick VIP (docs/SECTION_9_VIP.md). Desde 2026-12-21
+// a seleção é feita dentro do jogo (GameServer AutoPickConfig.cpp, /pick set):
+// o GET segue só para leitura e o PUT responde 410 AUTOPICK_IN_GAME.
 router.get('/account/autopick', controller.getAutopick);
-router.put('/account/autopick', validate(schemas.updateAutopick), controller.updateAutopick);
+router.put('/account/autopick', controller.updateAutopick);
 
 module.exports = router;

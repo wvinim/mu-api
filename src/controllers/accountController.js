@@ -6,8 +6,6 @@ const auditLog = require('../db/auditLogRepository');
 const { getRole } = require('../services/roleService');
 const vipAutopickCatalog = require('../services/vipAutopickCatalog');
 
-const MEGA_VIP_TIER = 3;
-
 async function getMe(req, res, next) {
   try {
     const account = await accountsRepository.findByUsername(req.user.username);
@@ -88,53 +86,19 @@ async function getAutopick(req, res, next) {
 }
 
 /**
- * Só permitido pra quem é Mega Vip NESTE momento (checa Vip=3 na hora da
- * chamada, não guarda estado de "já foi Mega Vip alguma vez"). Substitui
- * a seleção inteira — mesmo padrão de PATCH /admin/shop/bundles/:id com
- * `items`.
- *
- * Bloqueia gravação enquanto a conta está logada no jogo (mesma razão do
- * CHARACTER_ONLINE na loja — o gameserver pode ter/gravar por cima um
- * estado de MEMB_AUTOPICK_ITEMS já carregado em memória).
+ * A seleção do autopick passou para dentro do jogo em 2026-12-21 (janela
+ * Recursos > Autopicker, GameServer /pick set, que grava MEMB_AUTOPICK_ITEMS
+ * e troca a lista na hora). O PUT fica respondendo 410 para um site antigo
+ * em cache mostrar o motivo em vez de um erro genérico.
  */
-async function updateAutopick(req, res, next) {
-  try {
-    const account = await accountsRepository.findByUsername(req.user.username);
-    if (!account || account.vip !== MEGA_VIP_TIER) {
-      throw new AppError(403, 'MEGA_VIP_REQUIRED', 'Seleção de autopick disponível somente para contas Mega Vip.');
-    }
-
-    const online = await accountsRepository.isAccountOnline(req.user.username);
-    if (online) {
-      throw new AppError(409, 'CHARACTER_ONLINE', 'Saia do jogo antes de alterar a seleção de autopick.');
-    }
-
-    const { items } = req.body;
-    for (const item of items) {
-      if (!vipAutopickCatalog.isAllowedAutopickItem(item.itemGroup, item.itemIndex, item.itemLevel)) {
-        throw new AppError(
-          400,
-          'VALIDATION_ERROR',
-          `Item grupo=${item.itemGroup} índice=${item.itemIndex} level=${item.itemLevel} não está na lista de autopick permitida.`,
-        );
-      }
-    }
-
-    await autopickRepository.replaceAll(req.user.username, items);
-    await auditLog.record({
-      accountId: req.user.username,
-      username: req.user.username,
-      eventType: 'account.autopick_updated',
-      success: true,
-      ipAddress: req.ip,
-      userAgent: req.headers['user-agent'],
-      details: { items },
-    });
-
-    res.json({ message: 'Seleção de autopick atualizada.', items });
-  } catch (err) {
-    next(err);
-  }
+function updateAutopick(req, res, next) {
+  next(
+    new AppError(
+      410,
+      'AUTOPICK_IN_GAME',
+      'O Autopicker agora é configurado dentro do jogo: botão Recursos > Autopicker.',
+    ),
+  );
 }
 
 module.exports = { getMe, updateMe, getCharacters, getSecurityLog, getAutopick, updateAutopick };

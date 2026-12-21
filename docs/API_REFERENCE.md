@@ -64,7 +64,7 @@ Cash**. O campo continua se chamando `betaBonus` por compatibilidade.
 Exemplo de resposta do `confirm-email`:
 `{ "message": "E-mail confirmado com sucesso.", "betaBonus": { "cash": 0, "vipTier": 3, "vipEndDate": "2026-11-02T15:00:00.000Z" } }`.
 Se a conta já estava confirmada, `betaBonus` é `null`.
-`vipTier` 3 = Mega Vip: o jogador escolhe o autopick em `PUT /account/autopick`.
+`vipTier` 3 = Mega Vip: o jogador escolhe o autopick dentro do jogo (Recursos > Autopicker).
 
 `accessToken` expira em 15min (`expiresIn` no formato `"15m"`),
 `refreshToken` em 7 dias. Front-end precisa implementar o fluxo de
@@ -95,7 +95,7 @@ clique) e envia `ref` + `visitorId` no `/auth/register`. Detalhes em
 | GET | `/account/characters` | — | `{ characters: [...] }` — mesmos campos do perfil de personagem completo (ver abaixo), sem filtro de privacidade (é o dono) |
 | GET | `/account/security-log` | `?page&limit` (limit máx 100) | `{ page, limit, total, items }` — histórico de login/troca de senha/etc |
 | GET | `/account/autopick` | — | `{ items: [{ itemGroup, itemIndex, itemLevel, name }] }` — seleção salva de autopick VIP. Retorna o que já foi salvo **mesmo que a conta não seja Mega Vip agora** (não limpa em downgrade/expiração) |
-| PUT | `/account/autopick` | `{ items: [{ itemGroup, itemIndex, itemLevel }] }` (máx 15, sem duplicados) | `{ message, items }`. **Substitui a seleção inteira**. Só permitido se a conta é Mega Vip (`vip === 3`) **no momento da chamada** — senão **403** `MEGA_VIP_REQUIRED`. Bloqueado com **409** `CHARACTER_ONLINE` se a conta está logada no jogo neste momento (mesma checagem da loja) — nada é gravado nesse caso. Cada item precisa estar na lista fechada de 15 permitidos abaixo — item fora da lista dá **400** |
+| PUT | `/account/autopick` | — | **410** `AUTOPICK_IN_GAME` desde 2026-12-21: a seleção é feita dentro do jogo (janela Recursos > Autopicker, GameServer `/pick set`, que grava `MEMB_AUTOPICK_ITEMS` e troca a lista na hora). Nada é gravado pela API.
 
 Lista fechada de itens selecionáveis pro autopick (Mega Vip) — o
 front-end deve mostrar os `name` abaixo como opções fixas, marcando as
@@ -121,7 +121,9 @@ combinações `itemGroup:itemIndex:itemLevel` já presentes em
 | Spirit of Dark Raven | 13 | 31 | 1 |
 
 O Super Vip (tier 2) tem autopick **fixo** (Jewel of Soul + Jewel of
-Bless, gravado automaticamente na compra) — não usa `PUT /account/autopick`.
+Bless). Desde 2026-12-21 a lista vale pelo arquivo `FT/AutoPick.txt` do
+GameServer (coluna SUPER), não pelas linhas gravadas na compra, e a lista
+permitida do Mega Vip também é a desse arquivo (este JSON ficou só para o GET).
 
 ---
 

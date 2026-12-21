@@ -119,8 +119,10 @@ Vip = 60 Cash, Super Vip = 120 Cash, Mega Vip = 240 Cash — todos 30 dias.
 - `POST /shop/purchase` com `catalogId: "vip:<id>"` — ver
   `docs/API_REFERENCE.md` pra contrato completo.
 - `GET/PUT /account/autopick` — GET sempre disponível (mostra o que já
-  foi salvo, mesmo sem ser Mega Vip agora); PUT exige `vip === 3` **no
-  momento da chamada** (não guarda "já foi Mega Vip alguma vez").
+  foi salvo, mesmo sem ser Mega Vip agora). **Desde 2026-12-21 o PUT
+  responde 410 `AUTOPICK_IN_GAME`**: a seleção passou para dentro do jogo
+  (janela Recursos > Autopicker, GameServer `AutoPickConfig.cpp`,
+  `/pick lista` e `/pick set`, lista permitida em `FT/AutoPick.txt`).
 - `POST /admin/accounts/:id/vip` — concede/estende (`tier` 1-3 + `days`)
   ou revoga (`tier: 0`, sem `days`).
 - `GET/PATCH /admin/shop/vip-plans` — só lista e edita preço/ativo.
