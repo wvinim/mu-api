@@ -1,4 +1,5 @@
 const { getPool, sql } = require('./pool');
+const { resolveMailbox } = require('../utils/emailProviders');
 
 /**
  * Acesso à tabela MEMB_INFO — a mesma tabela usada pelo login do client do
@@ -54,6 +55,33 @@ async function findByUsername(username) {
   return mapAccountRow(result.recordset[0]);
 }
 
+/**
+ * Condição SQL "mesma caixa de e-mail" (parâmetros @email e @mailboxLocal).
+ * Para Gmail/Proton ignora pontos etc. e o "+alias" de contas antigas; para
+ * os demais, compara o e-mail inteiro. Só interpola constantes de
+ * emailProviders.js, nunca entrada do usuário.
+ */
+function sameMailboxCondition(family) {
+  if (!family) return 'mail_addr = @email';
+  const domains = family.domains.map((domain) => `'${domain}'`).join(', ');
+  const local = family.ignored.reduce(
+    (expr, char) => `REPLACE(${expr}, '${char}', '')`,
+    "LEFT(mail_addr, CHARINDEX('+', REPLACE(mail_addr, '@', '+') + '+') - 1)",
+  );
+  return `(SUBSTRING(mail_addr, CHARINDEX('@', mail_addr) + 1, 50) IN (${domains}) AND ${local} = @mailboxLocal)`;
+}
+
+/** Já existe conta usando esta caixa (inclusive por outra grafia do endereço)? */
+async function isMailboxTaken(email) {
+  const { local, family } = resolveMailbox(email);
+  const result = await getPool()
+    .request()
+    .input('email', sql.VarChar(50), email)
+    .input('mailboxLocal', sql.VarChar(50), local)
+    .query(`SELECT TOP 1 memb___id AS username FROM MEMB_INFO WHERE ${sameMailboxCondition(family)}`);
+  return result.recordset.length > 0;
+}
+
 async function findAllByEmail(email) {
   const pool = getPool();
   const result = await pool
@@ -81,6 +109,7 @@ async function findAllByEmail(email) {
  */
 async function createAccount({ username, plainPassword, email, passwordHash }) {
   const pool = getPool();
+  const mailbox = resolveMailbox(email);
   const result = await pool
     .request()
     .input('username', sql.VarChar(10), username)
@@ -88,7 +117,8 @@ async function createAccount({ username, plainPassword, email, passwordHash }) {
     .input('displayName', sql.VarChar(10), username)
     .input('email', sql.VarChar(50), email)
     .input('passwordHash', sql.VarChar(255), passwordHash)
-    .input('lockResource', sql.NVarChar(255), `mu-api:register-email:${email.toLowerCase()}`)
+    .input('mailboxLocal', sql.VarChar(50), mailbox.local)
+    .input('lockResource', sql.NVarChar(255), `mu-api:register-email:${mailbox.address}`)
     .query(`
       SET XACT_ABORT ON;
       BEGIN TRANSACTION;
@@ -105,7 +135,7 @@ async function createAccount({ username, plainPassword, email, passwordHash }) {
         RETURN;
       END
 
-      IF EXISTS (SELECT 1 FROM MEMB_INFO WHERE mail_addr = @email)
+      IF EXISTS (SELECT 1 FROM MEMB_INFO WHERE ${sameMailboxCondition(mailbox.family)})
       BEGIN
         COMMIT TRANSACTION;
         SELECT CAST(0 AS BIT) AS created;
@@ -355,6 +385,7 @@ async function setBanned(username, banned) {
 module.exports = {
   findByUsername,
   findAllByEmail,
+  isMailboxTaken,
   createAccount,
   setEmailConfirmed,
   updatePasswordBoth,

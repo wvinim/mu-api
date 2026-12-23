@@ -140,6 +140,29 @@ Server (sem precisar trocar de biblioteca). Ainda em aberto:
    Duplicatas **anteriores** a isso: `npm run dump-duplicate-emails` (só
    leitura) e resolver à mão.
 
+## Provedores de e-mail aceitos no registro (2026-12-22)
+
+O registro só aceita os principais provedores, para barrar e-mail
+temporário: `400 EMAIL_DOMAIN_NOT_ALLOWED`. A lista fica em
+`src/utils/emailProviders.js` (domínio exato, sem curinga). Contas já
+existentes não são afetadas. Cada recusa vai para a auditoria com o domínio
+(`auth.register`, `reason: email_domain_not_allowed`), para achar
+provedores legítimos que faltem na lista.
+
+**Aliases:** e-mail com `+` é recusado (`400 EMAIL_ALIAS_NOT_ALLOWED`), e
+Gmail/Proton são comparados pela caixa real (sem pontos, domínios
+equivalentes), inclusive dentro do lock de `createAccount`.
+
+**Limites por IP:** 10 contas criadas/hora (`RATE_LIMIT_REGISTER_*`, só
+sucesso conta) e 20 pedidos/hora de reenvio + esqueci a senha
+(`RATE_LIMIT_EMAIL_REQUEST_IP_*`). O limite por e-mail ignora maiúsculas e
+acentos, como o banco.
+
+**Falha corrigida — roubo de conta via `forgot-password`:** o link ia para o
+e-mail digitado. Como `mail_addr` ignora acentos, `x@gmáil.com` achava a
+conta de `x@gmail.com` e o token ia para outro domínio. Agora o envio é
+sempre para o endereço salvo na conta (também no reenvio de confirmação).
+
 ## Próxima seção
 
 Seção 3 (Perfil da conta) não tem nenhum "pergunte antes" explícito no

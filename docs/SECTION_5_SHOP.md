@@ -463,3 +463,9 @@ Ainda em aberto (itens 5 e 6 do checklist acima):
 ## Extensões posteriores
 
 - **Gold de presente** (chaves de resgate, 2026-10-08): ver `docs/SECTION_10_GIFT_CODES.md`.
+
+## Escrita do baú com conferência (2026-12-22)
+
+`warehouseRepository.updateItems` só grava se `Items` ainda for igual ao que
+foi lido e a conta continuar offline (mesmo `UPDATE`). Caso contrário nada é
+gravado, o Cash é devolvido e a resposta é `409 WAREHOUSE_CHANGED`.

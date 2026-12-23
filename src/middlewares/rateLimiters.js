@@ -7,11 +7,12 @@ const env = require('../config/env');
  * balancer, precisamos migrar para um store compartilhado (ex: Redis)
  * antes disso virar um problema de bypass entre instâncias.
  */
-function buildLimiter({ windowMinutes, max, keyGenerator, code, message, skipSuccessfulRequests = false }) {
+function buildLimiter({ windowMinutes, max, keyGenerator, code, message, skipSuccessfulRequests = false, skipFailedRequests = false }) {
   return rateLimit({
     windowMs: windowMinutes * 60 * 1000,
     max,
     skipSuccessfulRequests,
+    skipFailedRequests,
     standardHeaders: true,
     legacyHeaders: false,
     keyGenerator,
@@ -20,6 +21,37 @@ function buildLimiter({ windowMinutes, max, keyGenerator, code, message, skipSuc
     },
   });
 }
+
+/**
+ * Chave por e-mail equivalente ao que o banco considera igual (mail_addr
+ * ignora maiúsculas e acentos) — senão "Joao@", "JOAO@" e "joão@" teriam
+ * cada um o seu limite para a mesma conta.
+ */
+function emailKey(req) {
+  const email = String(req.body?.email || 'unknown').normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+  return `email:${email.trim().toLowerCase()}`;
+}
+
+// Só contas criadas contam: erro de digitação ou username em uso não gasta
+// o limite de quem divide o IP (lan house, internet móvel).
+const registerLimiter = buildLimiter({
+  windowMinutes: env.rateLimit.registerWindowMinutes,
+  max: env.rateLimit.registerMax,
+  keyGenerator: (req) => req.ip,
+  code: 'TOO_MANY_REQUESTS',
+  message: 'Muitas contas criadas a partir desta conexão. Tente novamente mais tarde.',
+  skipFailedRequests: true,
+});
+
+// Reenvio de confirmação + esqueci a senha, somados, por IP: impede disparar
+// e-mails para muitos endereços diferentes.
+const emailRequestIpLimiter = buildLimiter({
+  windowMinutes: env.rateLimit.emailRequestIpWindowMinutes,
+  max: env.rateLimit.emailRequestIpMax,
+  keyGenerator: (req) => req.ip,
+  code: 'TOO_MANY_REQUESTS',
+  message: 'Muitos pedidos de e-mail. Tente novamente mais tarde.',
+});
 
 const loginIpLimiter = buildLimiter({
   windowMinutes: env.rateLimit.loginWindowMinutes,
@@ -40,7 +72,7 @@ const loginUsernameLimiter = buildLimiter({
 const resendConfirmationLimiter = buildLimiter({
   windowMinutes: env.rateLimit.resendConfirmationWindowMinutes,
   max: env.rateLimit.resendConfirmationMax,
-  keyGenerator: (req) => `email:${req.body?.email || 'unknown'}`,
+  keyGenerator: emailKey,
   code: 'TOO_MANY_REQUESTS',
   message: 'Muitos pedidos de reenvio de confirmação. Tente novamente mais tarde.',
 });
@@ -48,7 +80,7 @@ const resendConfirmationLimiter = buildLimiter({
 const forgotPasswordLimiter = buildLimiter({
   windowMinutes: env.rateLimit.forgotPasswordWindowMinutes,
   max: env.rateLimit.forgotPasswordMax,
-  keyGenerator: (req) => `email:${req.body?.email || 'unknown'}`,
+  keyGenerator: emailKey,
   code: 'TOO_MANY_REQUESTS',
   message: 'Muitos pedidos de redefinição de senha. Tente novamente mais tarde.',
 });
@@ -119,6 +151,8 @@ const campaignVisitLimiter = buildLimiter({
 });
 
 module.exports = {
+  registerLimiter,
+  emailRequestIpLimiter,
   loginIpLimiter,
   loginUsernameLimiter,
   resendConfirmationLimiter,

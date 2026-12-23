@@ -10,6 +10,7 @@ const tokenService = require('../services/tokenService');
 const emailService = require('../services/emailService');
 const { WELCOME_BONUS } = require('../services/welcomeBonus');
 const logger = require('../utils/logger');
+const { getEmailDomain, isAllowedEmailDomain, hasPlusAlias } = require('../utils/emailProviders');
 
 const BCRYPT_ROUNDS = 12;
 
@@ -59,6 +60,26 @@ async function register(req, res, next) {
     const { username, password, email, ref, visitorId } = req.body;
     const meta = requestMeta(req);
 
+    if (!isAllowedEmailDomain(email)) {
+      await auditLog.record({
+        username,
+        eventType: 'auth.register',
+        success: false,
+        ...meta,
+        details: { reason: 'email_domain_not_allowed', domain: getEmailDomain(email) },
+      });
+      throw new AppError(
+        400,
+        'EMAIL_DOMAIN_NOT_ALLOWED',
+        'Use um e-mail de um provedor conhecido, como Gmail, Outlook, Hotmail, Yahoo ou iCloud.',
+      );
+    }
+
+    if (hasPlusAlias(email)) {
+      await auditLog.record({ username, eventType: 'auth.register', success: false, ...meta, details: { reason: 'email_alias_not_allowed' } });
+      throw new AppError(400, 'EMAIL_ALIAS_NOT_ALLOWED', 'Use seu e-mail principal, sem o sinal "+".');
+    }
+
     const existing = await accountsRepository.findByUsername(username);
     if (existing) {
       await auditLog.record({ username, eventType: 'auth.register', success: false, ...meta, details: { reason: 'username_taken' } });
@@ -67,8 +88,7 @@ async function register(req, res, next) {
 
     // Checagem antecipada (evita o bcrypt à toa). A garantia de verdade,
     // inclusive contra registros simultâneos, está no createAccount.
-    const sameEmail = await accountsRepository.findAllByEmail(email);
-    if (sameEmail.length > 0) {
+    if (await accountsRepository.isMailboxTaken(email)) {
       await auditLog.record({ username, eventType: 'auth.register', success: false, ...meta, details: { reason: 'email_taken' } });
       throw new AppError(409, 'EMAIL_TAKEN', 'Este e-mail já está vinculado a outra conta.');
     }
@@ -154,7 +174,8 @@ async function resendConfirmation(req, res, next) {
     if (accounts.length === 1 && !accounts[0].emailConfirmed) {
       const token = await tokenService.createAccountToken(accounts[0].username, 'email_confirm', env.emailTokenTtlHours);
       try {
-        await emailService.sendConfirmationEmail(email, token);
+        // Sempre para o endereço salvo — ver forgotPassword.
+        await emailService.sendConfirmationEmail(accounts[0].email, token);
       } catch (err) {
         logger.error({ err, email }, 'Falha ao reenviar e-mail de confirmação');
       }
@@ -237,7 +258,10 @@ async function forgotPassword(req, res, next) {
     if (accounts.length === 1) {
       const token = await tokenService.createAccountToken(accounts[0].username, 'password_reset', env.passwordResetTokenTtlHours);
       try {
-        await emailService.sendPasswordResetEmail(email, token);
+        // Sempre para o endereço SALVO, nunca para o digitado: a collation de
+        // mail_addr ignora acentos, então "x@gmáil.com" encontra a conta de
+        // "x@gmail.com" — e o token iria para um domínio de terceiros.
+        await emailService.sendPasswordResetEmail(accounts[0].email, token);
       } catch (err) {
         logger.error({ err, email }, 'Falha ao enviar e-mail de redefinição de senha');
       }

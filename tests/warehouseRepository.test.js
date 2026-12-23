@@ -109,15 +109,22 @@ describe('warehouseRepository.updateItems', () => {
         inputs.push([name, value]);
         return request;
       }),
-      query: jest.fn().mockResolvedValue({}),
+      query: jest.fn().mockResolvedValue({ recordset: [{ affected: 1 }] }),
     };
     getPool.mockReturnValue({ request: () => request });
 
-    await warehouseRepository.updateItems('player1', 7, Buffer.alloc(1920, 0x00));
+    const expected = Buffer.alloc(1920, 0xff);
+    await expect(warehouseRepository.updateItems('player1', 7, Buffer.alloc(1920, 0x00), expected)).resolves.toBe(true);
 
     const sqlText = request.query.mock.calls[0][0];
     expect(sqlText).toMatch(/UPDATE warehouse SET Items = @items/);
     expect(sqlText).toMatch(/WHERE AccountID = @accountId AND VaultID = @vaultId/);
+    expect(sqlText).toMatch(/AND Items = @expectedItems/);
+    expect(sqlText).toMatch(/NOT EXISTS \(SELECT 1 FROM MEMB_STAT WHERE memb___id = @accountId AND ConnectStat = 1\)/);
     expect(inputs).toContainEqual(['vaultId', 7]);
+    expect(inputs).toContainEqual(['expectedItems', expected]);
+
+    request.query.mockResolvedValue({ recordset: [{ affected: 0 }] });
+    await expect(warehouseRepository.updateItems('player1', 7, expected, expected)).resolves.toBe(false);
   });
 });

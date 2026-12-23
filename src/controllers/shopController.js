@@ -174,6 +174,18 @@ async function purchaseCreditPackage(req, res, id, username, meta, gift) {
   });
 }
 
+/** Lança (e quem chamou estorna o Cash) se o baú mudou desde a leitura. */
+async function saveWarehouse(username, vaultId, newItems, readItems) {
+  const saved = await warehouseRepository.updateItems(username, vaultId, newItems, readItems);
+  if (!saved) {
+    throw new AppError(
+      409,
+      'WAREHOUSE_CHANGED',
+      'Seu baú mudou durante a compra ou você entrou no jogo. Nada foi cobrado — saia do jogo e tente de novo.',
+    );
+  }
+}
+
 async function purchaseItem(req, res, id, username, meta) {
   const item = await shopItemsRepository.findById(id);
   if (!item || !item.Active) throw new AppError(404, 'NOT_FOUND', 'Item não encontrado.');
@@ -202,7 +214,7 @@ async function purchaseItem(req, res, id, username, meta) {
       itemLevel: item.ItemLevel,
       quantity: item.Quantity,
     });
-    await warehouseRepository.updateItems(username, vaultId, insertResult.buffer);
+    await saveWarehouse(username, vaultId, insertResult.buffer, itemsBuffer);
   } catch (err) {
     // Falhou depois de já ter debitado — devolve os créditos.
     await accountsRepository.creditCash(username, item.PriceCredits);
@@ -282,7 +294,7 @@ async function purchaseBundle(req, res, id, username, meta) {
   let insertResult;
   try {
     insertResult = warehouseService.insertItemsIntoWarehouse(itemsBuffer, componentSpecs);
-    await warehouseRepository.updateItems(username, vaultId, insertResult.buffer);
+    await saveWarehouse(username, vaultId, insertResult.buffer, itemsBuffer);
   } catch (err) {
     // Tudo ou nada: se faltou espaço pra qualquer item do pacote, nada foi
     // gravado no baú — só precisa estornar o débito.

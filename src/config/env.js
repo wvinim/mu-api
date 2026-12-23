@@ -104,6 +104,10 @@ const env = {
   rateLimit: {
     loginMax: int('RATE_LIMIT_LOGIN_MAX', 5),
     loginWindowMinutes: int('RATE_LIMIT_LOGIN_WINDOW_MINUTES', 15),
+    registerMax: int('RATE_LIMIT_REGISTER_MAX', 10),
+    registerWindowMinutes: int('RATE_LIMIT_REGISTER_WINDOW_MINUTES', 60),
+    emailRequestIpMax: int('RATE_LIMIT_EMAIL_REQUEST_IP_MAX', 20),
+    emailRequestIpWindowMinutes: int('RATE_LIMIT_EMAIL_REQUEST_IP_WINDOW_MINUTES', 60),
     forgotPasswordMax: int('RATE_LIMIT_FORGOT_PASSWORD_MAX', 3),
     forgotPasswordWindowMinutes: int('RATE_LIMIT_FORGOT_PASSWORD_WINDOW_MINUTES', 60),
     resendConfirmationMax: int('RATE_LIMIT_RESEND_CONFIRMATION_MAX', 3),

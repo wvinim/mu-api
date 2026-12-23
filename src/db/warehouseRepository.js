@@ -57,14 +57,27 @@ async function ensureRowAndGetItems(accountId) {
   }
 }
 
-async function updateItems(accountId, vaultId, itemsBuffer) {
+/**
+ * Grava o baú só se ele ainda estiver igual a `expectedItems` (o que foi
+ * lido em ensureRowAndGetItems) e a conta continuar fora do jogo. Sem isso,
+ * uma mudança entre a leitura e a escrita (jogo, mercado) seria apagada.
+ * Retorna false se nada foi gravado — quem chama estorna o Cash.
+ */
+async function updateItems(accountId, vaultId, itemsBuffer, expectedItems) {
   const pool = getPool();
-  await pool
+  const result = await pool
     .request()
     .input('accountId', sql.VarChar(10), accountId)
     .input('vaultId', sql.Int, vaultId)
     .input('items', sql.VarBinary(1920), itemsBuffer)
-    .query('UPDATE warehouse SET Items = @items WHERE AccountID = @accountId AND VaultID = @vaultId');
+    .input('expectedItems', sql.VarBinary(1920), expectedItems)
+    .query(`
+      UPDATE warehouse SET Items = @items
+      WHERE AccountID = @accountId AND VaultID = @vaultId AND Items = @expectedItems
+        AND NOT EXISTS (SELECT 1 FROM MEMB_STAT WHERE memb___id = @accountId AND ConnectStat = 1);
+      SELECT @@ROWCOUNT AS affected;
+    `);
+  return result.recordset[0].affected > 0;
 }
 
 module.exports = { ensureRowAndGetItems, updateItems };

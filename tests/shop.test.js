@@ -323,7 +323,7 @@ describe('POST /api/v1/shop/purchase — resgate de item (vai pro baú da conta,
     // VaultID não-zero de propósito — regressão do bug em que o código
     // assumia VaultID=0 e gravava no lugar errado (ou duplicava a linha).
     warehouseRepository.ensureRowAndGetItems.mockResolvedValue({ items: Buffer.from(EMPTY_WAREHOUSE), vaultId: 7 });
-    warehouseRepository.updateItems.mockResolvedValue();
+    warehouseRepository.updateItems.mockResolvedValue(true);
     itemRedemptionsRepository.create.mockResolvedValue();
 
     const res = await request(app)
@@ -344,6 +344,29 @@ describe('POST /api/v1/shop/purchase — resgate de item (vai pro baú da conta,
     expect(itemRedemptionsRepository.create).toHaveBeenCalledWith(
       expect.not.objectContaining({ characterName: expect.anything() }),
     );
+  });
+
+  it.each([
+    ['item:2', () => shopItemsRepository.findById.mockResolvedValue({ Id: 2, Name: 'Item', PriceCredits: 100, ItemGroup: 14, ItemIndex: 5, ItemLevel: 1, Quantity: 1, Active: true })],
+    ['bundle:2', () => shopBundlesRepository.findById.mockResolvedValue({
+      Id: 2, Name: 'Pacote', PriceCredits: 100, Active: true,
+      Items: [{ ItemId: 1, ItemName: 'Item', ComponentQuantity: 2, ItemGroup: 14, ItemIndex: 5, ItemLevel: 1, ItemQuantity: 1 }],
+    })],
+  ])('%s: baú mudou entre a leitura e a escrita → 409 e estorna o Cash', async (catalogId, mockProduct) => {
+    mockProduct();
+    const readItems = Buffer.from(EMPTY_WAREHOUSE);
+    accountsRepository.isAccountOnline.mockResolvedValue(false);
+    accountsRepository.debitCash.mockResolvedValue(true);
+    warehouseRepository.ensureRowAndGetItems.mockResolvedValue({ items: readItems, vaultId: 0 });
+    warehouseRepository.updateItems.mockResolvedValue(false);
+
+    const res = await request(app).post('/api/v1/shop/purchase').set('Authorization', authHeader()).send({ catalogId });
+
+    expect(res.status).toBe(409);
+    expect(res.body.error.code).toBe('WAREHOUSE_CHANGED');
+    expect(warehouseRepository.updateItems.mock.calls[0][3]).toBe(readItems);
+    expect(accountsRepository.creditCash).toHaveBeenCalledWith('player1', 100);
+    expect(itemRedemptionsRepository.create).not.toHaveBeenCalled();
   });
 
   it('rejeita com baú cheio SEM debitar créditos (checagem é antes do débito)', async () => {
@@ -412,7 +435,7 @@ describe('POST /api/v1/shop/purchase — resgate de pacote (bundle, vai pro baú
     accountsRepository.isAccountOnline.mockResolvedValue(false);
     accountsRepository.debitCash.mockResolvedValue(true);
     warehouseRepository.ensureRowAndGetItems.mockResolvedValue({ items: Buffer.from(EMPTY_WAREHOUSE), vaultId: 0 });
-    warehouseRepository.updateItems.mockResolvedValue();
+    warehouseRepository.updateItems.mockResolvedValue(true);
     bundleRedemptionsRepository.create.mockResolvedValue();
 
     const res = await request(app)

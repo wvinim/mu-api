@@ -44,10 +44,10 @@ describe('charactersRepository.findRanking — total', () => {
     expect(queries[0]).toMatch(/WHERE c\.HideFromRanking = 0\s/);
   });
 
-  it('nunca passa de 10, mesmo pedindo mais', async () => {
+  it('nunca passa de 30, mesmo pedindo mais', async () => {
     const { inputs } = mockPool();
     await charactersRepository.findRanking({ period: 'total', limit: 50 });
-    expect(inputs.top).toBe(10);
+    expect(inputs.top).toBe(30);
   });
 
   it('filtra a raça inteira por faixa', async () => {
@@ -66,7 +66,7 @@ describe('charactersRepository.findRanking — períodos', () => {
 
     const result = await charactersRepository.findRanking({ period, previous: true });
 
-    expect(inputs).toMatchObject({ prev: 1, top: 10 });
+    expect(inputs).toMatchObject({ prev: 1, top: 30 });
     const q = queries[0];
     expect(q).toMatch(/SET @Hoje = CAST\(GETDATE\(\) AS date\)/);
     expect(q).toMatch(/FROM dbo\.ResetDiario r WITH \(NOLOCK\)\s+WHERE r\.Dia BETWEEN @Ini AND @Fim/);

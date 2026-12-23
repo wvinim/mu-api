@@ -4,6 +4,8 @@ const validate = require('../middlewares/validate');
 const requireAuth = require('../middlewares/auth');
 const schemas = require('../validators/authValidators');
 const {
+  registerLimiter,
+  emailRequestIpLimiter,
   loginIpLimiter,
   loginUsernameLimiter,
   resendConfirmationLimiter,
@@ -13,10 +15,11 @@ const controller = require('../controllers/authController');
 
 const router = Router();
 
-router.post('/auth/register', validate(schemas.register), controller.register);
+router.post('/auth/register', registerLimiter, validate(schemas.register), controller.register);
 router.post('/auth/confirm-email', validate(schemas.confirmEmail), controller.confirmEmail);
 router.post(
   '/auth/resend-confirmation',
+  emailRequestIpLimiter,
   resendConfirmationLimiter,
   validate(schemas.resendConfirmation),
   controller.resendConfirmation,
@@ -32,6 +35,7 @@ router.post('/auth/refresh-token', validate(schemas.refreshToken), controller.re
 router.post('/auth/logout', validate(schemas.refreshToken), controller.logout);
 router.post(
   '/auth/forgot-password',
+  emailRequestIpLimiter,
   forgotPasswordLimiter,
   validate(schemas.forgotPassword),
   controller.forgotPassword,

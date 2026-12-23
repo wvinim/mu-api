@@ -17,6 +17,7 @@
     "efi-homolog-check": "node scripts/efiHomologCheck.js",
     "efi-webhook": "node scripts/efiWebhook.js",
     "dump-duplicate-emails": "node scripts/dumpDuplicateEmails.js",
+    "dump-email-domains": "node scripts/dumpEmailDomains.js",
     "generate-dkim-key": "node scripts/generateDkimKey.js",
     "check-dkim": "node scripts/checkDkim.js"
   },

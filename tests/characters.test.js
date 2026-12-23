@@ -38,13 +38,13 @@ describe('GET /api/v1/characters/ranking', () => {
     });
   });
 
-  it('limit acima de 10 vira 10 (front antigo manda 20); acima de 100 é 400', async () => {
+  it('limit acima de 30 vira 30; acima de 100 é 400', async () => {
     charactersRepository.findRanking.mockResolvedValue(ok());
 
-    const res = await request(app).get('/api/v1/characters/ranking?page=3&limit=20&period=day');
+    const res = await request(app).get('/api/v1/characters/ranking?page=3&limit=50&period=day');
     expect(res.status).toBe(200);
-    expect(res.body.limit).toBe(10);
-    expect(charactersRepository.findRanking).toHaveBeenCalledWith(expect.objectContaining({ period: 'day', limit: 10 }));
+    expect(res.body.limit).toBe(30);
+    expect(charactersRepository.findRanking).toHaveBeenCalledWith(expect.objectContaining({ period: 'day', limit: 30 }));
 
     expect((await request(app).get('/api/v1/characters/ranking?limit=999')).status).toBe(400);
   });

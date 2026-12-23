@@ -1,6 +1,7 @@
 // Evita que os testes de login fiquem acoplados ao rate limit em memória
 // (o limiter é compartilhado pelo processo inteiro do arquivo de teste).
 process.env.RATE_LIMIT_LOGIN_MAX = '1000';
+process.env.RATE_LIMIT_REGISTER_MAX = '1000';
 
 const request = require('supertest');
 const bcrypt = require('bcrypt');
@@ -13,6 +14,7 @@ jest.mock('../src/db/auditLogRepository');
 const app = require('../src/app');
 const accountsRepository = require('../src/db/accountsRepository');
 const refreshTokensRepository = require('../src/db/refreshTokensRepository');
+const auditLogRepository = require('../src/db/auditLogRepository');
 const tokenService = require('../src/services/tokenService');
 const { sha256Hex } = require('../src/utils/crypto');
 
@@ -20,7 +22,7 @@ function makeAccount(overrides = {}) {
   return {
     username: 'player1',
     displayName: 'player1',
-    email: 'player1@example.com',
+    email: 'player1@gmail.com',
     emailConfirmed: true,
     banned: false,
     webPasswordHash: bcrypt.hashSync('senha123', 4),
@@ -33,12 +35,43 @@ beforeEach(() => {
 });
 
 describe('POST /api/v1/auth/register', () => {
+  it.each(['x@mailinator.com', 'x@gmail.com.mailinator.com', 'x@fakegmail.com', 'x@sub.gmail.com'])(
+    'recusa e-mail fora dos principais provedores: %s',
+    async (email) => {
+      const res = await request(app)
+        .post('/api/v1/auth/register')
+        .send({ username: 'novo123', password: 'senha123', email });
+
+      expect(res.status).toBe(400);
+      expect(res.body.error.code).toBe('EMAIL_DOMAIN_NOT_ALLOWED');
+      expect(accountsRepository.createAccount).not.toHaveBeenCalled();
+      expect(auditLogRepository.record).toHaveBeenCalledWith(
+        expect.objectContaining({
+          success: false,
+          details: { reason: 'email_domain_not_allowed', domain: email.split('@')[1] },
+        }),
+      );
+    },
+  );
+
+  it('aceita provedor da lista em maiúsculas', async () => {
+    accountsRepository.findByUsername.mockResolvedValue(null);
+    accountsRepository.isMailboxTaken.mockResolvedValue(false);
+    accountsRepository.createAccount.mockResolvedValue({ created: true });
+
+    const res = await request(app)
+      .post('/api/v1/auth/register')
+      .send({ username: 'novo123', password: 'senha123', email: 'Novo@GMAIL.com' });
+
+    expect(res.status).toBe(201);
+  });
+
   it('rejeita username já existente com 409', async () => {
     accountsRepository.findByUsername.mockResolvedValue(makeAccount());
 
     const res = await request(app)
       .post('/api/v1/auth/register')
-      .send({ username: 'player1', password: 'senha123', email: 'novo@example.com' });
+      .send({ username: 'player1', password: 'senha123', email: 'novo@gmail.com' });
 
     expect(res.status).toBe(409);
     expect(res.body.error.code).toBe('USERNAME_TAKEN');
@@ -47,11 +80,11 @@ describe('POST /api/v1/auth/register', () => {
 
   it('rejeita e-mail já vinculado a outra conta com 409', async () => {
     accountsRepository.findByUsername.mockResolvedValue(null);
-    accountsRepository.findAllByEmail.mockResolvedValue([makeAccount()]);
+    accountsRepository.isMailboxTaken.mockResolvedValue(true);
 
     const res = await request(app)
       .post('/api/v1/auth/register')
-      .send({ username: 'novo123', password: 'senha123', email: 'player1@example.com' });
+      .send({ username: 'novo123', password: 'senha123', email: 'player1@gmail.com' });
 
     expect(res.status).toBe(409);
     expect(res.body.error.code).toBe('EMAIL_TAKEN');
@@ -60,12 +93,12 @@ describe('POST /api/v1/auth/register', () => {
 
   it('rejeita com 409 quando outro registro do mesmo e-mail vence a corrida', async () => {
     accountsRepository.findByUsername.mockResolvedValue(null);
-    accountsRepository.findAllByEmail.mockResolvedValue([]);
+    accountsRepository.isMailboxTaken.mockResolvedValue(false);
     accountsRepository.createAccount.mockResolvedValue({ created: false });
 
     const res = await request(app)
       .post('/api/v1/auth/register')
-      .send({ username: 'novo123', password: 'senha123', email: 'player1@example.com' });
+      .send({ username: 'novo123', password: 'senha123', email: 'player1@gmail.com' });
 
     expect(res.status).toBe(409);
     expect(res.body.error.code).toBe('EMAIL_TAKEN');
@@ -73,16 +106,16 @@ describe('POST /api/v1/auth/register', () => {
 
   it('cria a conta e grava as duas colunas de senha (texto puro + hash)', async () => {
     accountsRepository.findByUsername.mockResolvedValue(null);
-    accountsRepository.findAllByEmail.mockResolvedValue([]);
+    accountsRepository.isMailboxTaken.mockResolvedValue(false);
     accountsRepository.createAccount.mockResolvedValue({ created: true });
 
     const res = await request(app)
       .post('/api/v1/auth/register')
-      .send({ username: 'novo123', password: 'senha123', email: 'novo@example.com' });
+      .send({ username: 'novo123', password: 'senha123', email: 'novo@gmail.com' });
 
     expect(res.status).toBe(201);
     expect(accountsRepository.createAccount).toHaveBeenCalledWith(
-      expect.objectContaining({ username: 'novo123', plainPassword: 'senha123', email: 'novo@example.com' }),
+      expect.objectContaining({ username: 'novo123', plainPassword: 'senha123', email: 'novo@gmail.com' }),
     );
     const call = accountsRepository.createAccount.mock.calls[0][0];
     expect(call.passwordHash).not.toBe('senha123');
@@ -92,7 +125,7 @@ describe('POST /api/v1/auth/register', () => {
   it('rejeita senha maior que 10 caracteres (limite da coluna memb__pwd)', async () => {
     const res = await request(app)
       .post('/api/v1/auth/register')
-      .send({ username: 'novo123', password: 'senhaMuitoGrande', email: 'novo@example.com' });
+      .send({ username: 'novo123', password: 'senhaMuitoGrande', email: 'novo@gmail.com' });
 
     expect(res.status).toBe(400);
     expect(res.body.error.code).toBe('VALIDATION_ERROR');

@@ -73,11 +73,11 @@ describe('POST /api/v1/campaigns/visit', () => {
 });
 
 describe('POST /api/v1/auth/register com ref de campanha', () => {
-  const account = { username: 'novo123', password: 'senha123', email: 'novo@example.com' };
+  const account = { username: 'novo123', password: 'senha123', email: 'novo@gmail.com' };
 
   beforeEach(() => {
     accountsRepository.findByUsername.mockResolvedValue(null);
-    accountsRepository.findAllByEmail.mockResolvedValue([]);
+    accountsRepository.isMailboxTaken.mockResolvedValue(false);
     accountsRepository.createAccount.mockResolvedValue({ created: true });
   });
 
