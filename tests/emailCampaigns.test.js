@@ -238,6 +238,34 @@ describe('assunto com o nome do jogador', () => {
     expect(message.text).toContain('Para não receber mais novidades:');
   });
 
+  it('natal tem o público da sem-instalar-nada, nome escapado, todas as artes, links e descadastro', async () => {
+    emailCampaignsRepository.findRecipientAccounts.mockResolvedValue([
+      { username: 'ok1', displayName: 'Fu<la>no', email: 'ok@x.com', emailConfirmedFlag: '1', banFlag: '0' },
+      { username: 'pend', displayName: 'P', email: 'pend@x.com', emailConfirmedFlag: '0', banFlag: '0' },
+      { username: 'ban', displayName: 'B', email: 'ban@x.com', emailConfirmedFlag: '1', banFlag: '1' },
+      { username: 'testebeta', displayName: 'T', email: 'tb@x.com', emailConfirmedFlag: '1', banFlag: '0' },
+      { username: 'mesq', displayName: 'M', email: 'mesquita.bitcoins@gmail.com', emailConfirmedFlag: '1', banFlag: '0' },
+    ]);
+
+    const recipients = await emailCampaignService.findPendingRecipients('natal');
+    expect(recipients.map((r) => r.accountId)).toEqual(['ok1', 'ban']);
+
+    await request(app).post('/api/v1/admin/email-campaigns/natal/send').set('Authorization', authHeader('adminuser'));
+    await waitForJob('natal');
+
+    const [, message] = emailService.sendCampaignEmail.mock.calls[0];
+    expect(message.subject).toBe('Olá, Fu<la>no! 🎄 Exp em dobro de Natal até domingo no MU PRO');
+    expect(message.html).toContain('Olá, Fu&lt;la&gt;no!');
+    expect(message.html).not.toMatch(/\{\{|\$\{|undefined/);
+    const arts = message.html.match(/https:\/\/mupro\.vip\/img\/email-natal[a-z0-9-]*\.jpg/g);
+    expect(new Set(arts).size).toBe(13);
+    expect(message.html).toContain('href="https://mupro.vip/guias/arena-pvp"');
+    expect(message.html).toContain('href="https://mupro.vip/guias/bosses"');
+    expect(message.html).toContain('Não quero mais receber novidades');
+    expect(message.text).toContain('domingo (27/12) às 19h15');
+    expect(message.text).toContain('Para não receber mais novidades:');
+  });
+
   it('o status mostra o assunto com {nome}', async () => {
     const res = await request(app).get('/api/v1/admin/email-campaigns/tudo-que-faltava').set('Authorization', authHeader('adminuser'));
     expect(res.body.data?.subject ?? res.body.subject).toMatch(/^Olá, \{nome\}! /);

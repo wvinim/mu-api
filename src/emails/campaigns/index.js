@@ -14,6 +14,7 @@ const CAMPAIGNS = Object.freeze({
   'exp-em-dobro': require('./doubleExpWeekendEmail'),
   'exp-20-resets': require('./firstResetsDoubleExpEmail'),
   'sem-instalar-nada': require('./playInBrowserEmail'),
+  natal: require('./christmasEmail'),
 });
 
 function getCampaign(key) {

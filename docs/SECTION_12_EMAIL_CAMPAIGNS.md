@@ -18,6 +18,8 @@ painel de admin, com descadastro.
   ainda exclui um endereço por `excludeEmails` (pedido em 07/12).
   A `sem-instalar-nada` (2026-12-11, versão web no navegador do celular)
   tem o mesmo público da `exp-20-resets`.
+  A `natal` (2026-12-24, exp em dobro até 27/12 às 19h15, Arena PvP e bosses)
+  também tem esse público. Não dispare depois do prazo da exp em dobro.
   Sem `audience`, vale a regra acima.
 - **Teste primeiro:** `POST /admin/email-campaigns/:key/test` manda só para
   o seu e-mail (ou para `to`), com `[TESTE]` no assunto. Não grava nada.
