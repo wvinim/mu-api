@@ -15,4 +15,9 @@ const rankingQuery = Joi.object({
   classCode: Joi.number().integer().min(0).max(255),
 });
 
-module.exports = { rankingQuery };
+// Ranking de MR: sempre o top 30 desde o wipe, com filtro opcional de raça.
+const mrRankingQuery = Joi.object({
+  classCode: Joi.number().integer().min(0).max(255),
+});
+
+module.exports = { rankingQuery, mrRankingQuery };

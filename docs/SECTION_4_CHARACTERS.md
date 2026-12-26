@@ -90,3 +90,12 @@ ranking por `Resets` deixou de medir progresso. Agora:
   tabela nova; a API nova sem a tabela dá erro só nos períodos.
 - Limpeza futura (manter mês atual + 2 anteriores):
   `DELETE FROM dbo.ResetDiario WHERE Dia < DATEADD(month, DATEDIFF(month, 0, GETDATE()) - 2, 0)`.
+
+## Adendo (2026-12-26): ranking de MR
+
+- `GET /api/v1/characters/ranking/mr` (`?classCode` opcional): top 30 de
+  trocas de resets por Jewel of Excellent no Time Collector.
+- Fonte: `dbo.TimeCollectorLog` (1 linha por troca, gravada pela procedure
+  `TIME_COLLECTOR_EXEC`). Conta desde o wipe; o GameServer não muda. Se o log
+  for limpo, o ranking zera junto: não apagar linhas dele.
+- **Ordem de deploy:** `migrations/0022_mr_ranking.sql` (GRANT) → API → front.

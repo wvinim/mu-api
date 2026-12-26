@@ -129,3 +129,32 @@ describe('charactersRepository.findRanking — colunas', () => {
     expect(select).not.toMatch(/Strength|Dexterity|Vitality|Energy|Leadership|Experience|PkCount|PkLevel|Money|MapPos|AccountID/);
   });
 });
+
+describe('charactersRepository.findMrRanking', () => {
+  it('conta as trocas da TimeCollectorLog; empate pela última troca mais antiga', async () => {
+    const { inputs, queries } = mockPool();
+
+    await charactersRepository.findMrRanking({ limit: 100 });
+
+    expect(inputs.top).toBe(30);
+    expect(queries[0]).toMatch(/FROM dbo\.TimeCollectorLog t WITH \(NOLOCK\)/);
+    expect(queries[0]).toMatch(/ORDER BY t\.Qtd DESC, t\.Ultima ASC, c\.Name;/);
+    expect(queries[0]).toMatch(/WHERE c\.HideFromRanking = 0\s/);
+  });
+
+  it('JOIN por nome e conta com COLLATE; a conta não sai no resultado', async () => {
+    const { queries } = mockPool();
+
+    await charactersRepository.findMrRanking();
+
+    expect(queries[0]).toMatch(/c\.Name COLLATE Latin1_General_BIN = t\.Nome/);
+    expect(queries[0]).toMatch(/c\.AccountID COLLATE Latin1_General_BIN = t\.Conta/);
+    expect(queries[0].split('SELECT TOP')[1].split('FROM Trocas')[0]).not.toMatch(/Conta|AccountID/);
+  });
+
+  it('filtra a raça inteira', async () => {
+    const { inputs } = mockPool();
+    await charactersRepository.findMrRanking({ raceCode: 16 });
+    expect(inputs).toMatchObject({ raceMin: 16, raceMax: 32 });
+  });
+});

@@ -17,6 +17,31 @@ describe('GET /api/v1/characters/:name', () => {
   });
 });
 
+describe('GET /api/v1/characters/ranking/mr', () => {
+  const items = [{ rank: '1', name: 'Hero1', level: 400, classCode: 16, masterResets: 7 }];
+
+  it('público; cacheia; códigos da mesma raça dividem o cache', async () => {
+    charactersRepository.findMrRanking.mockResolvedValue(items);
+
+    const all = await request(app).get('/api/v1/characters/ranking/mr');
+    await request(app).get('/api/v1/characters/ranking/mr');
+    expect(all.status).toBe(200);
+    expect(all.body).toEqual({ items });
+    expect(charactersRepository.findMrRanking).toHaveBeenCalledTimes(1);
+    expect(charactersRepository.findMrRanking).toHaveBeenCalledWith({ raceCode: undefined });
+
+    await request(app).get('/api/v1/characters/ranking/mr?classCode=16');
+    await request(app).get('/api/v1/characters/ranking/mr?classCode=17');
+    expect(charactersRepository.findMrRanking).toHaveBeenCalledTimes(2);
+    expect(charactersRepository.findMrRanking).toHaveBeenLastCalledWith({ raceCode: 16 });
+  });
+
+  it('rejeita classCode inválido', async () => {
+    expect((await request(app).get('/api/v1/characters/ranking/mr?classCode=abc')).status).toBe(400);
+    expect(charactersRepository.findMrRanking).not.toHaveBeenCalled();
+  });
+});
+
 describe('GET /api/v1/characters/ranking', () => {
   const ok = (extra = {}) => ({ items: [{ name: 'Hero1', rank: 1 }], periodStart: null, periodEnd: null, ...extra });
 

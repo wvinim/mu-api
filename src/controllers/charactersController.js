@@ -47,4 +47,25 @@ async function getRanking(req, res, next) {
   }
 }
 
-module.exports = { getRanking };
+// Ranking de MR (trocas por Jewel of Excellent): total desde o wipe, top 30.
+const mrRankingCache = new TtlCache(env.rankingCacheTtlSeconds);
+
+async function getMrRanking(req, res, next) {
+  try {
+    const { classCode } = req.query;
+    const raceCode = classCode === undefined ? undefined : classCode & 0xf0; // raça inteira, como acima
+    const cacheKey = String(raceCode);
+
+    let items = mrRankingCache.get(cacheKey);
+    if (!items) {
+      items = await charactersRepository.findMrRanking({ raceCode });
+      mrRankingCache.set(cacheKey, items);
+    }
+
+    res.json({ items });
+  } catch (err) {
+    next(err);
+  }
+}
+
+module.exports = { getRanking, getMrRanking };

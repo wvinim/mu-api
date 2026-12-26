@@ -185,9 +185,52 @@ async function findRanking({ period = 'total', previous = false, raceCode, limit
   };
 }
 
+/**
+ * Ranking de MR: quantas vezes cada personagem trocou resets por 1 Jewel of
+ * Excellent no Time Collector. 1 troca = 1 linha em dbo.TimeCollectorLog
+ * (procedure TIME_COLLECTOR_EXEC do GameServer; GRANT na migration 0022).
+ * Total desde o wipe de 2026-11-26, sem período.
+ *
+ * Empate: quem chegou primeiro ao número (última troca mais antiga), depois
+ * o nome. O JOIN confere também a conta: um nome apagado e recriado em outra
+ * conta não herda as trocas. COLLATE explícito porque a TimeCollectorLog foi
+ * criada com a collation padrão do banco, diferente da de Character.
+ */
+async function findMrRanking({ raceCode, limit = RANKING_TOP } = {}) {
+  const top = Math.min(Math.max(1, limit), RANKING_TOP);
+  const request = getPool().request().input('top', sql.Int, top);
+  const whereClause = rankingFilters(request, raceCode, 'c');
+
+  const result = await request.query(`
+    WITH Trocas AS (
+      SELECT
+        t.Name COLLATE Latin1_General_BIN      AS Nome,
+        t.memb___id COLLATE Latin1_General_BIN AS Conta,
+        COUNT(t.Name) AS Qtd,
+        MAX(t.Data)   AS Ultima
+      FROM dbo.TimeCollectorLog t WITH (NOLOCK)
+      GROUP BY t.Name COLLATE Latin1_General_BIN, t.memb___id COLLATE Latin1_General_BIN
+    )
+    SELECT TOP (@top)
+      c.Name   AS name,
+      c.cLevel AS level,
+      c.Class  AS classCode,
+      t.Qtd    AS masterResets,
+      ROW_NUMBER() OVER (ORDER BY t.Qtd DESC, t.Ultima ASC, c.Name) AS rank
+    FROM Trocas t
+    JOIN Character c WITH (NOLOCK)
+      ON c.Name COLLATE Latin1_General_BIN = t.Nome
+     AND c.AccountID COLLATE Latin1_General_BIN = t.Conta
+    ${whereClause}
+    ORDER BY t.Qtd DESC, t.Ultima ASC, c.Name;
+  `);
+  return result.recordset;
+}
+
 module.exports = {
   RANKING_TOP,
   RANKING_PERIODS,
   findByAccountId,
   findRanking,
+  findMrRanking,
 };
