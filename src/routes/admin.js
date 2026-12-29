@@ -6,6 +6,8 @@ const validate = require('../middlewares/validate');
 const schemas = require('../validators/adminValidators');
 const controller = require('../controllers/adminController');
 const emailCampaignsController = require('../controllers/emailCampaignsController');
+const referralSchemas = require('../validators/referralValidators');
+const referralsController = require('../controllers/referralsController');
 
 const router = Router();
 
@@ -89,5 +91,18 @@ router.post(
 );
 router.post('/admin/email-campaigns/:key/send', campaignKey, emailCampaignsController.startCampaign);
 router.post('/admin/email-campaigns/:key/cancel', campaignKey, emailCampaignsController.cancelCampaign);
+
+// Sistema de indicação — ver docs/SECTION_16_REFERRALS.md.
+router.get('/admin/referrals/settings', referralsController.adminGetSettings);
+router.patch('/admin/referrals/settings', validate(referralSchemas.updateSettings), referralsController.adminUpdateSettings);
+router.get('/admin/referrals/coupons', validate(referralSchemas.adminCouponsQuery, 'query'), referralsController.adminListCoupons);
+router.post('/admin/referrals/coupons', validate(referralSchemas.adminCreateCoupon), referralsController.adminCreateCoupon);
+router.patch(
+  '/admin/referrals/coupons/:code',
+  validate(referralSchemas.codeParam, 'params'),
+  validate(referralSchemas.adminUpdateCoupon),
+  referralsController.adminUpdateCoupon,
+);
+router.get('/admin/referrals/alerts', referralsController.adminGetAlerts);
 
 module.exports = router;

@@ -17,7 +17,7 @@ async function findByAccount(accountId, { page = 1, limit = 20 } = {}) {
       TxId AS reference,
       NULL AS itemName,
       AmountCents AS amountCents,
-      CreditsAmount AS creditsAmount,
+      CreditsAmount + BonusCredits AS creditsAmount, -- bônus do cupom incluído
       Status AS status,
       CreatedAt AS createdAt
     -- Só cobranças pagas: PIX gerado e não pago (pending/expired/failed) não é compra.

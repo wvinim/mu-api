@@ -12,6 +12,7 @@ const campaignsRoutes = require('./campaigns');
 const marketRoutes = require('./market');
 const instagramRoutes = require('./instagram');
 const pvpRoutes = require('./pvp');
+const referralsRoutes = require('./referrals');
 
 const router = Router();
 
@@ -28,5 +29,6 @@ router.use(campaignsRoutes);
 router.use(marketRoutes);
 router.use(instagramRoutes);
 router.use(pvpRoutes);
+router.use(referralsRoutes);
 
 module.exports = router;

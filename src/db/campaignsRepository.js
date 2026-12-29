@@ -2,8 +2,8 @@ const { getPool, sql } = require('./pool');
 
 /**
  * Links rastreáveis de campanha (mupro.vip/bonus/<codigo>). Ver migration
- * 0015 e docs/SECTION_13_CAMPAIGN_LINKS.md. Campanhas são cadastradas direto
- * no banco; a API só lê WebCampaigns.
+ * 0015 e docs/SECTION_13_CAMPAIGN_LINKS.md. O código também é o cupom do
+ * sistema de indicação (referralsRepository, docs/SECTION_16_REFERRALS.md).
  */
 
 const UNIQUE_VIOLATION = new Set([2627, 2601]);
@@ -23,7 +23,7 @@ async function recordVisit({ code, visitorId, ip, userAgent }) {
       .input('ip', sql.VarChar(45), ip ? ip.slice(0, 45) : null)
       .input('userAgent', sql.NVarChar(255), userAgent ? userAgent.slice(0, 255) : null)
       .query(`
-        IF NOT EXISTS (SELECT 1 FROM WebCampaigns WHERE Code = @code)
+        IF NOT EXISTS (SELECT 1 FROM WebCampaigns WHERE Code = @code AND Active = 1)
           SELECT 'not_found' AS outcome;
         ELSE IF EXISTS (SELECT 1 FROM WebCampaignVisits WHERE CampaignCode = @code AND VisitorId = @visitorId)
           SELECT 'duplicate' AS outcome;
@@ -46,10 +46,11 @@ async function recordVisit({ code, visitorId, ip, userAgent }) {
 /**
  * Atribui a conta recém-criada à campanha, se ela ainda estiver cadastrada.
  * VisitId aponta para a visita desse navegador, quando existir.
+ * `bonusCredits` é o gold prometido, entregue na confirmação do e-mail.
  * Retorna true se gravou, false se a campanha não existe (ou a conta já
  * tinha atribuição).
  */
-async function recordReferral({ username, code, visitorId, ip }) {
+async function recordReferral({ username, code, visitorId, ip, bonusCredits = 0 }) {
   const pool = getPool();
   try {
     const result = await pool
@@ -58,17 +59,19 @@ async function recordReferral({ username, code, visitorId, ip }) {
       .input('code', sql.VarChar(30), code)
       .input('visitorId', sql.Char(36), visitorId || null)
       .input('ip', sql.VarChar(45), ip ? ip.slice(0, 45) : null)
+      .input('bonusCredits', sql.Int, bonusCredits)
       .query(`
-        IF NOT EXISTS (SELECT 1 FROM WebCampaigns WHERE Code = @code)
+        IF NOT EXISTS (SELECT 1 FROM WebCampaigns WHERE Code = @code AND Active = 1)
           SELECT CAST(0 AS BIT) AS recorded;
         ELSE
         BEGIN
-          INSERT INTO WebAccountReferrals (Username, CampaignCode, VisitId, Ip)
+          INSERT INTO WebAccountReferrals (Username, CampaignCode, VisitId, Ip, BonusCredits)
           VALUES (
             @username,
             @code,
             (SELECT Id FROM WebCampaignVisits WHERE CampaignCode = @code AND VisitorId = @visitorId),
-            @ip
+            @ip,
+            @bonusCredits
           );
           SELECT CAST(1 AS BIT) AS recorded;
         END
@@ -80,4 +83,23 @@ async function recordReferral({ username, code, visitorId, ip }) {
   }
 }
 
-module.exports = { recordVisit, recordReferral };
+/** Gold prometido no cadastro por link/cupom (0 se a conta não veio de um). */
+async function findSignupBonus(username) {
+  const result = await getPool()
+    .request()
+    .input('username', sql.VarChar(10), username)
+    .query('SELECT BonusCredits AS bonusCredits FROM WebAccountReferrals WHERE Username = @username');
+  return result.recordset[0]?.bonusCredits ?? 0;
+}
+
+async function markReferralConfirmed(username) {
+  await getPool()
+    .request()
+    .input('username', sql.VarChar(10), username)
+    .query(`
+      UPDATE WebAccountReferrals SET ConfirmedAt = SYSUTCDATETIME()
+      WHERE Username = @username AND ConfirmedAt IS NULL
+    `);
+}
+
+module.exports = { recordVisit, recordReferral, findSignupBonus, markReferralConfirmed };

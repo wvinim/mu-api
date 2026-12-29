@@ -68,6 +68,25 @@ describe('pixChargesRepository.markPaidAndCredit', () => {
     expect(text).toMatch(/Status = 'available'/);
   });
 
+  test('cupom: comprador recebe pacote + bônus e a comissão entra na mesma transação', async () => {
+    const { query, req } = mockPool({ accountId: 'player1', creditsAmount: 210, isGift: false, commissionStatus: 'credited' });
+    await expect(pixChargesRepository.markPaidAndCredit('abc')).resolves.toMatchObject({ credited: true, commissionStatus: 'credited' });
+    expect(req.input).toHaveBeenCalledWith('skipCommission', 'int', 0);
+
+    const text = query.mock.calls[0][0];
+    const buyerAt = text.indexOf('SET Cash = Cash + @creditsAmount + @bonusCredits');
+    const ownerAt = text.indexOf('SET Cash = ISNULL(Cash, 0) + @commissionAmount');
+    const insertAt = text.indexOf('INSERT INTO WebCommissions');
+    expect(buyerAt).toBeGreaterThan(text.indexOf('BEGIN TRANSACTION'));
+    expect(ownerAt).toBeGreaterThan(buyerAt);
+    expect(insertAt).toBeGreaterThan(ownerAt);
+    expect(text.indexOf('COMMIT TRANSACTION')).toBeGreaterThan(insertAt);
+    expect(text).toMatch(/@commissionAmount > 0 AND @skipCommission = 0/);
+    // Todo BEGIN tem o seu END (fora BEGIN TRANSACTION e CASE...END).
+    const count = (re) => (text.match(re) || []).length;
+    expect(count(/\bBEGIN\b(?! TRANSACTION)/g) + count(/\bCASE\b/g)).toBe(count(/\bEND\b/g));
+  });
+
   test('já processada → credited=false', async () => {
     mockPool({ accountId: null, creditsAmount: null, isGift: null });
     await expect(pixChargesRepository.markPaidAndCredit('abc')).resolves.toEqual({ credited: false });

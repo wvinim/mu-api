@@ -150,6 +150,15 @@ const campaignVisitLimiter = buildLimiter({
   message: 'Muitas requisições. Tente novamente mais tarde.',
 });
 
+// Conferir e criar cupom: impede varrer códigos por tentativa.
+const couponCheckLimiter = buildLimiter({
+  windowMinutes: env.rateLimit.couponCheckWindowMinutes,
+  max: env.rateLimit.couponCheckMax,
+  keyGenerator: (req) => `coupon-check:${req.user?.username || req.ip}`,
+  code: 'TOO_MANY_REQUESTS',
+  message: 'Muitas tentativas de cupom. Tente novamente em alguns minutos.',
+});
+
 module.exports = {
   registerLimiter,
   emailRequestIpLimiter,
@@ -164,4 +173,5 @@ module.exports = {
   giftRedeemAccountLimiter,
   giftRedeemIpLimiter,
   campaignVisitLimiter,
+  couponCheckLimiter,
 };

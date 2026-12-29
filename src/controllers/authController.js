@@ -9,6 +9,7 @@ const auditLog = require('../db/auditLogRepository');
 const tokenService = require('../services/tokenService');
 const emailService = require('../services/emailService');
 const { WELCOME_BONUS } = require('../services/welcomeBonus');
+const referralService = require('../services/referralService');
 const logger = require('../utils/logger');
 const { getEmailDomain, isAllowedEmailDomain, hasPlusAlias } = require('../utils/emailProviders');
 
@@ -42,16 +43,31 @@ async function recordReferral({ username, ref, visitorId, ip }) {
   const code = normalizeRef(ref);
   if (!code) return null;
   try {
+    const settings = await referralService.getSettings();
     const recorded = await campaignsRepository.recordReferral({
       username,
       code,
       visitorId: normalizeVisitorId(visitorId),
       ip,
+      bonusCredits: settings.enabled ? settings.signupBonusCredits : 0,
     });
     return recorded ? code : null;
   } catch (err) {
     logger.error({ err, username, ref: code }, 'Falha ao gravar a campanha de origem da conta');
     return null;
+  }
+}
+
+/**
+ * Gold do link/cupom usado no cadastro. Falha aqui não impede a confirmação
+ * do e-mail (o token já foi consumido): só loga, para o suporte creditar.
+ */
+async function findSignupBonus(accountId) {
+  try {
+    return (await campaignsRepository.findSignupBonus(accountId)) || 0;
+  } catch (err) {
+    logger.error({ err, accountId }, 'Falha ao ler o bônus de indicação; conta confirmada sem o gold');
+    return 0;
   }
 }
 
@@ -136,18 +152,28 @@ async function register(req, res, next) {
   }
 }
 
+/** Só para o funil do admin: nunca derruba a confirmação. */
+async function markReferralConfirmed(accountId) {
+  try {
+    await campaignsRepository.markReferralConfirmed(accountId);
+  } catch (err) {
+    logger.error({ err, accountId }, 'Falha ao marcar a indicação como confirmada');
+  }
+}
+
 async function confirmEmail(req, res, next) {
   try {
     const { token } = req.body;
     const meta = requestMeta(req);
     const accountId = await tokenService.consumeAccountToken(token, 'email_confirm');
-    const bonus = WELCOME_BONUS;
+    const bonus = { ...WELCOME_BONUS, cash: WELCOME_BONUS.cash + (await findSignupBonus(accountId)) };
     const result = await accountsRepository.setEmailConfirmed(accountId, bonus);
     await auditLog.record({ accountId, username: accountId, eventType: 'auth.email_confirmed', success: true, ...meta });
 
     // O campo da resposta continua `betaBonus` para não quebrar o frontend.
     let grantedBonus = null;
     if (result.confirmed) {
+      await markReferralConfirmed(accountId);
       grantedBonus = { cash: bonus.cash, vipTier: bonus.vipTier, vipEndDate: result.vipEndDate };
       await auditLog.record({
         accountId,

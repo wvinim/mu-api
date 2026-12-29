@@ -1,6 +1,8 @@
 # Seção 16 — Sistema de indicação (cupons)
 
-> Status: **especificação validada pelo usuário** (2026-12-29). Entrega 1 (trava do mercado) em andamento.
+> Status: **especificação validada pelo usuário** (2026-12-29). Entrega 1
+> (trava do mercado) na main; entrega 2 (cupons) programada, migration `0023`
+> **antes** do deploy da API; entrega 3 (influenciadores) pendente.
 > Evolui os links de campanha da `SECTION_13_CAMPAIGN_LINKS.md`.
 
 ## Resumo
@@ -33,16 +35,17 @@ Link (`mupro.vip/bonus/<codigo>`) e cupom são o mesmo código.
   340 → 374. A comissão em gold é de 9, 21 e 34; em reais, R$ 1,50, R$ 3,00 e
   R$ 4,50. Tudo é calculado sobre o pacote, sem somar o bônus.
 - **Um cupom por compra.** A comissão é do dono do cupom usado naquela compra.
-- **Loja preenchida:** o campo já vem com o último cupom usado na conta ou, se
-  não houver, com o do cadastro. O jogador pode trocar ou apagar. Um link
-  `/bonus/` aberto depois tem prioridade.
+- **Cupom digitado a cada compra** (decidido em 29/12/2026): a loja nunca
+  preenche nem guarda o cupom, nem para quem veio por link ou já comprou com
+  um. O link `/bonus/` só preenche o campo do cadastro.
 - **Cupom próprio não vale** na conta do dono.
 - **Presente não aceita cupom:** sem bônus e sem comissão.
 - **Valores congelados na criação da cobrança.** Mudar percentual, tipo ou
   desativar o cupom não afeta um Pix já gerado.
 - **Um código por conta**, escolhido pelo dono, de 3 a 20 caracteres
   (`a-z 0-9 _ -`). Depois de criado, só o admin altera. Códigos já usados e
-  palavras reservadas (`admin`, `mupro`, `suporte` etc.) são recusados.
+  palavras reservadas (`admin`, `mupro`, `suporte` etc.) são recusados. O jogador também não pode
+  usar o próprio login (sem diferenciar maiúsculas, `_` e `-`), porque o cupom é público.
 - **Virar influenciador mantém o código.** A comissão passa a ser em Pix só
   nas cobranças seguintes.
 - **Campanhas atuais de `WebCampaigns`** continuam valendo e passam a dar os
@@ -141,7 +144,7 @@ prometido no cadastro. Linhas antigas ficam com 0.
 | Método | Rota | Uso |
 |---|---|---|
 | GET | `/coupons/:code` | Pública, com rate limit. `{ valid, signupBonus, purchaseBonusPercent }`, sem revelar o dono |
-| GET | `/referrals/me` | Situação do cupom, totais, comissões e cupom sugerido para a loja |
+| GET | `/referrals/me` | Situação do cupom, totais, comissões |
 | POST | `/referrals/me/coupon` | Cria o código da conta |
 | POST | `/referrals/me/influencer` | Pede para ser influenciador |
 | GET, PATCH | `/admin/referrals/settings` | Configurações |

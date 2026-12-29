@@ -20,6 +20,7 @@ const itemSlotCodec = require('../services/itemSlotCodec');
 const vipAutopickCatalog = require('../services/vipAutopickCatalog');
 const logger = require('../utils/logger');
 const giftCode = require('../utils/giftCode');
+const referralService = require('../services/referralService');
 const env = require('../config/env');
 
 const SUPER_VIP_TIER = 2;
@@ -130,9 +131,19 @@ async function getItemById(req, res, next) {
  * depois que o webhook confirma o Pix (GET /shop/charges/:txid,
  * GET /shop/gift-codes e e-mail). Ver docs/SECTION_10_GIFT_CODES.md.
  */
-async function purchaseCreditPackage(req, res, id, username, meta, gift) {
+async function purchaseCreditPackage(req, res, id, username, meta, gift, coupon) {
   const pkg = await creditPackagesRepository.findById(id);
   if (!pkg || !pkg.Active) throw new AppError(404, 'NOT_FOUND', 'Pacote de créditos não encontrado.');
+
+  // Antes de gerar o Pix: ninguém paga esperando um bônus que não vem.
+  const quote = coupon
+    ? await referralService.quotePurchase({
+        code: coupon,
+        username,
+        creditsAmount: pkg.CreditsAmount,
+        amountCents: pkg.PriceCents,
+      })
+    : null;
 
   const charge = await efiClient.createImmediateCharge({
     amountCents: pkg.PriceCents,
@@ -147,6 +158,7 @@ async function purchaseCreditPackage(req, res, id, username, meta, gift) {
     amountCents: pkg.PriceCents,
     creditsAmount: pkg.CreditsAmount,
     giftCode: code,
+    ...(quote && { ...quote, buyerIp: req.ip }),
   });
 
   await auditLog.record({
@@ -160,6 +172,7 @@ async function purchaseCreditPackage(req, res, id, username, meta, gift) {
       packageId: pkg.Id,
       amountCents: pkg.PriceCents,
       ...(gift && { gift: true, codeHint: giftCode.hint(code) }),
+      ...(quote && { coupon: quote.couponCode, bonusCredits: quote.bonusCredits }),
     },
   });
 
@@ -170,6 +183,7 @@ async function purchaseCreditPackage(req, res, id, username, meta, gift) {
     qrCodeImage: charge.qrCodeImage,
     amountCents: pkg.PriceCents,
     creditsAmount: pkg.CreditsAmount,
+    bonusCredits: quote ? quote.bonusCredits : 0,
     gift,
   });
 }
@@ -391,7 +405,7 @@ async function purchaseVipPlan(req, res, id, username, meta) {
 
 async function purchase(req, res, next) {
   try {
-    const { catalogId, gift } = req.body;
+    const { catalogId, gift, coupon } = req.body;
     const { kind, id } = parseCatalogId(catalogId);
     const username = req.user.username;
     const meta = requestMeta(req);
@@ -400,8 +414,12 @@ async function purchase(req, res, next) {
       throw new AppError(400, 'GIFT_NOT_SUPPORTED', 'Só pacotes de gold podem ser comprados como presente.');
     }
 
+    if (coupon && (gift || kind !== 'credit')) {
+      throw new AppError(400, 'COUPON_NOT_SUPPORTED', 'O cupom só vale na compra de gold para a sua própria conta.');
+    }
+
     if (kind === 'credit') {
-      await purchaseCreditPackage(req, res, id, username, meta, Boolean(gift));
+      await purchaseCreditPackage(req, res, id, username, meta, Boolean(gift), coupon || null);
     } else if (kind === 'bundle') {
       await purchaseBundle(req, res, id, username, meta);
     } else if (kind === 'vip') {
@@ -434,6 +452,42 @@ async function getHistory(req, res, next) {
 }
 
 /**
+ * A comissão entra na mesma transação do pagamento, mas nunca pode segurar o
+ * gold de quem pagou: se falhar duas vezes (a primeira pode ser um deadlock),
+ * credita só o comprador e deixa o erro no log para acerto manual.
+ */
+async function markPaidAndCreditSafely(txid, charge) {
+  if (!charge.CommissionOwner) return pixChargesRepository.markPaidAndCredit(txid);
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      return await pixChargesRepository.markPaidAndCredit(txid);
+    } catch (err) {
+      logger.warn({ err, txid, attempt }, 'Falha ao creditar cobrança com comissão');
+    }
+  }
+  const result = await pixChargesRepository.markPaidAndCredit(txid, { skipCommission: true });
+  if (result.credited) {
+    logger.error(
+      { txid, owner: charge.CommissionOwner, kind: charge.CommissionKind, amount: charge.CommissionAmount },
+      'Cobrança creditada SEM a comissão do cupom — acertar manualmente',
+    );
+  }
+  return result;
+}
+
+async function auditCommission(charge, status) {
+  const details = { txid: charge.TxId, coupon: charge.CouponCode, kind: charge.CommissionKind, amount: charge.CommissionAmount, status };
+  if (status === 'cancelled') logger.error({ ...details, owner: charge.CommissionOwner }, 'Comissão cancelada: conta do dono não existe');
+  await auditLog.record({
+    accountId: charge.CommissionOwner,
+    username: charge.CommissionOwner,
+    eventType: 'referral.commission',
+    success: status !== 'cancelled',
+    details,
+  });
+}
+
+/**
  * Nunca credita com base no payload do webhook sozinho — sempre reconsulta
  * a cobrança direto na API da Efí (autenticado com nosso certificado)
  * antes de creditar qualquer coisa. Idempotente via WebPixCharges.Status.
@@ -454,7 +508,7 @@ async function processPixNotification(txid) {
   }
 
   // Marca paga + credita Cash numa transação só (ver pixChargesRepository).
-  const { credited } = await pixChargesRepository.markPaidAndCredit(txid);
+  const { credited, commissionStatus } = await markPaidAndCreditSafely(txid, localCharge);
   if (!credited) {
     return; // já processado antes (idempotência)
   }
@@ -465,8 +519,13 @@ async function processPixNotification(txid) {
       username: localCharge.AccountId,
       eventType: 'shop.pix_payment_confirmed',
       success: true,
-      details: { txid, creditsAmount: localCharge.CreditsAmount },
+      details: {
+        txid,
+        creditsAmount: localCharge.CreditsAmount,
+        ...(localCharge.CouponCode && { coupon: localCharge.CouponCode, bonusCredits: localCharge.BonusCredits }),
+      },
     });
+    if (commissionStatus) await auditCommission(localCharge, commissionStatus);
     return;
   }
 
@@ -516,6 +575,7 @@ async function getCharge(req, res, next) {
       gift: Boolean(charge.IsGift),
       amountCents: charge.AmountCents,
       creditsAmount: charge.CreditsAmount,
+      bonusCredits: charge.BonusCredits ?? 0,
       createdAt: charge.CreatedAt,
       paidAt: charge.PaidAt,
       giftCode: null,

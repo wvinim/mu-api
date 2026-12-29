@@ -1,4 +1,5 @@
 const Joi = require('joi');
+const { CAMPAIGN_CODE_PATTERN } = require('./campaignValidators');
 
 const CATALOG_ID_PATTERN = /^(credit|item|bundle|vip):\d+$/;
 
@@ -10,6 +11,9 @@ const purchase = Joi.object({
   catalogId: Joi.string().pattern(CATALOG_ID_PATTERN).required(),
   // Presente: só vale para credit:* (o controller recusa os outros).
   gift: Joi.boolean().default(false),
+  // Cupom de indicação: só credit:* e sem gift (o controller recusa os outros).
+  coupon: Joi.string().trim().lowercase().pattern(CAMPAIGN_CODE_PATTERN).allow('', null)
+    .messages({ 'string.pattern.base': 'Cupom inválido.' }),
   // Resgate de item/pacote passou a ir pro baú da conta (warehouse), não
   // mais pro personagem — não recebe characterName (nenhum catalogId
   // recebe mais). `stripUnknown: true` no middleware `validate` descarta

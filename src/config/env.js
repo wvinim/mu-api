@@ -122,6 +122,8 @@ const env = {
     giftRedeemWindowMinutes: int('RATE_LIMIT_GIFT_REDEEM_WINDOW_MINUTES', 60),
     // POST /campaigns/visit (links mupro.vip/bonus/<codigo>), por IP.
     campaignVisitMax: int('RATE_LIMIT_CAMPAIGN_VISIT_MAX', 10),
+    couponCheckMax: int('RATE_LIMIT_COUPON_CHECK_MAX', 30),
+    couponCheckWindowMinutes: int('RATE_LIMIT_COUPON_CHECK_WINDOW_MINUTES', 5),
     campaignVisitWindowMinutes: int('RATE_LIMIT_CAMPAIGN_VISIT_WINDOW_MINUTES', 1),
     // Ações do mercado que mexem em baú/gold (anunciar, comprar, retirar,
     // renovar), por conta: um clique duplicado não vira duas chamadas.

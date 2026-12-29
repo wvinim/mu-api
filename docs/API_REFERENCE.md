@@ -86,6 +86,28 @@ clique) e envia `ref` + `visitorId` no `/auth/register`. Detalhes em
 
 ---
 
+## Indicação por cupom — adicionado em 2026-12-29
+Regras em `docs/SECTION_16_REFERRALS.md`. O cupom é o mesmo código do link `/bonus/<codigo>`.
+Com o sistema desligado (`enabled: false`), nenhum cupom é válido.
+
+| Método | Rota | Auth | Entrada | Resposta |
+|---|---|---|---|---|
+| GET | `/referrals/config` | — | — | `{ enabled, signupBonusCredits, purchaseBonusPercent, commissionPercent, minPayoutCents }` |
+| GET | `/coupons/:code` | — | — | `{ code, valid }`. Rate limit por IP |
+| GET | `/shop/coupon/:code` | 🔒 | — | `{ code, bonusPercent }`; `400 COUPON_INVALID`, `400 COUPON_OWN` |
+| GET | `/referrals/me` | 🔒 | — | `{ enabled, coupon, stats }`; `coupon` e `stats` são `null` sem cupom |
+| POST | `/referrals/me/coupon` | 🔒 | `{ code }` (3 a 20) | **201** `{ code }`; `400 COUPON_RESERVED`, `400 COUPON_IS_LOGIN`, `409 COUPON_TAKEN`, `409 COUPON_ALREADY_CREATED`, `403 REFERRALS_DISABLED` |
+| GET | `/referrals/me/commissions` | 🔒 | `?page&limit&month` (`2026-12`, horário de Brasília) | `{ page, limit, total, totals: { purchases, gold, cents }, items: [{ id, kind, amount, status, createdAt, purchaseCents }] }`; `amount` em gold (`gold`) ou centavos (`pix`); `totals` é do período, sem as canceladas |
+| GET, PATCH | `/admin/referrals/settings` | 🔒 admin | campos da configuração | configuração completa |
+| GET | `/admin/referrals/coupons` | 🔒 admin | `?page&limit&search&kind` | lista com o funil de cada cupom |
+| POST | `/admin/referrals/coupons` | 🔒 admin | `{ code, name, ownerAccount?, kind?, commissionPercent? }` | **201** `{ code }`; `404 OWNER_NOT_FOUND` |
+| PATCH | `/admin/referrals/coupons/:code` | 🔒 admin | `{ name?, ownerAccount?, kind?, commissionPercent?, active? }` | `{ message }` |
+| GET | `/admin/referrals/alerts` | 🔒 admin | — | `{ signupIps, sharedIps }` |
+
+- `POST /shop/purchase` aceita `coupon` em `credit:*` sem `gift` (`400 COUPON_NOT_SUPPORTED` nos outros casos). A cobrança
+  e `GET /shop/charges/:txid` trazem `bonusCredits`, creditado além de `creditsAmount`.
+- `POST /auth/confirm-email`: `betaBonus.cash` traz o gold do cupom usado no cadastro.
+
 ## Conta (`/account`) — todas exigem 🔒
 
 | Método | Rota | Query/Body | Resposta |

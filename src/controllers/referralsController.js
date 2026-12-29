@@ -1,0 +1,223 @@
+const AppError = require('../utils/AppError');
+const auditLog = require('../db/auditLogRepository');
+const accountsRepository = require('../db/accountsRepository');
+const referralsRepository = require('../db/referralsRepository');
+const referralService = require('../services/referralService');
+
+/** Sistema de indicação — docs/SECTION_16_REFERRALS.md. */
+
+function audit(req, eventType, details) {
+  return auditLog.record({
+    accountId: req.user.username,
+    username: req.user.username,
+    eventType,
+    success: true,
+    ipAddress: req.ip,
+    userAgent: req.headers['user-agent'],
+    details,
+  });
+}
+
+function assertCreated(outcome) {
+  if (outcome === 'taken') throw new AppError(409, 'COUPON_TAKEN', 'Este código já está em uso. Escolha outro.');
+  if (outcome === 'owner_has_coupon') {
+    throw new AppError(409, 'COUPON_ALREADY_CREATED', 'Esta conta já tem um cupom.');
+  }
+}
+
+// ---- Público -------------------------------------------------------------
+
+/** Valores para os textos do site. */
+async function getConfig(req, res, next) {
+  try {
+    const { enabled, signupBonusCredits, purchaseBonusPercent, defaultCommissionPercent, minPayoutCents } =
+      await referralService.getSettings();
+    res.json({
+      enabled,
+      signupBonusCredits,
+      purchaseBonusPercent,
+      commissionPercent: defaultCommissionPercent,
+      minPayoutCents,
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
+/** Conferência do cupom no cadastro. Nunca diz quem é o dono. */
+async function checkCoupon(req, res, next) {
+  try {
+    const { enabled } = await referralService.getSettings();
+    const coupon = enabled ? await referralsRepository.findCoupon(req.params.code) : null;
+    res.json({ code: req.params.code, valid: referralService.isUsable(coupon) });
+  } catch (err) {
+    next(err);
+  }
+}
+
+// ---- Loja ----------------------------------------------------------------
+
+async function checkShopCoupon(req, res, next) {
+  try {
+    const { coupon, settings } = await referralService.requireCoupon(req.params.code, req.user.username);
+    res.json({ code: coupon.code, bonusPercent: settings.purchaseBonusPercent });
+  } catch (err) {
+    next(err);
+  }
+}
+
+// ---- Dono do cupom -------------------------------------------------------
+
+async function getMine(req, res, next) {
+  try {
+    const { username } = req.user;
+    const [settings, coupon] = await Promise.all([
+      referralService.getSettings(),
+      referralsRepository.findCouponByOwner(username),
+    ]);
+    if (!coupon) return res.json({ enabled: settings.enabled, coupon: null, stats: null });
+    return res.json({
+      enabled: settings.enabled,
+      coupon: {
+        code: coupon.code,
+        kind: coupon.kind,
+        commissionPercent: coupon.commissionPercent ?? settings.defaultCommissionPercent,
+        active: coupon.active,
+        createdAt: coupon.createdAt,
+      },
+      stats: await referralsRepository.findOwnerStats(username, coupon.code),
+    });
+  } catch (err) {
+    return next(err);
+  }
+}
+
+async function createMine(req, res, next) {
+  try {
+    const { code } = req.body;
+    const { username } = req.user;
+    const { enabled } = await referralService.getSettings();
+    if (!enabled) throw new AppError(403, 'REFERRALS_DISABLED', 'O sistema de indicação ainda não está disponível.');
+    if (referralService.isReservedCode(code)) {
+      throw new AppError(400, 'COUPON_RESERVED', 'Este código não pode ser usado. Escolha outro.');
+    }
+    if (referralService.isOwnLogin(code, username)) {
+      throw new AppError(400, 'COUPON_IS_LOGIN', 'Não use o seu login como cupom: todos veriam. Escolha outro código.');
+    }
+    assertCreated(await referralsRepository.createCoupon({ code, name: username, ownerAccount: username, kind: 'player' }));
+    await audit(req, 'referral.coupon_created', { code });
+    res.status(201).json({ code });
+  } catch (err) {
+    next(err);
+  }
+}
+
+/** "2026-12" -> início e fim do mês no horário de Brasília (UTC-3, sem horário de verão). */
+function monthRange(month) {
+  const [year, number] = month.split('-').map(Number);
+  return { from: new Date(Date.UTC(year, number - 1, 1, 3)), to: new Date(Date.UTC(year, number, 1, 3)) };
+}
+
+async function getMyCommissions(req, res, next) {
+  try {
+    const { page, limit, month } = req.query;
+    const { items, total, totals } = await referralsRepository.findOwnerCommissions(req.user.username, {
+      page,
+      limit,
+      ...(month && monthRange(month)),
+    });
+    res.json({ page, limit, total, totals, items });
+  } catch (err) {
+    next(err);
+  }
+}
+
+// ---- Admin ---------------------------------------------------------------
+
+async function adminGetSettings(req, res, next) {
+  try {
+    const settings = await referralsRepository.getSettings();
+    if (!settings) throw new AppError(500, 'REFERRAL_SETTINGS_MISSING', 'Configuração não encontrada. Aplique a migration 0023.');
+    res.json(settings);
+  } catch (err) {
+    next(err);
+  }
+}
+
+async function adminUpdateSettings(req, res, next) {
+  try {
+    await referralsRepository.updateSettings(req.body);
+    referralService.clearSettingsCache();
+    await audit(req, 'admin.referral_settings_updated', req.body);
+    res.json(await referralsRepository.getSettings());
+  } catch (err) {
+    next(err);
+  }
+}
+
+async function adminListCoupons(req, res, next) {
+  try {
+    const { page, limit, search, kind } = req.query;
+    const { items, total } = await referralsRepository.findCouponsAdmin({ page, limit, search, kind });
+    res.json({ page, limit, total, items });
+  } catch (err) {
+    next(err);
+  }
+}
+
+/** Login como está gravado em MEMB_INFO; vazio vira null (sem dono). */
+async function resolveOwner(ownerAccount) {
+  if (!ownerAccount) return null;
+  const account = await accountsRepository.findByUsername(ownerAccount);
+  if (!account) throw new AppError(404, 'OWNER_NOT_FOUND', 'Conta do dono não encontrada.');
+  return account.username;
+}
+
+async function adminCreateCoupon(req, res, next) {
+  try {
+    const coupon = { ...req.body, ownerAccount: await resolveOwner(req.body.ownerAccount) };
+    assertCreated(await referralsRepository.createCoupon(coupon));
+    await audit(req, 'admin.referral_coupon_created', coupon);
+    res.status(201).json({ code: coupon.code });
+  } catch (err) {
+    next(err);
+  }
+}
+
+async function adminUpdateCoupon(req, res, next) {
+  try {
+    const { code } = req.params;
+    const changes = { ...req.body };
+    if ('ownerAccount' in changes) changes.ownerAccount = await resolveOwner(changes.ownerAccount);
+    const outcome = await referralsRepository.updateCoupon(code, changes);
+    if (outcome === 'not_found') throw new AppError(404, 'NOT_FOUND', 'Cupom não encontrado.');
+    assertCreated(outcome);
+    await audit(req, 'admin.referral_coupon_updated', { code, ...changes });
+    res.json({ message: 'Cupom atualizado.' });
+  } catch (err) {
+    next(err);
+  }
+}
+
+async function adminGetAlerts(req, res, next) {
+  try {
+    res.json(await referralsRepository.findAlerts());
+  } catch (err) {
+    next(err);
+  }
+}
+
+module.exports = {
+  getConfig,
+  checkCoupon,
+  checkShopCoupon,
+  getMine,
+  createMine,
+  getMyCommissions,
+  adminGetSettings,
+  adminUpdateSettings,
+  adminListCoupons,
+  adminCreateCoupon,
+  adminUpdateCoupon,
+  adminGetAlerts,
+};
