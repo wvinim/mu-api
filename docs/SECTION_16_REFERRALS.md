@@ -75,7 +75,7 @@ e `RAISERROR` em vez de `THROW`.
 
 Hoje a API só lê esta tabela; passa a precisar de `INSERT` e `UPDATE`.
 
-**`WebInfluencers`** — `AccountId` (PK), `Name`, `Channels`, `PixKey`, `Status`
+**`WebInfluencers`** (ainda não criada) — `AccountId` (PK), `Name`, `Channels`, `Status`
 (`pending`, `approved`, `rejected`, `suspended`), `Note`, `CreatedAt`,
 `ReviewedAt`, `ReviewedBy`.
 
@@ -90,8 +90,9 @@ prometido no cadastro. Linhas antigas ficam com 0.
 - `Status`: `credited` (gold), `pending`, `paid` ou `cancelled` (Pix)
 - `PayoutId`, `CancelReason`, `CreatedAt`
 
-**`WebCommissionPayouts`** — `Id`, `OwnerAccount`, `AmountCents`, `PeriodEnd`,
-`PaidAt`, `PaidBy`, `Note`.
+**`WebCommissionPayouts`** (migration `0024_commission_payouts.sql`, junto com
+`WebCommissions.PayoutId`) — `Id`, `OwnerAccount`, `AmountCents`, `Purchases`,
+`PeriodMonth`, `PaidAt`, `PaidBy`, `Note`.
 
 ## Fluxos
 
@@ -125,6 +126,8 @@ prometido no cadastro. Linhas antigas ficam com 0.
 - Mínimo de R$ 50; abaixo disso, acumula.
 - "Marcar como pago" junta as comissões pendentes até o fim do mês em um
   `WebCommissionPayouts`, em transação. O Pix em si é feito fora do sistema.
+- O pedido leva o valor visto na tela. Se a soma mudou, ou já foi paga, a API
+  recusa com `PAYOUT_CHANGED` e nada é gravado.
 - Pix devolvido: a API não detecta. O admin cancela a comissão com motivo; se
   ela já tiver sido paga, o desconto é feito à mão no mês seguinte.
 
@@ -181,7 +184,8 @@ audit log.
   20% (bônus + comissão).
 - **Risco aceito:** os 30 gold compram kits, que podem passar por trade no
   jogo. A trava do mercado não cobre isso.
-- Chave Pix só aparece para o admin e para o próprio dono, e não entra em logs.
+- **A chave Pix do influenciador não é guardada no site** (decidido em
+  29/12/2026): a equipe combina por fora.
 - Termo do influenciador: identificar a divulgação como publicidade, sem spam
   e sem se passar pela equipe. Confirmar com o contador como registrar os
   pagamentos.

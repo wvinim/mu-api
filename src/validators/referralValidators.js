@@ -13,6 +13,7 @@ const page = Joi.number().integer().min(1).default(1);
 const percent = Joi.number().integer().min(0).max(50);
 const ownerAccount = Joi.string().trim().max(10);
 const kind = Joi.string().valid('player', 'influencer');
+const month = Joi.string().pattern(/^20\d{2}-(0[1-9]|1[0-2])$/);
 
 module.exports = {
   codeParam: Joi.object({ code: existingCode.required() }),
@@ -20,7 +21,7 @@ module.exports = {
   commissionsQuery: Joi.object({
     page,
     limit: Joi.number().integer().min(1).max(50).default(10),
-    month: Joi.string().pattern(/^20\d{2}-(0[1-9]|1[0-2])$/),
+    month,
   }),
 
   updateSettings: Joi.object({
@@ -50,4 +51,19 @@ module.exports = {
     commissionPercent: percent.allow(null),
     active: Joi.boolean(),
   }).min(1),
+
+  payoutsQuery: Joi.object({ page, limit: Joi.number().integer().min(1).max(50).default(10) }),
+  createPayout: Joi.object({
+    ownerAccount: ownerAccount.required(),
+    amountCents: Joi.number().integer().min(1).max(2147483647).required(),
+    month: month.required(),
+    note: Joi.string().trim().max(200).allow('', null),
+  }),
+  adminCommissionsQuery: Joi.object({
+    page,
+    limit: Joi.number().integer().min(1).max(50).default(10),
+    owner: ownerAccount.required(),
+  }),
+  commissionIdParam: Joi.object({ id: Joi.number().integer().min(1).required() }),
+  cancelCommission: Joi.object({ reason: Joi.string().trim().min(3).max(200).required() }),
 };

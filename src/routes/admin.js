@@ -104,5 +104,19 @@ router.patch(
   referralsController.adminUpdateCoupon,
 );
 router.get('/admin/referrals/alerts', referralsController.adminGetAlerts);
+router.get('/admin/referrals/payouts/pending', referralsController.adminGetPending);
+router.get('/admin/referrals/payouts', validate(referralSchemas.payoutsQuery, 'query'), referralsController.adminListPayouts);
+router.post('/admin/referrals/payouts', validate(referralSchemas.createPayout), referralsController.adminCreatePayout);
+router.get(
+  '/admin/referrals/commissions',
+  validate(referralSchemas.adminCommissionsQuery, 'query'),
+  referralsController.adminListCommissions,
+);
+router.post(
+  '/admin/referrals/commissions/:id/cancel',
+  validate(referralSchemas.commissionIdParam, 'params'),
+  validate(referralSchemas.cancelCommission),
+  referralsController.adminCancelCommission,
+);
 
 module.exports = router;

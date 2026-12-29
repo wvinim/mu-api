@@ -2,6 +2,7 @@ const AppError = require('../utils/AppError');
 const auditLog = require('../db/auditLogRepository');
 const accountsRepository = require('../db/accountsRepository');
 const referralsRepository = require('../db/referralsRepository');
+const payoutsRepository = require('../db/commissionPayoutsRepository');
 const referralService = require('../services/referralService');
 
 /** Sistema de indicação — docs/SECTION_16_REFERRALS.md. */
@@ -136,9 +137,7 @@ async function getMyCommissions(req, res, next) {
 
 async function adminGetSettings(req, res, next) {
   try {
-    const settings = await referralsRepository.getSettings();
-    if (!settings) throw new AppError(500, 'REFERRAL_SETTINGS_MISSING', 'Configuração não encontrada. Aplique a migration 0023.');
-    res.json(settings);
+    res.json(await requireSettings());
   } catch (err) {
     next(err);
   }
@@ -207,6 +206,91 @@ async function adminGetAlerts(req, res, next) {
   }
 }
 
+// ---- Admin: pagamento das comissões em reais ------------------------------
+
+/** Último mês já encerrado no horário de Brasília: "2026-12" durante todo janeiro. */
+function lastClosedMonth(now = new Date()) {
+  const brasilia = new Date(now.getTime() - 3 * 60 * 60 * 1000);
+  return new Date(Date.UTC(brasilia.getUTCFullYear(), brasilia.getUTCMonth() - 1, 1)).toISOString().slice(0, 7);
+}
+
+async function requireSettings() {
+  const settings = await referralsRepository.getSettings();
+  if (!settings) throw new AppError(500, 'REFERRAL_SETTINGS_MISSING', 'Configuração não encontrada. Aplique a migration 0023.');
+  return settings;
+}
+
+async function adminGetPending(req, res, next) {
+  try {
+    const month = lastClosedMonth();
+    const [{ minPayoutCents }, owners] = await Promise.all([
+      requireSettings(),
+      payoutsRepository.findPending(monthRange(month).to),
+    ]);
+    res.json({ month, minPayoutCents, owners });
+  } catch (err) {
+    next(err);
+  }
+}
+
+async function adminListPayouts(req, res, next) {
+  try {
+    const { page, limit } = req.query;
+    res.json({ page, limit, ...(await payoutsRepository.findPayouts({ page, limit })) });
+  } catch (err) {
+    next(err);
+  }
+}
+
+async function adminCreatePayout(req, res, next) {
+  try {
+    const { ownerAccount, amountCents, month, note } = req.body;
+    if (month > lastClosedMonth()) throw new AppError(400, 'MONTH_NOT_CLOSED', 'Este mês ainda não fechou.');
+    const { minPayoutCents } = await requireSettings();
+    if (amountCents < minPayoutCents) {
+      throw new AppError(400, 'PAYOUT_BELOW_MIN', 'Valor abaixo do mínimo para pagamento. Ele acumula para o próximo mês.');
+    }
+    const payout = await payoutsRepository.pay({
+      ownerAccount,
+      amountCents,
+      month,
+      closedBefore: monthRange(month).to,
+      note: note || null,
+      paidBy: req.user.username,
+    });
+    if (!payout) {
+      throw new AppError(409, 'PAYOUT_CHANGED', 'O valor a pagar mudou ou já foi marcado como pago. Atualize a página e confira.');
+    }
+    await audit(req, 'admin.referral_payout_created', { payoutId: payout.id, ownerAccount, amountCents, month });
+    res.status(201).json(payout);
+  } catch (err) {
+    next(err);
+  }
+}
+
+async function adminListCommissions(req, res, next) {
+  try {
+    const { page, limit, owner } = req.query;
+    res.json({ page, limit, ...(await payoutsRepository.findCommissions(owner, { page, limit })) });
+  } catch (err) {
+    next(err);
+  }
+}
+
+async function adminCancelCommission(req, res, next) {
+  try {
+    const { id } = req.params;
+    const { reason } = req.body;
+    if (!(await payoutsRepository.cancelCommission(id, reason))) {
+      throw new AppError(409, 'COMMISSION_NOT_PENDING', 'Só dá para cancelar uma comissão que ainda não foi paga nem cancelada.');
+    }
+    await audit(req, 'admin.referral_commission_cancelled', { commissionId: id, reason });
+    res.json({ message: 'Comissão cancelada.' });
+  } catch (err) {
+    next(err);
+  }
+}
+
 module.exports = {
   getConfig,
   checkCoupon,
@@ -220,4 +304,10 @@ module.exports = {
   adminCreateCoupon,
   adminUpdateCoupon,
   adminGetAlerts,
+  lastClosedMonth,
+  adminGetPending,
+  adminListPayouts,
+  adminCreatePayout,
+  adminListCommissions,
+  adminCancelCommission,
 };

@@ -103,6 +103,11 @@ Com o sistema desligado (`enabled: false`), nenhum cupom é válido.
 | POST | `/admin/referrals/coupons` | 🔒 admin | `{ code, name, ownerAccount?, kind?, commissionPercent? }` | **201** `{ code }`; `404 OWNER_NOT_FOUND` |
 | PATCH | `/admin/referrals/coupons/:code` | 🔒 admin | `{ name?, ownerAccount?, kind?, commissionPercent?, active? }` | `{ message }` |
 | GET | `/admin/referrals/alerts` | 🔒 admin | — | `{ signupIps, sharedIps }` |
+| GET | `/admin/referrals/payouts/pending` | 🔒 admin | — | `{ month, minPayoutCents, owners: [{ ownerAccount, code, name, dueCents, duePurchases, openCents }] }`; `month` é o último mês fechado (Brasília), `dueCents` vai até ele e `openCents` é do mês em curso |
+| GET | `/admin/referrals/payouts` | 🔒 admin | `?page&limit` | histórico: `{ id, ownerAccount, amountCents, purchases, month, note, paidBy, paidAt }` |
+| POST | `/admin/referrals/payouts` | 🔒 admin | `{ ownerAccount, amountCents, month, note? }`, com o valor visto na tela | **201** `{ id, purchases }`; `409 PAYOUT_CHANGED` (valor mudou ou já pago), `400 PAYOUT_BELOW_MIN`, `400 MONTH_NOT_CLOSED` |
+| GET | `/admin/referrals/commissions` | 🔒 admin | `?owner&page&limit` | comissões em reais do dono, com `buyerAccount` e `cancelReason` |
+| POST | `/admin/referrals/commissions/:id/cancel` | 🔒 admin | `{ reason }` | `{ message }`; `409 COMMISSION_NOT_PENDING` |
 
 - `POST /shop/purchase` aceita `coupon` em `credit:*` sem `gift` (`400 COUPON_NOT_SUPPORTED` nos outros casos). A cobrança
   e `GET /shop/charges/:txid` trazem `bonusCredits`, creditado além de `creditsAmount`.
