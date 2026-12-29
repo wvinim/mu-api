@@ -261,6 +261,7 @@ front pode esconder o menu do mercado ao receber esse erro.
 | Método | Rota | Auth | Body/Query | Resposta |
 |---|---|---|---|---|
 | GET | `/market/catalog` | não | — | `{ categories, classes, items, rules }` (ver abaixo) |
+| GET | `/market/unlock` | 🔒 | — | `{ minResets, resets, unlocked }` — trava por resets (`MARKET_MIN_RESETS`). Travada, a conta recebe `403 MARKET_LOCKED` ao anunciar, comprar e renovar; ver e retirar itens é livre |
 | GET | `/market/vaults` | 🔒 | — | `{ online, vaultsAvailable, listings: { active, limit }, vaults }` |
 | GET | `/market/listings` | 🔒 | filtros abaixo + `?sort&page&limit` | `{ page, limit, total, listings }` — só anúncios ativos e não expirados |
 | GET | `/market/listings/:id` | 🔒 | — | um anúncio + `mine` (bool). 404 se vendido, retirado ou expirado |

@@ -138,6 +138,9 @@ const env = {
       .split(',')
       .map((u) => u.trim())
       .filter(Boolean),
+    // Resets (total histórico) que um personagem da conta precisa ter para
+    // anunciar, renovar e comprar. 0 = sem trava. docs/SECTION_16_REFERRALS.md.
+    minResets: int('MARKET_MIN_RESETS', 0),
   },
 
   // Campanha de story no Instagram (docs/SECTION_15_INSTAGRAM.md). Fase

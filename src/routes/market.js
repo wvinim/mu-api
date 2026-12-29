@@ -21,19 +21,21 @@ router.get('/admin/market/repeated-serials', requireAuth, requireRole('admin'), 
 
 const access = [requireAuth, controller.requireMarketAccess];
 
+router.get('/market/unlock', ...access, controller.getUnlock);
 router.get('/market/vaults', ...access, controller.getVaults);
 router.get('/market/listings', ...access, validate(schemas.searchQuery, 'query'), controller.searchListings);
 router.get('/market/listings/:id', ...access, validate(schemas.listingIdParam, 'params'), controller.getListing);
 router.get('/market/my/listings', ...access, validate(schemas.mineQuery, 'query'), controller.getMyListings);
 router.get('/market/my/purchases', ...access, validate(schemas.purchasesQuery, 'query'), controller.getMyPurchases);
 
-router.post('/market/listings', ...access, marketWriteLimiter, validate(schemas.createListing), controller.createListing);
+router.post('/market/listings', ...access, marketWriteLimiter, validate(schemas.createListing), controller.requireMarketUnlocked, controller.createListing);
 router.post(
   '/market/listings/:id/buy',
   ...access,
   marketWriteLimiter,
   validate(schemas.listingIdParam, 'params'),
   validate(schemas.destination),
+  controller.requireMarketUnlocked,
   controller.buyListing,
 );
 router.post(
@@ -49,6 +51,7 @@ router.post(
   ...access,
   marketWriteLimiter,
   validate(schemas.listingIdParam, 'params'),
+  controller.requireMarketUnlocked,
   controller.renewListing,
 );
 

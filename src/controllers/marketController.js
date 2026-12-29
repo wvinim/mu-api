@@ -3,6 +3,7 @@ const env = require('../config/env');
 const logger = require('../utils/logger');
 const marketRepository = require('../db/marketRepository');
 const accountsRepository = require('../db/accountsRepository');
+const charactersRepository = require('../db/charactersRepository');
 const auditLog = require('../db/auditLogRepository');
 const marketItems = require('../services/marketItemService');
 const warehouseService = require('../services/warehouseService');
@@ -44,6 +45,43 @@ function requestMeta(req) {
 function requireMarketAccess(req, res, next) {
   if (env.market.enabled || env.market.testers.includes(req.user?.username)) return next();
   return next(new AppError(403, 'MARKET_DISABLED', 'O mercado ainda não está disponível.'));
+}
+
+/** Situação da trava por resets (MARKET_MIN_RESETS; 0 = sem trava). */
+async function unlockStatus(username) {
+  const { minResets } = env.market;
+  if (minResets <= 0) return { minResets: 0, resets: null, unlocked: true };
+  const resets = await charactersRepository.findMaxTotalResets(username);
+  return { minResets, resets, unlocked: resets >= minResets };
+}
+
+/**
+ * Anunciar, renovar e comprar exigem um personagem com MARKET_MIN_RESETS.
+ * Código próprio: o front trata MARKET_DISABLED como mercado desligado e
+ * esconde o menu. Retirar o próprio item nunca passa por aqui.
+ */
+async function requireMarketUnlocked(req, res, next) {
+  try {
+    const { minResets, resets, unlocked } = await unlockStatus(req.user.username);
+    if (unlocked) return next();
+    return next(
+      new AppError(
+        403,
+        'MARKET_LOCKED',
+        `O mercado abre quando um personagem da sua conta chegar a ${minResets} resets. O seu maior tem ${resets}.`,
+      ),
+    );
+  } catch (err) {
+    return next(err);
+  }
+}
+
+async function getUnlock(req, res, next) {
+  try {
+    res.json(await unlockStatus(req.user.username));
+  } catch (err) {
+    next(err);
+  }
 }
 
 function resultError(result) {
@@ -499,6 +537,8 @@ async function getRepeatedSerials(req, res, next) {
 
 module.exports = {
   requireMarketAccess,
+  requireMarketUnlocked,
+  getUnlock,
   getCatalog,
   getVaults,
   searchListings,

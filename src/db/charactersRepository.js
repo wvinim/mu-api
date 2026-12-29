@@ -48,6 +48,20 @@ async function findByAccountId(accountId) {
   return result.recordset;
 }
 
+/**
+ * Maior total de resets entre os personagens da conta (0 sem personagem).
+ * Usa ResetsMonth, que apesar do nome é o total histórico: Resets cai na
+ * troca do Time Collector (docs/SECTION_4_CHARACTERS.md).
+ */
+async function findMaxTotalResets(accountId) {
+  const pool = getPool();
+  const result = await pool
+    .request()
+    .input('accountId', sql.VarChar(10), accountId)
+    .query('SELECT ISNULL(MAX(ResetsMonth), 0) AS maxResets FROM Character WHERE AccountID = @accountId');
+  return result.recordset[0].maxResets;
+}
+
 // Ranking público: só o que a tabela do site mostra. Build (atributos),
 // experiência, PvP e datas não são expostos (decisão do usuário,
 // 2026-10-05). Nunca inclui Money, posição no mapa nem AccountID.
@@ -231,6 +245,7 @@ module.exports = {
   RANKING_TOP,
   RANKING_PERIODS,
   findByAccountId,
+  findMaxTotalResets,
   findRanking,
   findMrRanking,
 };
