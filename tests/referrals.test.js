@@ -9,6 +9,7 @@ const request = require('supertest');
 
 jest.mock('../src/db/referralsRepository');
 jest.mock('../src/db/commissionPayoutsRepository');
+jest.mock('../src/db/influencerRequestsRepository');
 jest.mock('../src/db/campaignsRepository');
 jest.mock('../src/db/creditPackagesRepository');
 jest.mock('../src/db/pixChargesRepository');
@@ -20,6 +21,7 @@ jest.mock('../src/services/emailService');
 
 const app = require('../src/app');
 const referrals = require('../src/db/referralsRepository');
+const requests = require('../src/db/influencerRequestsRepository');
 const payouts = require('../src/db/commissionPayoutsRepository');
 const { lastClosedMonth } = require('../src/controllers/referralsController');
 const campaigns = require('../src/db/campaignsRepository');
@@ -297,7 +299,7 @@ describe('meu cupom', () => {
 
 describe('admin', () => {
   it('jogador comum não acessa', async () => {
-    for (const path of ['settings', 'coupons', 'alerts', 'payouts', 'payouts/pending', 'commissions?owner=canalx']) {
+    for (const path of ['settings', 'coupons', 'alerts', 'payouts', 'payouts/pending', 'commissions?owner=canalx', 'requests']) {
       expect((await api('get', `/admin/referrals/${path}`)).status).toBe(403);
     }
     expect((await api('patch', '/admin/referrals/settings').send({ enabled: true })).status).toBe(403);
@@ -384,5 +386,76 @@ describe('admin: pagamento das comissões em reais', () => {
   it('jogador comum não paga nem cancela', async () => {
     expect((await api('post', '/admin/referrals/payouts').send({})).status).toBe(403);
     expect((await api('post', '/admin/referrals/commissions/9/cancel').send({ reason: 'teste' })).status).toBe(403);
+  });
+});
+
+describe('pedido para ser influenciador', () => {
+  const BODY = { channelName: ' Canal X ', channelUrl: 'https://youtube.com/@canalx', message: '', acceptTerms: true };
+  const send = (body) => api('post', '/referrals/me/influencer', 'joao').send({ ...BODY, ...body });
+
+  beforeEach(() => {
+    referrals.findCouponByOwner.mockResolvedValue(PLAYER);
+    requests.create.mockResolvedValue(true);
+  });
+
+  it('grava o pedido na conta logada', async () => {
+    expect((await send()).status).toBe(201);
+    expect(requests.create).toHaveBeenCalledWith(
+      expect.objectContaining({ accountId: 'joao', channelName: 'Canal X', channelUrl: BODY.channelUrl, message: null }),
+    );
+  });
+
+  it.each([
+    ['javascript:alert(1)', { channelUrl: 'javascript:alert(1)' }],
+    ['link sem http', { channelUrl: 'youtube.com/@canalx' }],
+    ['sem aceitar as condições', { acceptTerms: false }],
+    ['sem nome', { channelName: ' ' }],
+  ])('recusa %s', async (_, body) => {
+    expect((await send(body)).status).toBe(400);
+    expect(requests.create).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    [null, 'COUPON_REQUIRED'],
+    [{ ...PLAYER, active: false }, 'COUPON_INACTIVE'],
+    [INFLUENCER, 'ALREADY_INFLUENCER'],
+  ])('cupom %j: %s', async (coupon, code) => {
+    referrals.findCouponByOwner.mockResolvedValue(coupon);
+    expect((await send()).body.error.code).toBe(code);
+    expect(requests.create).not.toHaveBeenCalled();
+  });
+
+  it('pedido repetido: 409', async () => {
+    requests.create.mockResolvedValue(false);
+    expect((await send()).body.error.code).toBe('REQUEST_EXISTS');
+  });
+
+  it('o painel diz quando dá para pedir de novo', async () => {
+    const mine = async (daysAgo) => {
+      const reviewedAt = new Date(Date.now() - daysAgo * 86400000);
+      requests.findLatest.mockResolvedValue({ status: 'rejected', reason: 'Canal novo', createdAt: reviewedAt, reviewedAt });
+      return (await api('get', '/referrals/me', 'joao')).body.influencerRequest;
+    };
+    expect(await mine(29)).toMatchObject({ status: 'rejected', reason: 'Canal novo', retryAt: expect.any(String) });
+    expect((await mine(31)).retryAt).toBeNull();
+  });
+
+  it('admin aprova com o percentual padrão e recusa com motivo, uma vez só', async () => {
+    const act = (action, body = {}) => api('post', `/admin/referrals/requests/4/${action}`, 'adminuser').send(body);
+    requests.approve.mockResolvedValueOnce('approved').mockResolvedValueOnce('not_pending').mockResolvedValueOnce('no_coupon');
+    expect((await act('approve')).status).toBe(200);
+    expect(requests.approve).toHaveBeenCalledWith(4, { commissionPercent: null, reviewedBy: 'adminuser' });
+    expect((await act('approve')).body.error.code).toBe('REQUEST_NOT_PENDING');
+    expect((await act('approve')).body.error.code).toBe('COUPON_REQUIRED');
+
+    requests.reject.mockResolvedValueOnce(true).mockResolvedValueOnce(false);
+    expect((await act('reject', { reason: 'Canal novo' })).status).toBe(200);
+    expect(requests.reject).toHaveBeenCalledWith(4, { reason: 'Canal novo', reviewedBy: 'adminuser' });
+    expect((await act('reject')).status).toBe(409);
+  });
+
+  it('jogador comum não aprova', async () => {
+    expect((await api('post', '/admin/referrals/requests/4/approve').send({})).status).toBe(403);
+    expect(requests.approve).not.toHaveBeenCalled();
   });
 });

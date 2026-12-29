@@ -3,6 +3,7 @@ const auditLog = require('../db/auditLogRepository');
 const accountsRepository = require('../db/accountsRepository');
 const referralsRepository = require('../db/referralsRepository');
 const payoutsRepository = require('../db/commissionPayoutsRepository');
+const requestsRepository = require('../db/influencerRequestsRepository');
 const referralService = require('../services/referralService');
 
 /** Sistema de indicação — docs/SECTION_16_REFERRALS.md. */
@@ -69,6 +70,45 @@ async function checkShopCoupon(req, res, next) {
 
 // ---- Dono do cupom -------------------------------------------------------
 
+// Depois de uma recusa, dá para pedir de novo passados estes dias.
+const REQUEST_RETRY_DAYS = 30;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Situação do pedido no painel. `retryAt` só vem quando a recusa ainda está no prazo. */
+function influencerRequestView(request, now = Date.now()) {
+  if (!request) return null;
+  const { status, reason, createdAt } = request;
+  const retryAt = status === 'rejected' ? new Date(request.reviewedAt.getTime() + REQUEST_RETRY_DAYS * DAY_MS) : null;
+  return { status, reason, createdAt, retryAt: retryAt && retryAt.getTime() > now ? retryAt : null };
+}
+
+async function requestInfluencer(req, res, next) {
+  try {
+    const { channelName, channelUrl, message } = req.body;
+    const { username } = req.user;
+    const [{ enabled }, coupon] = await Promise.all([
+      referralService.getSettings(),
+      referralsRepository.findCouponByOwner(username),
+    ]);
+    if (!enabled) throw new AppError(403, 'REFERRALS_DISABLED', 'O sistema de indicação ainda não está disponível.');
+    if (!coupon) throw new AppError(400, 'COUPON_REQUIRED', 'Crie o seu cupom antes de pedir para ser influenciador.');
+    if (!coupon.active) throw new AppError(403, 'COUPON_INACTIVE', 'Seu cupom está desativado. Fale com o suporte.');
+    if (coupon.kind === 'influencer') throw new AppError(409, 'ALREADY_INFLUENCER', 'Você já é influenciador.');
+    const created = await requestsRepository.create({
+      accountId: username,
+      channelName,
+      channelUrl,
+      message: message || null,
+      retryAfter: new Date(Date.now() - REQUEST_RETRY_DAYS * DAY_MS),
+    });
+    if (!created) throw new AppError(409, 'REQUEST_EXISTS', 'Você já fez um pedido. Aguarde a resposta ou o prazo para pedir de novo.');
+    await audit(req, 'referral.influencer_requested', { channelUrl });
+    res.status(201).json({ status: 'pending' });
+  } catch (err) {
+    next(err);
+  }
+}
+
 async function getMine(req, res, next) {
   try {
     const { username } = req.user;
@@ -77,6 +117,10 @@ async function getMine(req, res, next) {
       referralsRepository.findCouponByOwner(username),
     ]);
     if (!coupon) return res.json({ enabled: settings.enabled, coupon: null, stats: null });
+    const [stats, request] = await Promise.all([
+      referralsRepository.findOwnerStats(username, coupon.code),
+      coupon.kind === 'player' ? requestsRepository.findLatest(username) : null,
+    ]);
     return res.json({
       enabled: settings.enabled,
       coupon: {
@@ -86,7 +130,8 @@ async function getMine(req, res, next) {
         active: coupon.active,
         createdAt: coupon.createdAt,
       },
-      stats: await referralsRepository.findOwnerStats(username, coupon.code),
+      stats,
+      influencerRequest: influencerRequestView(request),
     });
   } catch (err) {
     return next(err);
@@ -291,12 +336,54 @@ async function adminCancelCommission(req, res, next) {
   }
 }
 
+// ---- Admin: pedidos para ser influenciador --------------------------------
+
+function assertPending(ok) {
+  if (!ok) throw new AppError(409, 'REQUEST_NOT_PENDING', 'Este pedido já foi respondido. Atualize a página.');
+}
+
+async function adminListRequests(req, res, next) {
+  try {
+    const { page, limit, status } = req.query;
+    res.json({ page, limit, ...(await requestsRepository.findAll({ status, page, limit })) });
+  } catch (err) {
+    next(err);
+  }
+}
+
+async function adminApproveRequest(req, res, next) {
+  try {
+    const { id } = req.params;
+    const { commissionPercent } = req.body;
+    const outcome = await requestsRepository.approve(id, { commissionPercent, reviewedBy: req.user.username });
+    if (outcome === 'no_coupon') throw new AppError(409, 'COUPON_REQUIRED', 'Esta conta não tem mais um cupom. Crie um na aba Cupons.');
+    assertPending(outcome === 'approved');
+    await audit(req, 'admin.influencer_approved', { requestId: id, commissionPercent });
+    res.json({ message: 'Influenciador aprovado.' });
+  } catch (err) {
+    next(err);
+  }
+}
+
+async function adminRejectRequest(req, res, next) {
+  try {
+    const { id } = req.params;
+    const reason = req.body.reason || null;
+    assertPending(await requestsRepository.reject(id, { reason, reviewedBy: req.user.username }));
+    await audit(req, 'admin.influencer_rejected', { requestId: id, reason });
+    res.json({ message: 'Pedido recusado.' });
+  } catch (err) {
+    next(err);
+  }
+}
+
 module.exports = {
   getConfig,
   checkCoupon,
   checkShopCoupon,
   getMine,
   createMine,
+  requestInfluencer,
   getMyCommissions,
   adminGetSettings,
   adminUpdateSettings,
@@ -310,4 +397,7 @@ module.exports = {
   adminCreatePayout,
   adminListCommissions,
   adminCancelCommission,
+  adminListRequests,
+  adminApproveRequest,
+  adminRejectRequest,
 };

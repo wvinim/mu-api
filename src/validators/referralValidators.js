@@ -18,6 +18,13 @@ const month = Joi.string().pattern(/^20\d{2}-(0[1-9]|1[0-2])$/);
 module.exports = {
   codeParam: Joi.object({ code: existingCode.required() }),
   createMyCoupon: Joi.object({ code: newCode.required() }),
+  requestInfluencer: Joi.object({
+    channelName: Joi.string().trim().min(2).max(60).required(),
+    // Só http(s): o link vira um <a> clicável na tela do admin.
+    channelUrl: Joi.string().trim().uri({ scheme: ['http', 'https'] }).max(200).required(),
+    message: Joi.string().trim().max(500).allow('', null),
+    acceptTerms: Joi.boolean().valid(true).required(),
+  }),
   commissionsQuery: Joi.object({
     page,
     limit: Joi.number().integer().min(1).max(50).default(10),
@@ -64,6 +71,13 @@ module.exports = {
     limit: Joi.number().integer().min(1).max(50).default(10),
     owner: ownerAccount.required(),
   }),
-  commissionIdParam: Joi.object({ id: Joi.number().integer().min(1).required() }),
+  idParam: Joi.object({ id: Joi.number().integer().min(1).max(2147483647).required() }),
+  requestsQuery: Joi.object({
+    page,
+    limit: Joi.number().integer().min(1).max(50).default(10),
+    status: Joi.string().valid('pending', 'approved', 'rejected').default('pending'),
+  }),
+  approveRequest: Joi.object({ commissionPercent: percent.allow(null).default(null) }),
+  rejectRequest: Joi.object({ reason: Joi.string().trim().max(200).allow('', null) }),
   cancelCommission: Joi.object({ reason: Joi.string().trim().min(3).max(200).required() }),
 };

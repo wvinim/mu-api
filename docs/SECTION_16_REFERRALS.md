@@ -75,9 +75,10 @@ e `RAISERROR` em vez de `THROW`.
 
 Hoje a API só lê esta tabela; passa a precisar de `INSERT` e `UPDATE`.
 
-**`WebInfluencers`** (ainda não criada) — `AccountId` (PK), `Name`, `Channels`, `Status`
-(`pending`, `approved`, `rejected`, `suspended`), `Note`, `CreatedAt`,
-`ReviewedAt`, `ReviewedBy`.
+**`WebInfluencerRequests`** (migration `0025_influencer_requests.sql`) —
+`AccountId`, `ChannelName`, `ChannelUrl`, `Message`, `Status` (`pending`,
+`approved`, `rejected`), `Reason`, `CreatedAt`, `ReviewedAt`, `ReviewedBy`.
+Ser influenciador em si é o `Kind` do cupom.
 
 **`WebAccountReferrals`** — `BonusCredits INT NOT NULL DEFAULT 0`: bônus
 prometido no cadastro. Linhas antigas ficam com 0.
@@ -121,6 +122,14 @@ prometido no cadastro. Linhas antigas ficam com 0.
 6. Webhook repetido não credita de novo: vale o filtro `Status = 'pending'`
    atual, reforçado pelo `UNIQUE` em `PixChargeId`.
 
+### Pedido para ser influenciador
+- No painel, para quem já tem cupom ativo: nome do canal, link, mensagem e
+  aceite das condições. Um pedido em análise por conta; depois de uma recusa,
+  novo pedido em 30 dias.
+- Aprovar troca o `Kind` do cupom na mesma transação, com o mesmo código, e
+  vale para os próximos Pix. Recusar pode levar um motivo, visto pelo jogador.
+- Para suspender alguém, voltar o tipo ou desativar o cupom na aba Cupons.
+
 ### Pagamento ao influenciador
 - Mês fechado no horário de Brasília, pagamento até o dia 10.
 - Mínimo de R$ 50; abaixo disso, acumula.
@@ -153,7 +162,7 @@ prometido no cadastro. Linhas antigas ficam com 0.
 | GET, PATCH | `/admin/referrals/settings` | Configurações |
 | GET | `/admin/referrals/coupons` | Lista com funil: visitas, cadastros, confirmados, compras, receita |
 | POST, PATCH | `/admin/referrals/coupons[/:code]` | Criar, vincular dono, mudar percentual, ativar ou desativar |
-| GET, PATCH | `/admin/referrals/influencers[/:accountId]` | Pedidos: aprovar, recusar, suspender |
+| GET, POST | `/admin/referrals/requests[/:id/approve, /:id/reject]` | Pedidos: listar, aprovar, recusar |
 | GET | `/admin/referrals/commissions` | Comissões por mês e dono |
 | POST | `/admin/referrals/commissions/:id/cancel` | Cancelar com motivo |
 | POST | `/admin/referrals/payouts` | Marcar como pago |

@@ -114,9 +114,22 @@ router.get(
 );
 router.post(
   '/admin/referrals/commissions/:id/cancel',
-  validate(referralSchemas.commissionIdParam, 'params'),
+  validate(referralSchemas.idParam, 'params'),
   validate(referralSchemas.cancelCommission),
   referralsController.adminCancelCommission,
+);
+router.get('/admin/referrals/requests', validate(referralSchemas.requestsQuery, 'query'), referralsController.adminListRequests);
+router.post(
+  '/admin/referrals/requests/:id/approve',
+  validate(referralSchemas.idParam, 'params'),
+  validate(referralSchemas.approveRequest),
+  referralsController.adminApproveRequest,
+);
+router.post(
+  '/admin/referrals/requests/:id/reject',
+  validate(referralSchemas.idParam, 'params'),
+  validate(referralSchemas.rejectRequest),
+  referralsController.adminRejectRequest,
 );
 
 module.exports = router;

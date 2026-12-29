@@ -95,7 +95,8 @@ Com o sistema desligado (`enabled: false`), nenhum cupom é válido.
 | GET | `/referrals/config` | — | — | `{ enabled, signupBonusCredits, purchaseBonusPercent, commissionPercent, minPayoutCents }` |
 | GET | `/coupons/:code` | — | — | `{ code, valid }`. Rate limit por IP |
 | GET | `/shop/coupon/:code` | 🔒 | — | `{ code, bonusPercent }`; `400 COUPON_INVALID`, `400 COUPON_OWN` |
-| GET | `/referrals/me` | 🔒 | — | `{ enabled, coupon, stats }`; `coupon` e `stats` são `null` sem cupom |
+| GET | `/referrals/me` | 🔒 | — | `{ enabled, coupon, stats, influencerRequest }`; `coupon` e `stats` são `null` sem cupom; `influencerRequest` é `null` ou `{ status, reason, createdAt, retryAt }` |
+| POST | `/referrals/me/influencer` | 🔒 | `{ channelName, channelUrl, message?, acceptTerms: true }` | **201** `{ status }`; `400 COUPON_REQUIRED`, `403 COUPON_INACTIVE`, `409 ALREADY_INFLUENCER`, `409 REQUEST_EXISTS` (em análise ou recusado há menos de 30 dias) |
 | POST | `/referrals/me/coupon` | 🔒 | `{ code }` (3 a 20) | **201** `{ code }`; `400 COUPON_RESERVED`, `400 COUPON_IS_LOGIN`, `409 COUPON_TAKEN`, `409 COUPON_ALREADY_CREATED`, `403 REFERRALS_DISABLED` |
 | GET | `/referrals/me/commissions` | 🔒 | `?page&limit&month` (`2026-12`, horário de Brasília) | `{ page, limit, total, totals: { purchases, gold, cents }, items: [{ id, kind, amount, status, createdAt, purchaseCents }] }`; `amount` em gold (`gold`) ou centavos (`pix`); `totals` é do período, sem as canceladas |
 | GET, PATCH | `/admin/referrals/settings` | 🔒 admin | campos da configuração | configuração completa |
@@ -108,6 +109,9 @@ Com o sistema desligado (`enabled: false`), nenhum cupom é válido.
 | POST | `/admin/referrals/payouts` | 🔒 admin | `{ ownerAccount, amountCents, month, note? }`, com o valor visto na tela | **201** `{ id, purchases }`; `409 PAYOUT_CHANGED` (valor mudou ou já pago), `400 PAYOUT_BELOW_MIN`, `400 MONTH_NOT_CLOSED` |
 | GET | `/admin/referrals/commissions` | 🔒 admin | `?owner&page&limit` | comissões em reais do dono, com `buyerAccount` e `cancelReason` |
 | POST | `/admin/referrals/commissions/:id/cancel` | 🔒 admin | `{ reason }` | `{ message }`; `409 COMMISSION_NOT_PENDING` |
+| GET | `/admin/referrals/requests` | 🔒 admin | `?status&page&limit` (`status` padrão `pending`) | pedidos com `accountId`, `email`, `code`, `signups`, `purchases`, canal, mensagem e resposta |
+| POST | `/admin/referrals/requests/:id/approve` | 🔒 admin | `{ commissionPercent? }` (`null` = padrão) | `{ message }`; o cupom vira influenciador, com o mesmo código; `409 REQUEST_NOT_PENDING`, `409 COUPON_REQUIRED` |
+| POST | `/admin/referrals/requests/:id/reject` | 🔒 admin | `{ reason? }`, mostrado ao jogador | `{ message }`; `409 REQUEST_NOT_PENDING` |
 
 - `POST /shop/purchase` aceita `coupon` em `credit:*` sem `gift` (`400 COUPON_NOT_SUPPORTED` nos outros casos). A cobrança
   e `GET /shop/charges/:txid` trazem `bonusCredits`, creditado além de `creditsAmount`.

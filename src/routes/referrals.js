@@ -18,6 +18,7 @@ router.get('/shop/coupon/:code', requireAuth, couponCheckLimiter, codeParam, con
 
 router.get('/referrals/me', requireAuth, controller.getMine);
 router.post('/referrals/me/coupon', requireAuth, couponCheckLimiter, validate(schemas.createMyCoupon), controller.createMine);
+router.post('/referrals/me/influencer', requireAuth, validate(schemas.requestInfluencer), controller.requestInfluencer);
 router.get('/referrals/me/commissions', requireAuth, validate(schemas.commissionsQuery, 'query'), controller.getMyCommissions);
 
 module.exports = router;
